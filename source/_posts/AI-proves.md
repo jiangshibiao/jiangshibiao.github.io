@@ -10,7 +10,7 @@ updated: 2026-11-26
 
 这篇小结按时间倒序记录 AI 参与的数学研究、形式化验证与竞赛解题，包括具体结果、人机分工和后续审读。
 
-## 2026-11-25｜整数分解：无条件 $L_N[1/3]$ 与确定性次指数算法
+## 2026-11-25｜整数分解：无条件 L_N[1/3] 与确定性次指数算法
 
 > **背景**：算法数论常用记号 $L_N[\alpha,c] = \exp\!\bigl((c+o(1))(\ln N)^\alpha (\ln\ln N)^{1-\alpha}\bigr)$ 刻画次指数复杂度：$\alpha=0$ 对应多项式时间，$\alpha=1$ 对应指数时间，$0<\alpha<1$ 介于两者之间且 $\alpha$ 越小越快。此前，整数分解的严格无条件复杂度自 Lenstra–Pomerance（1992）起停留在 $L_N[1/2,1]$（数域筛的 $L_N[1/3]$ 一直依赖未证的光滑性启发假设），零随机性的确定性分解更长期缺乏无条件次指数算法。
 
@@ -21,7 +21,7 @@ Google Research 在 [Cogentic 论文集](#google-cogentic-2026)中发布两篇�
 
 两篇论文目前均未附带 Lean 4 形式化，属于待同行复核的 PDF 预印本。Scott Aaronson 在 [11 月 25 日博客](https://scottaaronson.blog/?p=10379)中也特别澄清：这两项工作在理论上消除了启发假设与随机性，但常数极大、渐近速度也慢于既有启发式数域筛，**对现行 RSA 等实用公钥密码体系不构成直接威胁**。
 
-## 2026-11-25｜对数秩猜想：首次突破 $\sqrt r$ 障碍
+## 2026-11-25｜对数秩猜想：首次突破 √r 障碍
 
 > **背景**：Lovász 与 Saks（1988）提出的对数秩猜想（Log-Rank Conjecture）预言，任意实秩为 $r$ 的布尔矩阵的确定性通信复杂度被 $(\log r)^{O(1)}$ 控制。此前最佳上界长期停留在 $O(\sqrt r)$（Sudakov–Tomon 2023）。
 
@@ -41,7 +41,7 @@ Google Research 在 [`google-research/cogentic_research_papers`](https://github.
 
 <a id="matrix-mul-exact-2026"></a>
 
-## 2026-11-24｜矩阵乘法：任意域指数精确锁定 $\omega=9/4$
+## 2026-11-24｜矩阵乘法：任意域指数精确锁定 ω = 9/4
 
 > **背景**：矩阵乘法指数 $\omega$ 自 1969 年 Strassen 算法以来持续下降，主流猜想长期认为 $\omega=2$；直到 2026 年 10 月 OpenAI 给出复数域 $\omega\le 9/4$ 上界（随后被推广到任意域），但非平凡下界始终停留在 $\omega\ge 2$。
 
@@ -60,7 +60,7 @@ OpenAI 在 [`openai/math`](https://github.com/openai/math/blob/main/history.md) 
 
 <a id="valiant-hierarchy-2026"></a>
 
-## 2026-11-24｜Valiant 谱系：$\mathsf{VF}\subsetneq\mathsf{VBP}\subsetneq\mathsf{VP}\subsetneq\mathsf{VNP}$ 全分离
+## 2026-11-24｜Valiant 谱系：VF ⊊ VBP ⊊ VP ⊊ VNP 全分离
 
 > **背景**：在代数复杂度理论中，算术公式（$\mathsf{VF}$）、算术分支程序（$\mathsf{VBP}$）、多项式规模算术电路（$\mathsf{VP}$）与显式指数求和多项式族（$\mathsf{VNP}$）构成了 Valiant 谱系的四层基本类；四者之间是否两两严格包含悬而未决近半个世纪。
 
@@ -72,7 +72,7 @@ $$
 
 并将有向 Hamilton 圈多项式（任意域）与积和式（特征非 2）的算术电路下界进一步强化至 **$\exp\!\bigl(c(\log N)^2/(\log\log N)^2\bigr)$**（涵盖仅逼近 $N$ 次齐次项的边界电路），覆盖并增强了前一日的[独立 $\mathsf{VP}\ne\mathsf{VNP}$ 手稿](#vp-vnp-2026)。Lean 已形式化精确类的三条严格包含与多项式下界，但尚未形式化上述准指数定量界及网格的 $n^{\Omega((\log n)^{1/12})}$ 显式界；同样有待外部独立审读。
 
-## 2026-11-24｜DFT 与整数乘法：对数指数锁定 $1/2$
+## 2026-11-24｜DFT 与整数乘法：对数指数锁定 1/2
 
 > **背景**：快速 Fourier 变换（FFT）与整数乘法是算法领域的基石。两者长期已知近线性 $O(N\log N)$ 算法，但是否存在严格突破 $\log N$ 幂次的精确对数指数，几十年来一直缺乏匹配上下界。
 
@@ -107,7 +107,7 @@ $$
 
 <a id="vp-vnp-2026"></a>
 
-## 2026-11-23｜$\mathsf{VP}\ne\mathsf{VNP}$：Anthropic 与 OpenAI 同日独立证明
+## 2026-11-23｜VP ≠ VNP：Anthropic 与 OpenAI 同日独立证明
 
 > **背景**：Leslie Valiant 于 1979 年提出算术复杂度类 $\mathsf{VP}$ 与 $\mathsf{VNP}$，可视为 $\mathsf P$ 与 $\mathsf{NP}$ 在多项式算术电路（仅用加减乘与域常数计算形式多项式）上的代数类比。矩阵行列式属于 $\mathsf{VP}$，而积和式（permanent）在特征非 2 的域上为 $\mathsf{VNP}$-完全（特征 2 下两者重合）；证明 $\mathsf{VP}\ne\mathsf{VNP}$ 长期被视为攻克 $\mathsf P\ne\mathsf{NP}$ 前最重要的“热身”与里程碑，也是 Ketan Mulmuley 几何复杂度理论（GCT）纲领的核心目标。
 
@@ -129,7 +129,7 @@ Anthropic 与 OpenAI 在数小时内先后独立公开了 $\mathsf{VP}\ne\mathsf
 
 据论文致谢（见 Aaronson [11 月 24 日博客](https://scottaaronson.blog/?p=10362)摘引），作者明确披露：**“论文的核心思路完全由 AI——具体为 6.2 Astra（Ultra 与 Max 推理档位混合）——在极少人工智力干预下生成；人类作者随后负责仔细核验，并对论证进行了简化与澄清。”** 该工作目前为 30 页人工整理后的 ECCC 预印本，尚未附带 Lean 形式化或期刊同行评审结论。
 
-## 2026-11-23｜$\mathsf{QIP}(2)=\mathsf{PSPACE}$：两轮量子交互式证明
+## 2026-11-23｜QIP(2) = PSPACE：两轮量子交互式证明
 
 > **背景**：Kitaev 与 Watrous（STOC 2000）证明任意多轮量子交互式证明都可压缩至三轮消息，随后 Jain、Ji、Upadhyay 与 Watrous（JACM 2011）确立 $\mathsf{QIP}(3)=\mathsf{QIP}=\mathsf{PSPACE}$。但仅用两轮消息（$\mathsf{QIP}(2)$）能否达到全部 $\mathsf{PSPACE}$ 能力，二十余年来一直悬而未决。
 
@@ -423,7 +423,7 @@ OpenAI [第 004 组](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b208
 
 这并不排除具体方程或受限方程族存在有效算法。[Persiflage 的解读](https://galoisrepresentations.org/2026/10/08/a-brief-digest-of-some-new-openai-results/)特别区分了一般问题与曲线情形。
 
-## 2026-10-06｜$\pi$：无理性指数达到 2
+## 2026-10-06｜π：无理性指数达到 2
 
 > **背景**：无理性指数衡量有理数逼近一个实数所能达到的精度。Roth 定理给出代数无理数的指数为 2，但不能直接用于超越数 $\pi$。
 
@@ -451,7 +451,7 @@ OpenAI 第 102 组给出了 [UGC 的证明](https://github.com/openai/math/blob/
 
 这里证明的是 NP-hardness：若能高效越过相应阈值，就能导出 NP 问题的多项式时间算法；但它本身并没有证明 $\mathsf P\ne\mathsf{NP}$。仓库公开了[五项形式化的范围说明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/102.md)。[Dana Moshkovitz 的初读](https://scottaaronson.blog/?p=10169)认为构造不同于熟悉的 long code、short code，同时指出原文难读，引用和解释也不足；11 月上旬她在 UT Austin 作了三小时公开讲座，拆解 AI 发现的新型树状编码如何绕开 Long Code 与 Hadamard Code 的障碍（录像见 Aaronson [11 月 10 日博客](https://scottaaronson.blog/?p=10318)），完整可靠性分析与人类整理版论文仍在进行中。
 
-## 2026-10-06｜$\mathsf L=\mathsf{RL}=\mathsf{BPL}$：对数空间的去随机化
+## 2026-10-06｜L = RL = BPL：对数空间的去随机化
 
 > **背景**：$\mathsf L$ 是确定性对数空间可判定的语言类；$\mathsf{RL}$、$\mathsf{BPL}$ 允许随机选择，分别容忍单侧和双侧有界错误。
 
@@ -459,7 +459,7 @@ OpenAI [第 103 组](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b208
 
 这一[去随机化结果](https://scottaaronson.blog/?p=10169)消除了对数空间约束下随机性带来的能力差别，但一般多项式时间的去随机化问题 $\mathsf P=\mathsf{BPP}$ 仍未解决。目录提供了对应 Lean 入口。
 
-## 2026-10-06｜矩阵乘法：复数域渐近指数不超过 $9/4$
+## 2026-10-06｜矩阵乘法：复数域渐近指数不超过 9/4
 
 > **背景**：矩阵乘法指数 $\omega$ 衡量 $n\times n$ 矩阵相乘的渐近算术复杂度，与固定大小矩阵需要多少次标量乘法是不同指标。
 
@@ -498,7 +498,7 @@ $$
 
 其余三篇的工作分别是：刻画长度为三的特定 $\alpha$-cycle 的循环松弛何时精确；将曲线高度函数与 $p$-adic 弦论二点函数联系起来；给出演化代数分类判据的三维反例和替代刻画。团队还披露了椭球拟合、有限群和演化代数方向的独立同期工作。需要区分的是，公布的合作审读流程并不是期刊同行评审。
 
-## 2026-09｜$\zeta(5)$：无理性证明与 Lean 形式化
+## 2026-09｜ζ(5)：无理性证明与 Lean 形式化
 
 > **背景**：Apéry 证明了 $\zeta(3)$ 无理，但其他指定奇数点值的无理性仍需分别证明；已知无穷多个奇数点值无理，并不能直接推出 $\zeta(5)$ 无理。
 
@@ -561,7 +561,7 @@ Numina 的 [`kakeya-3d` 项目](https://github.com/project-numina/kakeya-3d)则�
 
 10 月 13 日，*Scientific American* [采访正在阅读证明的专家](https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/)。Gonzalo Cao-Labora 等人指出，最终论证与先前被引用的 Córdoba–Martínez-Zoroa 路线存在明显细节差异；两者都使用外力，并不意味着构造相同。这修正了 9 月讨论中对证明路径的部分判断，但模型的数据来源仍无法据此确定。[10 月 17 日的报道](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/)转述了这轮审读。在机械核查层面，[Lean Kernel Arena](https://arena.lean-lang.org/test/navier-stokes-euler/) 的测试显示其 2,860 万行导出证明已通过 `nano-lean`、`gruszka`、`sokonanoda` 等多个独立内核检查；不过正如 Buzzard 在 [11 月 12 日文章](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)中指出，多内核通过检验的是 Lean 形式化命题本身，并不能自动消除 PDF 自然语言稿与 Lean 代码之间的语义分歧。另外，11 月 20 日 Alpöge 与 Buckmaster 另行公布了**无外力（$f=0$）**三维 Euler 与 Navier–Stokes 爆破证明及 Lean 形式化（见[11 月 20 日无外力流体条目](#unforced-ns-2026)）。截至 11 月 22 日，仍未查到 Clay 研究所对上述流体成果的最终裁定。
 
-## 2026-09｜正曲率：$S^3\times S^3$ 度量的反例报告
+## 2026-09｜正曲率：S³ × S³ 度量的反例报告
 
 > **背景**：Hopf 符号猜想的正曲率分支预言，正截面曲率的闭偶数维流形具有正 Euler 示性数。$S^3\times S^3$ 是六维流形，Euler 示性数为零。
 
@@ -687,7 +687,7 @@ Epoch 暂将该题标为 AI 解决，同时明确说明，若后续材料显示�
 
 即使类似的渐近比例达到 100%，也可能还有有限个或密度为零的线外零点，所以仍推不出完整的黎曼猜想。
 
-## 2026-08｜$M_{23}$：人类主导的逆 Galois 构造
+## 2026-08｜M23：人类主导的逆 Galois 构造
 
 > **背景**：逆 Galois 问题问每个有限群能否作为有理数域某个 Galois 扩张的群出现。Mathieu 群 $M_{23}$ 是散在有限单群实现计划中最后未解决的一例。
 
@@ -695,7 +695,7 @@ Epoch 暂将该题标为 AI 解决，同时明确说明，若后续材料显示�
 
 尤其在模型建议继续提高数值精度时，团队通过改变坐标解决了瓶颈。最终的数学结论用 Magma 与 PARI/GP 作了严格检查，不依赖 AI 的判断。[Epoch](https://epoch.ai/frontiermath/open-problems/inverse-galois) 将该项归为 **Solved (human)**，属于人类主导、AI 辅助计算的研究。
 
-## 2026-08｜HJO 恒等式：$a=3$ 层的无限族
+## 2026-08｜HJO 恒等式：a = 3 层的无限族
 
 > **背景**：Huang–Jiang–Oblomkov（HJO）猜想把有限域上满足 $X^a=Y^b$ 的可交换幂零矩阵对计数与 $q$ 级数及模形式乘积联系起来。参数 $a$ 的不同层对应不同恒等式族。
 
@@ -794,7 +794,7 @@ Edgar Dobriban 在 [7 月 14 日的手稿](https://faculty.wharton.upenn.edu/wp-
 
 [7 月 9 日的报道](https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/)称，OpenAI 系统在 AtCoder World Tour Finals 的 Algorithm Division 人机演示中通过全部五题，得 8,300 分；人类第一名 tour1st 得 4,300 分。系统由推理模型与小型运行框架组成，无互联网访问。这是演示成绩，不占用正式名次，也不能与其他分部或不同年份直接比较。关于人类选手逐题通过情况的报道不一致，因此这里只列总成绩。
 
-## 2026-07｜$q$ 级数：经典恒等式的形式化基础
+## 2026-07｜q 级数：经典恒等式的形式化基础
 
 > **背景**：$q$ 级数连接分拆、数论和表示论。形式化既要处理代数恒等式，也要说明无限乘积与级数的收敛。
 
@@ -806,7 +806,7 @@ Edgar Dobriban 在 [7 月 14 日的手稿](https://faculty.wharton.upenn.edu/wp-
 
 Thakur 的三个假设涉及有限域多项式环上幂和的次数、极值项与递推关系。6 月 15 日，Evan Chen 与 Ken Ono [提交论文](https://arxiv.org/abs/2606.16239)，在素域情形证明 H1、H2，并在所有有限域上证明 H3，同时提供 AxiomProver 生成的 Lean 形式化。H1、H2 在非素域上的一般情形仍未覆盖。
 
-## 2026-06｜$\mathbb Q_2$ Galois 群：显式表示与条件验证
+## 2026-06｜Q₂ Galois 群：显式表示与条件验证
 
 > **背景**：绝对 Galois 群统一描述一个域的有限代数扩张。奇素数的 $p$-adic 域已有显式表示，$\mathbb Q_2$ 的相应描述长期缺失。
 

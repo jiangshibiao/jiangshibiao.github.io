@@ -1081,8 +1081,10 @@ CDN:
     # giscus:
     # instantpage:
     # instantsearch:
-    # katex:
-    # katex_copytex:
+    # 与构建期 @neilsustc/markdown-it-katex 内置的 katex@0.16.21 对齐
+    # （KaTeX 0.18+ 重命名了 .thinbox/.vbox/.inner 等类名，会导致 \ne 等叠加符号分裂成 / =）
+    katex: https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css
+    katex_copytex: https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/copy-tex.min.js
     # lazyload:
     # local_search:
     # main:
