@@ -1,14 +1,294 @@
 ---
 categories: Study
-cover: ../post_images/
+cover: ../post_images/AI-proves.jpg
 date: 2026-10-27 21:51:06
 description: 本文将收集主要由 AI 完成的数学和计算机科学领域的命题证明。
-tags: [Review, Math，LLM]
+tags: [Review, Math, LLM]
 title: AI 证明时刻
-updated: 2026-10-27
+updated: 2026-11-26
 ---
 
 这篇小结按时间倒序记录 AI 参与的数学研究、形式化验证与竞赛解题，包括具体结果、人机分工和后续审读。
+
+## 2026-11-25｜整数分解：无条件 $L_N[1/3]$ 与确定性次指数算法
+
+> **背景**：算法数论常用记号 $L_N[\alpha,c] = \exp\!\bigl((c+o(1))(\ln N)^\alpha (\ln\ln N)^{1-\alpha}\bigr)$ 刻画次指数复杂度：$\alpha=0$ 对应多项式时间，$\alpha=1$ 对应指数时间，$0<\alpha<1$ 介于两者之间且 $\alpha$ 越小越快。此前，整数分解的严格无条件复杂度自 Lenstra–Pomerance（1992）起停留在 $L_N[1/2,1]$（数域筛的 $L_N[1/3]$ 一直依赖未证的光滑性启发假设），零随机性的确定性分解更长期缺乏无条件次指数算法。
+
+Google Research 在 [Cogentic 论文集](#google-cogentic-2026)中发布两篇直接推进整数分解无条件复杂度的论文：
+
+- **无条件 $L_N[1/3,O(1)]$ 整数分解**（[*Unconditional Integer Factorization in Time $L_N[1/3,O(1)]$*](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf)）：给出经典多带图灵机上的零错误 Las Vegas 算法，在最坏期望时间 $L_N[1/3,105]$、空间 $L_N[1/3,40]$ 内无条件分解任意整数 $N\ge 2$（素因子由 AKS 确定性认证），首次在无任何未证假设下达到数域筛指数 $1/3$。
+- **无条件确定性次指数整数分解与二次非剩余构造**（[*Unconditional Deterministic Subexponential Integer Factoring and Quadratic Nonresidue Construction*](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/deterministic_factoring_l34/paper.pdf)）：零随机性、零假设，在最坏时间 $O(\exp(3(\ln N)^{3/4})) = L_N[3/4,o(1)]$ 内确定性分解任意合数 $N\ge 4$；并在 $O(\exp(C(\ln p)^{1/2}\ln\ln(p+16)))$ 时间内确定性构造奇素数 $p$ 的二次非剩余，突破 Burgess（1957）/ Vinogradov（1927）的 $\tilde O(p^{1/(4\sqrt e)})$ 障碍。
+
+两篇论文目前均未附带 Lean 4 形式化，属于待同行复核的 PDF 预印本。Scott Aaronson 在 [11 月 25 日博客](https://scottaaronson.blog/?p=10379)中也特别澄清：这两项工作在理论上消除了启发假设与随机性，但常数极大、渐近速度也慢于既有启发式数域筛，**对现行 RSA 等实用公钥密码体系不构成直接威胁**。
+
+## 2026-11-25｜对数秩猜想：首次突破 $\sqrt r$ 障碍
+
+> **背景**：Lovász 与 Saks（1988）提出的对数秩猜想（Log-Rank Conjecture）预言，任意实秩为 $r$ 的布尔矩阵的确定性通信复杂度被 $(\log r)^{O(1)}$ 控制。此前最佳上界长期停留在 $O(\sqrt r)$（Sudakov–Tomon 2023）。
+
+在同日发布的 Google Research [Cogentic 论文集](#google-cogentic-2026)中，[*Breaking the Square-Root Barrier for the Log-Rank Conjecture*](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/logrank_conjecture/paper.pdf) 证明：实秩为 $r\ge 2$ 的任意布尔矩阵，其确定性通信复杂度至多为 $O(r^{1/2-\varepsilon})$（$\varepsilon=5\times 10^{-6}$），首次在指数上实现相对 $\sqrt r$ 的多项式改进。论文同样为无 Lean 形式化的 PDF 预印本，待社区独立复核。
+
+<a id="google-cogentic-2026"></a>
+
+## 2026-11-25｜Google Cogentic：离散对数、Nash 均衡与边重构
+
+Google Research 在 [`google-research/cogentic_research_papers`](https://github.com/google-research/google-research/tree/master/cogentic_research_papers) 集中发布六篇由多智能体证明发现框架 [**Cogentic**](https://arxiv.org/abs/2609.40324)（以 Gemini 3.1 Pro 或早期 Gemini 4 Argon 为底座，采用多路探索、对抗式核验与持久化引理账本循环）产出、并经人类研究者审读整理的论文（同仓库 11 月 18–23 日另发布了 VC 维近二次样本压缩 $O(d^2\log^2 d)$、次可加组合拍卖 $O(\log\log\log m)$ 先知不等式与虚拟博弈收敛维数依赖三篇论文）。除上述整数分解与对数秩猜想外，其余三篇包括：
+
+- **固定特征有限域离散对数的次拟多项式算法**（[*Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time*](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/discrete_logarithm/paper.pdf)）：在固定特征有限域 $\mathbb F_{p^n}^\times$ 上给出无条件 Las Vegas 算法，最坏期望时间 $\exp\bigl(\frac{2+o(1)}{\ln\ln\ln n}(\ln n)^2\bigr)=(p^n)^{o(\log n)}$，首次无条件突破 Kleinjung–Wesolowski（2022）的拟多项式 $(p^n)^{\Theta(\log n)}$ 界。
+- **双矩阵博弈精确 $1/5$-近似 Nash 均衡**（[*An Exact Polynomial-Time Algorithm for $1/5$-Approximate Nash Equilibria in Bimatrix Games*](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf)）：构造确定性多项式时间算法 `MaximinKiteNE` 输出精确有理 $1/5$-近似 Nash 均衡（推进此前的 $1/3+\delta$ 与 $0.30954+\delta$ 界）。
+- **线性密度简单图的无条件边重构**（[*Unconditional Edge Reconstruction of Simple Graphs of Linear Density*](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/edge_reconstruction/paper.pdf)）：证明所有顶点数 $n_0\ge 4$、边数 $m\ge 1000 n_0$ 的有限简单无向图均由单边删除卡组唯一确定，将 Müller（1977）的 $m>n_0\log_2 n_0$ 门槛无条件降至线性密度。
+
+与同期 OpenAI、Anthropic 发布不同，这批 Cogentic 论文目前均未附带 Lean 4 形式化。
+
+<a id="matrix-mul-exact-2026"></a>
+
+## 2026-11-24｜矩阵乘法：任意域指数精确锁定 $\omega=9/4$
+
+> **背景**：矩阵乘法指数 $\omega$ 自 1969 年 Strassen 算法以来持续下降，主流猜想长期认为 $\omega=2$；直到 2026 年 10 月 OpenAI 给出复数域 $\omega\le 9/4$ 上界（随后被推广到任意域），但非平凡下界始终停留在 $\omega\ge 2$。
+
+OpenAI 在 [`openai/math`](https://github.com/openai/math/blob/main/history.md) 一次性发布第 379 组七篇姊妹论文（*Euclidean tensor geometry and its applications to complexity and combinatorics*）及配套 Lean 4 形式化（范围说明见 [`lean/docs/379.md`](https://github.com/openai/math/blob/main/lean/docs/379.md)）。全组共享一个全新的理论底座——[*Euclidean geometry in the asymptotic spectrum of tensors*](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)：在**任意域**上，为指标位于实 Hilbert 空间各点的张量赋予 Strassen 渐近谱“价格”，使两点间共享一比特的代价恰好等于其欧氏距离，有限点集共享一比特的代价等于其凸包的归一化平均宽度（对三角形即为半周长）。前一日 Anthropic 的 $\mathsf{VP}\ne\mathsf{VNP}$ 论文只能导出“欧氏平坦”或“压缩”二选一的二分法，OpenAI 此文则直接无条件构造出欧氏谱价格。
+
+基于这一底座，[*The matrix multiplication exponent is nine fourths*](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf) 证明了与既有上界精确匹配的矩阵乘法下界：
+
+- 对**任意域 $F$**，方阵乘法指数精确等于 **$\omega_F = \omega(F;1,1,1) = 9/4 = 2.25$**，直接否定了长期流行的 $\omega=2$ 猜想；
+- 对任意 $n\ge 2$，矩阵乘法张量 $T_n$ 在代数闭包上的几何边界秩至少为 $n^{9/4}$、在 $F$ 上的渐近秩精确等于 $n^{9/4}$，任何计算两 $n\times n$ 矩阵乘积的形式算术电路（允许加减乘除，哪怕线性运算免费）至少需要 **$\lceil n^{9/4}/2\rceil$ 个非标量乘除门**；
+- 同时精确确定了对偶指数 **$\alpha(F) = 1/2$**，以及一般矩形矩阵乘法指数的闭式公式——将正权重 $a,b,c$ 降序排为 $x\ge y\ge z>0$ 时：
+  $$
+  \omega(F;a,b,c) = x + y + \frac{\left[\max\left(0,(x+y)z-xy\right)\right]^2}{4xyz}.
+  $$
+
+**证明思路与核查边界**：若存在严格小于 $9/4$ 的指数，将对应双线性算法特化到有限域后，可过度压缩多组独立列表元素互异性检测的张量网络体积，从而违背由欧氏张量几何导出的路由与计数下界。Lean（[`lean/docs/107.md`](https://github.com/openai/math/blob/main/lean/docs/107.md)、[`379.md`](https://github.com/openai/math/blob/main/lean/docs/379.md)）形式化了任意域上无除法形式多项式电路的精确方阵指数 $9/4$、对偶指数 $1/2$、上述矩形指数公式以及允许除法不改变方阵指数，但对每个固定尺寸 $n\ge 2$ 的有限尺度门数下界 $\lceil n^{9/4}/2\rceil$ 尚未形式化。与第 379、380 组全部手稿一样，下界针对的是形式算术电路（非一般布尔位电路），且刚发布不久，**尚未经过外部多内核独立复核与人类专家逐行审读**。
+
+<a id="valiant-hierarchy-2026"></a>
+
+## 2026-11-24｜Valiant 谱系：$\mathsf{VF}\subsetneq\mathsf{VBP}\subsetneq\mathsf{VP}\subsetneq\mathsf{VNP}$ 全分离
+
+> **背景**：在代数复杂度理论中，算术公式（$\mathsf{VF}$）、算术分支程序（$\mathsf{VBP}$）、多项式规模算术电路（$\mathsf{VP}$）与显式指数求和多项式族（$\mathsf{VNP}$）构成了 Valiant 谱系的四层基本类；四者之间是否两两严格包含悬而未决近半个世纪。
+
+同在 OpenAI 第 379 组中，两篇论文 [*Paths, trees and grids separate Valiant's hierarchy*](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf) 与 [*Circuit lower bounds for Hamiltonian cycle and the permanent*](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf) 基于[张量渐近谱欧氏几何](#matrix-mul-exact-2026)，分别利用路径、完全二叉树与二维网格上的状态和，在任意域 $F$ 上严格分离全部四层类：
+
+$$
+\mathsf{VF}(F) \subsetneq \mathsf{VBP}(F) \subsetneq \mathsf{VP}(F) \subsetneq \mathsf{VNP}(F),
+$$
+
+并将有向 Hamilton 圈多项式（任意域）与积和式（特征非 2）的算术电路下界进一步强化至 **$\exp\!\bigl(c(\log N)^2/(\log\log N)^2\bigr)$**（涵盖仅逼近 $N$ 次齐次项的边界电路），覆盖并增强了前一日的[独立 $\mathsf{VP}\ne\mathsf{VNP}$ 手稿](#vp-vnp-2026)。Lean 已形式化精确类的三条严格包含与多项式下界，但尚未形式化上述准指数定量界及网格的 $n^{\Omega((\log n)^{1/12})}$ 显式界；同样有待外部独立审读。
+
+## 2026-11-24｜DFT 与整数乘法：对数指数锁定 $1/2$
+
+> **背景**：快速 Fourier 变换（FFT）与整数乘法是算法领域的基石。两者长期已知近线性 $O(N\log N)$ 算法，但是否存在严格突破 $\log N$ 幂次的精确对数指数，几十年来一直缺乏匹配上下界。
+
+同在 OpenAI 第 379 组中，两篇基于[张量渐近谱欧氏几何](#matrix-mul-exact-2026)的论文将两者的精确对数指数同时锁定到 $1/2$：
+
+- **有限 Fourier 变换（DFT）**（[*The logarithmic exponent of finite Fourier transforms*](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf)）：对阶为 $N\ge 2$ 的任意有限阿贝尔群（含复数 DFT），只要域中含群指数阶本原单位根且 $N$ 可逆，正/逆 Fourier 变换所需二元线性门数同时满足 **$\Omega(N\sqrt{\log N})$ 下界**与 **$O_\varepsilon(N(\log N)^{1/2+\varepsilon})$ 上界**，即精确落在 $N(\log N)^{1/2+o(1)}$（批量 $J$ 组变换按 $J$ 线性放缩）。Lean 已覆盖单组与批量变换的上下界及形式多项式乘法上界，但多项式乘法的匹配下界尚未形式化。
+- **多带图灵机整数乘法**（[*The logarithmic exponent of integer multiplication on tapes*](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf)）：给出固定确定性多带图灵机，在 **$n(\log n)^{1/2+o(1)}$ 最坏时间与 $O(n)$ 空间**内完成两个 $n$ 位整数的精确乘法（大幅推进了 10 月 6 日的 $n(\log n)^{1-2^{-182}}$ 上界）；同时证明在 **Weak ETH**（3-SAT 不存在 $2^{O(v^{1-\eta})}L^{O(1)}$ 确定性算法）下，仅计算低 $n$ 位即需 $\Omega(n\sqrt{\log n})$ 步，从而在该假设下将可达对数指数的下确界锁定为 **$1/2$**（是否恰好达到 $r=1/2$ 仍开放）。Lean 已覆盖乘法上下界与指数下确界，除法与整数开方结论尚未形式化。
+
+两篇均刚发布、附带 Lean 4 与 Comparator 入口，尚待外部多内核复核与专家审读。
+
+## 2026-11-24｜向日葵猜想：固定花瓣数的指数界
+
+> **背景**：Erdős 与 Rado（1960）提出的向日葵猜想（Sunflower Conjecture）预言，任意不含 $r$ 瓣向日葵的 $k$-一致集族，其规模不超过 $C_r^k$。2019 年 Alweiss–Lovett–Wu–Zhang 取得重大突破将上界压至 $(r\log k)^k$ 级别，但去掉底数对 $k$ 的依赖始终未能实现。
+
+同在 OpenAI 第 379 组中，[*An exponential bound for sunflowers*](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf) 利用[欧氏张量谱几何](#matrix-mul-exact-2026)控制无向日葵词族规模，证明对任意 $r\ge 3$，超过 $B_r^k$ 个大小至多为 $k$ 的不同集合必含 $r$ 瓣向日葵，且 $\log B_r = O\bigl((\log r)^4(\log\log(2r))^{5/2}\bigr)$。Lean 已形式化“对每个 $r\ge 3$ 存在常数 $C_r$ 使 $k$-一致族满足 $C_r^k$ 界”，但底数对 $r$ 的显式定量依赖尚未形式化；同样处于刚公开、待独立审读阶段。
+
+## 2026-11-24｜线性规划：强多项式时间算法
+
+> **背景**：线性规划已知有弱多项式时间算法（椭球法与内点法，步数依赖输入系数的二进制位长），但是否存在步数仅多项式依赖于变量数 $d$ 与约束数 $m$、不依赖数值位长的**强多项式时间算法**，是 Stephen Smale 1998 年列出的“21 世纪数学第九问题”。
+
+同在 OpenAI 公布的 [`openai/math`](https://github.com/openai/math/blob/main/history.md) 第 380 组中，[*Strongly polynomial linear programming*](https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf)（范围说明见 [`lean/docs/380.md`](https://github.com/openai/math/blob/main/lean/docs/380.md)）给出求解任意实系数显式线性规划的确定性算法：算术步数仅多项式依赖于变量数与约束数；对有理输入，所有中间有理数的位长亦被输入总位长的多项式控制，并输出严格互补最优对、可行点加改进射线，或稀疏不可行证书。
+
+论文还将其推广至凸二次规划以及有限回合制完全信息平均支付博弈（确定性情形强多项式时间、随机情形多项式位时间）。Lean 形式化覆盖了固定有理数 RAM 模型下线性规划可行性与优化的强多项式步数与位长界，目前处于刚发布、待社区独立核查阶段。
+
+## 2026-11-24｜多项式 Hirsch 猜想：超多项式直径反例
+
+> **背景**：**多项式 Hirsch 猜想**问：任意 $d$ 维、含 $n$ 个维面（facet）的凸多胞体，其顶点–棱图的直径是否总被 $n,d$ 的多项式控制。若该猜想不成立，则任何沿棱游走的单纯形法主元规则在最坏情形下都不可能达到多项式步数。
+
+在 OpenAI 第 380 组的姊妹篇 [*Superpolynomial graph diameter of simple polytopes*](https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf)（[`lean/docs/380.md`](https://github.com/openai/math/blob/main/lean/docs/380.md)）中，模型对所有充分大的维面数 $n$ 构造出含恰好 $n$ 个维面、次多项式维数的有界单纯有理多胞体，其图直径增长速度快于 $n$ 的任意固定次幂；即使允许每步跨越维数不超过任意次多项式函数 $s(n)=n^{o(1)}$ 的面，两点间距离仍为超多项式，且可使目标函数值相差至少 $n^{-\alpha}$ 比例的顶点对保持超多项式距离。
+
+这意味着**单纯形法类沿棱游走策略无法实现强多项式时间**，与姊妹篇直接从不等式构造证书的非沿棱强多项式算法形成鲜明对比。上述反例与跨低维面距离下界均已附带 Lean 形式化与 Comparator 入口，同样处于刚发布、待社区独立核查阶段。
+
+<a id="vp-vnp-2026"></a>
+
+## 2026-11-23｜$\mathsf{VP}\ne\mathsf{VNP}$：Anthropic 与 OpenAI 同日独立证明
+
+> **背景**：Leslie Valiant 于 1979 年提出算术复杂度类 $\mathsf{VP}$ 与 $\mathsf{VNP}$，可视为 $\mathsf P$ 与 $\mathsf{NP}$ 在多项式算术电路（仅用加减乘与域常数计算形式多项式）上的代数类比。矩阵行列式属于 $\mathsf{VP}$，而积和式（permanent）在特征非 2 的域上为 $\mathsf{VNP}$-完全（特征 2 下两者重合）；证明 $\mathsf{VP}\ne\mathsf{VNP}$ 长期被视为攻克 $\mathsf P\ne\mathsf{NP}$ 前最重要的“热身”与里程碑，也是 Ketan Mulmuley 几何复杂度理论（GCT）纲领的核心目标。
+
+Anthropic 与 OpenAI 在数小时内先后独立公开了 $\mathsf{VP}\ne\mathsf{VNP}$ 的完整证明与 Lean 4 形式化：
+
+**Anthropic / Claude**（[`anthropics/formal-math/vp-vnp`](https://github.com/anthropics/formal-math/tree/main/vp-vnp)，论文 [`paper.pdf`](https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf)）：由内部研究版 Claude 发现并形式化，证明存在绝对常数 $c>0$，对任意域（特征 $p$ 决定阈值 $m_0$），计算 $m\times m$ 有向 Hamilton 圈多项式（及 $p\ne 2$ 时的积和式）的任意算术电路——包括允许以形式 Laurent 级数逼近的**边界电路**——门数必超过 **$m^{c(\log_2 m)^{1/3}}$**，从而在所有域上同时得到 $\mathsf{VP}\subsetneq\mathsf{VNP}$ 与 $\mathsf{VNP}\not\subseteq\overline{\mathsf{VP}}$（特别地，将 $m\times m$ 积和式表示为仿射线性矩阵行列式所需矩阵阶数必超多项式）。
+
+- **证明机制**：论文未采用 GCT 的表示论与轨道闭包路线，而是把张量渐近谱“价格”视为度量空间并证明其满足 **CAT(0) 非正曲率**，由此导出二分法——在“平坦情形”（欧氏构型可实现为谱价格）直接对完全图连线网络多项式 $f_{k,\ell}$ 给出 $\log L \ge \ell k^{3/2}/16$ 下界；在“压缩情形”则借助 Poincaré 不等式与树切割将假设的小电路变成非确定性“加速器”，最后用**对角线法**导出矛盾（从而绕开自然证明障碍）。仓库 [`Statement.lean`](https://github.com/anthropics/formal-math/blob/main/vp-vnp/Statement.lean) 仅导入 Mathlib、仅依赖三条标准公理，并在 CI 中接入 Comparator 与独立 Rust 内核 `nanoda`；同时明确注明论文与代码均由 AI 编写，**尚无人类数学家完成人工审读**。
+
+**OpenAI**（[`VP-and-VNP-are-different`](https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf)）：日志注明该结果于 11 月 6 日获得、11 月 23 日公开，路线与 Anthropic 高度呼应——在欧氏张量网络刚性与带线预算对角线化之间做权衡，对显式 $\mathsf{VNP}$ 族给出 $\exp(\Omega((\log n)^{5/4}))$ 边界电路下界（附精确 $\mathsf{VP}\ne\mathsf{VNP}$ 的 Lean 证明）。次日（11 月 24 日），OpenAI 在[Valiant 谱系分离](#valiant-hierarchy-2026)中进一步消除了上述二分法的不确定性，直接确立欧氏平坦情形恒成立，并将下界提升至 $\exp(c(\log N)^2/(\log\log N)^2)$ 同时分离整条谱系。
+
+**适用边界与学界反响**：Anthropic 原文以及 Scott Aaronson（[博客](https://scottaaronson.blog/?p=10362)）、Lance Fortnow（[博客](https://blog.computationalcomplexity.org/2026/11/vp-vnp.html)）与 Gil Kalai（[博客](https://gilkalai.wordpress.com/2026/11/24/algebraic-complexity-vp-%e2%89%a0-vnp-mobius-pseudorandomness-the-riemann-hypothesis-and-tyi-61/)）在 11 月 24 日的评论均特别强调：**$\mathsf{VP}\ne\mathsf{VNP}$ 并不推出 $\mathsf P\ne\mathsf{NP}$**（算术电路必须在域及其扩张上作为形式多项式恒等成立，不能像布尔电路那样逐比特操作输入；方向相反，已知在某些条件下是布尔下界推出代数下界，而非反之）。尽管如此，Fortnow 仍评价这是“迄今为止 2026 年最重要的计算复杂度成果”。
+
+## 2026-11-23｜最小生成树：确定性线性时间算法
+
+> **背景**：求加权无向图的最小生成树是算法导论级经典问题。Karger–Klein–Tarjan（1995）早已给出线性期望时间的随机算法，但确定性算法的最佳界自 Bernard Chazelle（JACM 2000）的 $O(m\alpha(m,n))$ 以来停滞了 26 年（其中 $\alpha$ 为反 Ackermann 函数）。
+
+纽约大学 **Sanjeev Khanna**、哈佛大学 **Aaron Putterman** 与纽约大学 **Junkai Song** 在 ECCC 发布预印本 TR26-339 [*A Deterministic Linear Time Algorithm for Minimum Spanning Tree*](https://eccc.weizmann.ac.il/report/2026/339/)，证明最小生成树问题的**确定性比较复杂度为线性**，再结合 Pettie 与 Ramachandran（JACM 2002）的已知归约，直接得到**确定性线性时间最小生成树算法**，终结了这一困扰算法界数十年的公开问题。
+
+据论文致谢（见 Aaronson [11 月 24 日博客](https://scottaaronson.blog/?p=10362)摘引），作者明确披露：**“论文的核心思路完全由 AI——具体为 6.2 Astra（Ultra 与 Max 推理档位混合）——在极少人工智力干预下生成；人类作者随后负责仔细核验，并对论证进行了简化与澄清。”** 该工作目前为 30 页人工整理后的 ECCC 预印本，尚未附带 Lean 形式化或期刊同行评审结论。
+
+## 2026-11-23｜$\mathsf{QIP}(2)=\mathsf{PSPACE}$：两轮量子交互式证明
+
+> **背景**：Kitaev 与 Watrous（STOC 2000）证明任意多轮量子交互式证明都可压缩至三轮消息，随后 Jain、Ji、Upadhyay 与 Watrous（JACM 2011）确立 $\mathsf{QIP}(3)=\mathsf{QIP}=\mathsf{PSPACE}$。但仅用两轮消息（$\mathsf{QIP}(2)$）能否达到全部 $\mathsf{PSPACE}$ 能力，二十余年来一直悬而未决。
+
+Yupan Liu 在 arXiv 提交预印本 arXiv:2611.31236 [*Two messages suffice for quantum interactive proof systems*](https://arxiv.org/abs/2611.31236)（17 页），将 Shamir–Shen 的和校验协议转化为 Close Image to Uniform（CIUniform）实例并证明其 $\mathsf{PSPACE}$-困难性，从而建立完整刻画：
+
+$$
+\mathrm{qq}\text{-}\mathsf{StoqAM} = \mathrm{qq}\text{-}\mathsf{QAM} = \mathsf{QIP}(2) = \mathsf{QIP} = \mathsf{PSPACE}.
+$$
+
+也就是说，验证者只需向证明者发送 EPR 对的一半（“量子公共硬币”），收到单次回复后仅做 stoquastic 验证，两轮消息即可覆盖整个 $\mathsf{PSPACE}$。作者在文末披露，整个研究与写作各阶段均交互式使用了大语言模型工具（致谢 OpenAI 的 ChatGPT for Academic Researchers 项目），最终手稿由人类作者大幅修订并对全部数学主张独立负责；Aaronson 在 [11 月 25 日博客](https://scottaaronson.blog/?p=10379)中感慨，这项在 2025 年足以问鼎年度复杂度顶刊的成果如今在洪流中几乎未引起波澜。论文目前为预印本，尚无独立 Lean 形式化与期刊审稿结论。
+
+<a id="riemann-hypothesis-2026"></a>
+
+## 2026-11-20｜黎曼猜想与广义黎曼猜想：Lean 证明与社区认证
+
+> **背景**：黎曼猜想（RH）由 Bernhard Riemann 于 1859 年提出，断言黎曼 $\zeta$ 函数的所有非平凡零点均位于临界线 $\operatorname{Re}(s)=1/2$ 上，是 Clay 七大千禧年大奖难题之一。广义黎曼猜想（GRH）将其推广到所有 Dirichlet $L$ 函数 $L(\chi,s)$（进一步还有针对一般数域与自守 $L$ 函数的扩展黎曼猜想 ERH）。一个多世纪以来，无条件无零区域长期未能离开 $\operatorname{Re}(s)=1$ 邻域，直至 2026 年 10 月 OpenAI 公布 $\operatorname{Re}(s)>7/8$ 的[准黎曼猜想证明](#quasi-rh-2026)。
+
+11 月 20 日，Anthropic 数学家 **Levent Alpöge** 公开一份 4 页说明 [`alpo.ge/remark.pdf`](https://alpo.ge/remark.pdf) 及完整的 Lean 4 源码归档，宣布与内部版 **Claude** 协作完成了**黎曼猜想与全部 Dirichlet $L$ 函数广义黎曼猜想**的机器检查证明。由于尝试让模型直接展开成人类可读文本时产出了逾 25 万页冗长草稿，Alpöge 选择先只发布可直接验证的 Lean 源码：据社区核查库 [`leanprover-community/riemann-hypothesis`](https://github.com/leanprover-community/riemann-hypothesis) 统计，原始归档包含 **17.5 万个文件、约 1,737 万行无注释代码**（导出给独立内核检查的证明文件达 61.57 GB）。
+
+证明直接采用 Mathlib 原生定义覆盖 RH 与全部 Dirichlet $L$ 函数的 GRH，并桥接验证了 DeepMind [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d8d031d4998c78575159ccab9a7a9e95ce043883/FormalConjectures/Millennium/RiemannHypothesis.lean) 中的目标命题。范围上，一般数域的 Dedekind $\zeta$ 函数与更广泛的自守 $L$ 函数（ERH）**尚未包含在此次提交中**。人机分工方面，Alpöge 把握整体概念转向——他把 10 月 OpenAI 的 Siegel 零点证明看作数域上“重数为 1 的 Stepanov 方法”，推动向高重数自守框架推广；而 Claude 提出了串联迭代 theta 提升链的关键突破，并包揽了绝大多数高秩自守形式与 Lean 工程实现。
+
+11 月 21 日，**Lean 与 Mathlib 社区**发表由 Lean FRO 与 Mathlib Initiative 背书的[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，罕见地正式认证*“黎曼猜想的陈述与证明均正确”*。截至 11 月 25 日，以 MIT 数学家 **Andrew Sutherland**（核查主页见 [`math.mit.edu/~drew/grh/`](https://math.mit.edu/~drew/grh/)）为核心的社区团队已完成全部四项独立核查（见[核查笔记](https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md)）：
+
+- **陈述可靠与初等交叉检验**：除直接对齐 Mathlib 既有定义外，社区还将该证明与独立仓库拼接，无条件推出了完全不涉及 $\zeta$ 函数定义的初等算术命题——**Robin 不等式**、**Lagarias 不等式**及分圆域理想版 Robin 不等式，基本排除了“定义写错导致空证”的可能。
+- **独立隔离重编**：在无网络只读沙箱中重新编译全部源码，并导出与原始结果逐字节一致的 61.57 GB 证明文件。
+- **公理审计与比对**：所有主定理仅依赖 Lean 三条标准公理（`propext`、`Classical.choice`、`Quot.sound`），无 `sorry`、`axiom`、`native_decide` 或 I/O 操作，并通过 `Comparator` 比对。
+- **多独立内核重放**：因原版在约 67 个文件中使用了跳过 elaborator 检查的元编程策略（如 `kexactB`），团队在脱离源码的导出文件上逐一跑通了官方默认内核与偏执内核（`leanchecker`）、独立重写的 `lean4lean`、独立 Rust 内核 `nanoda`，以及自带形式化相容性证明的经验证内核 `con-leche` 与 `con-ron`。
+
+**思路概览与导读**：证明并未沿袭 Hilbert–Pólya 谱算子或非交换几何路线，而是把雪比雪夫“整除性不超过数值大小”的古典思想与 Stepanov 证明有限域黎曼猜想的高重数多项式法搬运到数域——先将 RH 归约到长区间上的单侧上界，再利用 CM 域 theta 级数与大辅助素数消除取整锯齿并覆盖全部素数，最后通过串联长度 $m\approx\sqrt x$ 的迭代 theta 提升链将误差压至 $x^{1/2+\varepsilon}$（底层动用了 Iwasawa 理论、Kato 欧拉系统、棱柱 $F$-晶体与相对迹公式等现代工具）。原始纲要可参阅 Alpöge 的 [`remark.pdf`](https://alpo.ge/remark.pdf)，后续社区整理的多份长篇人类可读导读见下文。
+
+**社区解读、同期手稿与争议**：证明虽已通过机器复核，但距离人类真正读懂仍有很长一段路。11 月 24 日，数学界通过陶哲轩的[博客](https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/)发起公开协作项目 [**G.R.H. Polymath**](https://rh-polymath.zulipchat.com)，合力将机器证明整理成人类可读论文。颇具戏剧性的是，就在 11 月 20 日同一天，Ravi Vakil 匆忙公布了 **Alessandro Masullo** 耗时多年纯人工撰写的 940 页手稿 [*The Music of the Primes*](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/)（走非交换几何路线），但 John Baez 在 [11 月 22 日的梳理](https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/)中指出其已曝出两处关键技术疑点。围绕“机器验证能否替代人类理解”，学界分歧明显：Andrew Sutherland 与 Scott Aaronson（[博客](https://scottaaronson.blog/?p=10344)）认可证明成立（同时强调仍需数年提炼概念），而**人类数学协会（AHM）**则发表措辞严厉的[声明](https://proofsandprompts.com/2026/11/21/ahm-statement-on-the-announced-proof-of-the-riemann-hypothesis/)，反对以无人能读懂的巨型代码替代人类理解与学术对话。截至 11 月 26 日，[Clay 研究所](https://www.claymath.org/news/)尚未就此表态（按章程须待成果在同行评审期刊发表并经两年检验）。
+
+**11 月 25 日压缩重写版**：针对原版 1,737 万行难以本地编译与阅读的问题，Anthropic 的 **Luke Sernau** 等人协同 Claude 开源了大幅压缩重写版 **[`lsernau/grh-lean`](https://github.com/lsernau/grh-lean)**（Apache 2.0），包含两套基于 Lean v4.35.0、证明相同五条主定理且彻底去掉 `kexactB`/`kcopy` 等元编程写法的实现：
+
+- **可读版（`grh/`）**：缩至 **803 个文件、约 30 万行代码**（压缩约 58 倍），拆分为文献背景库 `src/Lib` 与新证明主线 `src/New`，并附导览文档；
+- **极简压缩版（`grh-compact/`）**：进一步压至 **794 个文件、约 7.6 万行代码**（压缩约 228 倍），普通工作站 1–2 小时即可从源码全量编译。
+
+11 月 26 日，Andrew Sutherland 在 [`math.mit.edu/~drew/shortgrh/`](https://math.mit.edu/~drew/shortgrh/) 确认两版本均已通过离线沙箱重编及 `lake comparator --paranoid` 多内核全套检查；社区主仓库 [`leanprover-community/riemann-hypothesis`](https://github.com/leanprover-community/riemann-hypothesis) 也已将 `main` 分支切换至可读版 `grh/`。不过仓库仍注明：压缩版代码与文档均由 Claude 生成，目前仅通过机器检查，尚无人类数学家通读全文或配套论文。
+
+**人类可读重构手稿（11 月 24–26 日）**：针对原版与压缩版均缺乏传统论文的现状，社区迅速产出了多份 AI 辅助整理的常规数学手稿，其中传播最广的是亚利桑那州立大学 **Jimmie Adriazola** 在 [`jimjamzola/RH-Alpoge-Reconstruction`](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) 发布的 [*The Alpöge Proof of the Riemann Hypothesis*](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/manuscript/main.pdf)——该稿从原版 20 日归档的终端声明 `riemannHypothesis` 反向梳理依赖图，由最初 66 页笔记、225 页初稿、24–25 日热传的 **287 页**版本，于 11 月 25 日进一步修订至 **297 页**，按两大部分系统重构证明主线（Part I 从 Landau 素数和判据与 Stepanov 重数思想归约到算术定理 Theorem A；Part II 展开迭代 theta 提升链、Bessel Poincaré 级数、高度与协体积估计、扭曲素数处上同调/同余界及总装）。作者明确披露其本人并非数论专家，文稿借助 Claude、GPT 与 Kimi 协助整理，目前仅 60 处段落建立了与原 Lean 声明的索引对照，第 18.7 节亦列出了尚待数学核验的比较与文献输入，**尚未经过同行评审，也不构成独立于 Lean 的完整传统证明**。同期主要可读化进展还包括：
+
+- **Michael O. Rubinstein**（滑铁卢大学）的解析数论风格导读已由 164 页 v1 更新至 **265 页 v2**（11 月 22 日，[`zeta-paper_v2.pdf`](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf)），专攻黎曼 $\zeta$ 函数情形并将主不等式归约至 13 条经典表述假设；
+- **Sahibzada Allahyar** 发布了 51 页脉络导读（[`reconstruction.pdf`](https://github.com/sahibzada-allahyar/math/blob/main/preprint/alpoge-riemann/reconstruction.pdf)）；
+- 针对 25 日压缩版 `lsernau/grh-lean`，[`nasqret/riemann-rev`](https://github.com/nasqret/riemann-rev) 于 11 月 26 日发布了按 24 个形式化单元逐条链接至 Lean 源码行的工作稿 [`handout.pdf`](https://nasqret.github.io/riemann-rev/writeup/handout.pdf)，另有面向研究生的分卷教材项目 [`tamnd/grh-lean-handbook`](https://github.com/tamnd/grh-lean-handbook)。
+
+上述长篇手稿目前均含大量 AI 辅助写作内容且尚无人类专家通读审稿，真正的传统学术认证仍有待 G.R.H. Polymath 及数论界后续逐行检验。
+
+<a id="unforced-ns-2026"></a>
+
+## 2026-11-20｜无外力 Navier–Stokes：三维爆破与 Lean 证明
+
+> **背景**：2026 年 9 月 OpenAI 公布的三维 Navier–Stokes 有限时间奇点证明包含非零光滑外力 $f\ne 0$（对应 Clay 千禧年问题的 C/D 版本）；而**无外力（$f=0$）**情形下三维不可压 Navier–Stokes 方程是否会从光滑初值在有限时间内爆破，直指流体力学与千禧年难题最核心的物理情形。
+
+就在公布黎曼猜想证明的同一天，Levent Alpöge 与 Tristan Buckmaster 在大量 AI 辅助下公布了无外力三维不可压 Navier–Stokes 方程有限时间奇点的证明与 Lean 4 形式化仓库 [`tristanbuckmaster/navier-stokes`](https://github.com/tristanbuckmaster/navier-stokes/)（见陶哲轩 [11 月 20 日博客](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/)与 Tristan Buckmaster 的[说明](https://mastodon.social/@tristanbuckmaster/117649035783718539)）。
+
+据陶哲轩介绍，其总体路线与流体界预期路径一致——先通过数值计算构造近似的离散自相似（discretely self-similar）解，再用严格微扰理论将其转化为精确解；文稿原则上人类可读、策略清晰，但尚需进一步润色才能达到传统期刊的专业写作水准。该工作目前处于初公布阶段，多内核独立复核与 PDE 专家逐行审读仍在进行中，Clay 研究所亦尚未发表评论。
+
+## 2026-11-20｜无外力 Euler 方程：三维爆破与 Lean 证明
+
+> **背景**：无外力三维不可压 Euler 方程（零黏性理想流体）在光滑周期边界（三维环面 $\mathbb T^3$）上是否会在有限时间内形成奇点，是偏微分方程与流体力学延续数十年的核心难题。
+
+同日，Levent Alpöge、Tristan Buckmaster 与 Matei Coiculescu 在大量 AI 辅助下公开了无外力三维不可压 Euler 方程的人类可读有限时间爆破证明（论文 [`cc.pdf`](https://cims.nyu.edu/~tristanb/cc.pdf) / `arXiv:2611.26772`）及 Lean 4 形式化仓库 [`mcoiculescu/EulerBlowupPublic`](https://github.com/mcoiculescu/EulerBlowupPublic)。
+
+11 月 23 日，Coiculescu 在陶哲轩博客发表[客座技术阐释](https://terrytao.wordpress.com/2026/11/23/finite-time-singularity-formation-for-the-three-dimensional-euler-equations/)，详述如何以多尺度 Craik–Criminale 剪切波为基本模块，并通过边值问题（对应 Arnold 测地流上的 Jacobi 场）反选光滑初值，将近似多尺度解修正为三维环面 $\mathbb T^3$ 上在有限时间内爆破的精确光滑解。目前其多内核独立复核与专家逐行审读仍在进行中。
+
+## 2026-11-17｜最小模型纲领：二至四维 Lean 形式化
+
+> **背景**：双有理几何的最小模型纲领（MMP）试图通过极值收缩与翻折（flip），将高维代数簇化简为最小模型或 Mori 纤维空间。三维情形由 Mori 与 Shokurov 解决，BCHM 建立了一般型与带缩放情形；但四维 log canonical 对的无条件翻折终止性长期悬而未决。
+
+Axiom Math 公布二至四维最小模型纲领的完整 Lean 4 形式化（[说明文章](https://axiommath.ai/research/the-minimal-model-program-formalized/)、[`AxiomMath/MMP`](https://github.com/AxiomMath/MMP)），全库约 210 万行代码、约 2,270 个模块，构建于 Mathlib 与 Axiom 的 Stacks Project 形式化底座之上。
+
+除古典二维与三维相对 log MMP 外，四维主定理（特征零代数闭域上带 rational boundary 的射影 log canonical 四维簇，不假设 $\mathbb Q$-阶乘性或伪有效性，每个极大 MMP 均在有限步内终止于 $K+B$ nef 的模型或 Mori 纤维空间）直接形式化了 OpenAI 10 月 6 日发布的 *Termination for projective log canonical fourfolds with rational boundary*。仓库声明全库无 `sorry`、`native_decide` 或额外公理，仅依赖 Lean 三条标准公理（`propext`、`Classical.choice`、`Quot.sound`）；同时明确说明约 2,270 个模块由 AI 智能体编写、经 Lean 内核检查，但**尚未经过人工代码审读**，形式化定义与双有理几何经典语境的对齐仍待专家核查。
+
+## 2026-11-17｜黑洞物理与模自举：谱隙最优界与三圈相变
+
+> **背景**：在二维共形场论与三维 AdS 引力的全息对偶中，无自旋模自举仅利用环面配分函数的模不变性，对大中心荷 $c$ 下最轻非真空原初态维数 $\Delta_1 \le c/\Lambda + o(c)$ 给界；此前解析纪录停在 $\Lambda \approx 8.503$，数值迹象指向约 $9.1$。另一方面，弱耦合 $\mathcal N=4$ 超对称 Yang–Mills 理论中的 Hawking–Page 黑洞相变究竟是一阶突变还是连续相变，自 2003 年起便归结为三圈 Polyakov 圈有效作用量四次项系数的正负号。
+
+Anthropic 发布[研究博客](https://www.anthropic.com/research/claude-black-hole-physics)，公布 Claude Fable 5.2 及内部研究模型解决上述两项理论与数学物理开放问题，两篇预印本已于 11 月 7 日发布在 Hexagon：
+
+- **无自旋模自举精确极限**（[预印本](https://hexagonmath.org/2611.00174v1)）：Claude 从数值趋势中识别出潜在规律，引入势论与谱曲线方法，证明大 $c$ 极限下的精确最优斜率为 $\Lambda_V = 12\pi^2/(\pi^2 + 4\,\mathrm{arcsinh}^2 1) \approx 9.1266$，给出显式泛函界 $\Delta_1 < c/\Lambda_V + 0.483\,c^{1/3} + O(1)$，并证明同类线性泛函无法再实质压低这一阈值（意味着无自旋模自举无法单独触及 $c/12$ 的 BTZ 黑洞阈值）。其中最优性一侧沿用了 OpenAI 八月球堆积证明的思路；Anthropic 公告称相关定理已于 9 月在 Lean 中完成形式化验证，公开版 Claude Opus 5.5 后来亦独立复现。
+- **弱耦合 Hawking–Page 相变**（[预印本](https://hexagonmath.org/2611.00175v1)）：多智能体协作在哈密顿微扰框架下完成三圈计算，几乎每项数值均由两个独立智能体交叉核验，得到四次项系数 $b = -1.48\times10^{-3}\lambda^2 < 0$，确认弱耦合下相变仍为一阶突变。
+
+两篇预印本标注为 AI 生成为主、由物理学家核查主要结果并在已知子扇区与文献对拍；它们尚未经过传统期刊同行评审，也未直接构造出完整的量子引力理论。
+
+<a id="yang-mills-assessment-1"></a>
+
+## 2026-11-10｜四维纯 Yang–Mills：独立工作组评估与源码
+
+> **背景**：10 月 26 日 OpenAI 公告获得四维纯 Yang–Mills 及 QCD 等理论的严格存在性证明，并将材料移交由 Michael R. Douglas、David J. Gross（主席）、Arthur Jaffe、Igor R. Klebanov 与 Nikita Nekrasov 组成的独立工作组代管评估（见[10 月 26 日条目](#yang-mills-qcd)）。
+
+11 月 9 日，工作组发布[第三份声明](https://www.kitp.ucsb.edu/sites/default/files/3rd-Statement-About-Quantum-YangMills-Theory_Nov-9.pdf)，并于次日公开两座仓库：原样保存 OpenAI 10 月 28 日提交源码的 [`yang-mills-group/OpenAI-YM-20261028`](https://github.com/yang-mills-group/OpenAI-YM-20261028)，以及工作组的独立核查仓库 [`yang-mills-group/YM`](https://github.com/yang-mills-group/YM) 与[首份评估报告](https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf)（Assessment 1）。
+
+**首份评估结论与局限**：工作组确认，OpenAI 10 月 28 日提交的 Lean 证明成立——对任意单紧规范群，均可从四维 Wilson 格点规范理论的标度极限构造出满足 Wightman 公理的非平凡相对论性量子场论（含规范不变局域场、平移 Ward 恒等式、迹反常短距渐近律、单圈渐近自由及 OPE 余项界）。工作组在 Lean 4.32.0 下全量重编 9,470 个模块（仅依赖三条标准公理），编写更强的联合验收定理并通过 Comparator 检查，但同时指出代码冗余严重、尚未跑第三方外部内核，且工作组**尚未完全读懂证明的数学细节**。
+
+**11 月 25 日第二份评估**：工作组在 [`yang-mills-group/YM`](https://github.com/yang-mills-group/YM) 发布了对 OpenAI 11 月 4 日更新提交（[`OpenAI-YM-20261104`](https://github.com/yang-mills-group/OpenAI-YM-20261104)）的 [11 月评估摘要](https://github.com/yang-mills-group/submissions/blob/main/docs/assessments/november-4-assessment.pdf)（PDF）。该版本在继承 10 月存在性构造的基础上，澄清了格点场归一并新增**在任意有限阶 $N$ 上与提交的 Landau 规范 $\overline{\mathrm{MS}}$ 微扰图参考相匹配**（并非断言级数收敛），相关 Existence 与 Matching 目标均仅依赖标准公理通过 Comparator 检查；但工作组同时提醒，所提交的微扰图参考与传统 Yang–Mills 微扰理论在全阶上是否完全一致仍处于非常有限的人工审读阶段。
+
+需要强调的是，**10 月与 11 月两次提交均未解决完整的 Jaffe–Witten 千禧年问题**：它们没有证明正质量隙（mass gap）、无限体积极限唯一性或真空唯一性；QCD 与统一补全模型同样不在已评估范围内。此外，**Alpöge 与 Sussman 11 月 15 日的提交**仍在评估中。
+
+## 2026-11-09｜Property F 猜想：非退化方向证明与形式化
+
+> **背景**：在张量范畴与拓扑量子计算中，Property F 猜想将辫融合范畴的辫群表示是否恒有有限像（Property F），与范畴是否“弱整”（weakly integral，单对象量子维数平方为整数）联系起来；非弱整性是任意子编织实现通用量子计算的必要条件之一。
+
+Justin Asher、Jonah Berean-Dutcher、Clay Córdova、Julio Parra-Martinez 与 Richard Tuddenham 提交预印本 [`arXiv:2611.12836`](https://arxiv.org/abs/2611.12836)，证明**每个具有 Property F 的非退化 pivotal 辫融合范畴都是伪酉且弱整的**（特别地，所有具 Property F 的模张量范畴皆为弱整），无需预先假设球面性或伪酉性，并通过 Drinfeld 中心推广至一类退化情形。
+
+论文致谢 Project Numina 与 XTX Markets 提供算力与合作，并同步公开了完整的 Lean 4 形式化仓库 [`project-numina/mtc`](https://github.com/project-numina/mtc)（另引用同期独立工作 Li–Ruan `arXiv:2611.06505`）。该结论解决的是 Property F 蕴含弱整性这一方向，完整等价猜想的逆方向（弱整是否必具 Property F）仍是另一问题；论文目前为预印本。
+
+## 2026-11-06｜Aaronson–Ambainis 猜想：无超多项式量子查询加速
+
+> **背景**：Aaronson 与 Ambainis 于 2008–2009 年猜想，任何布尔立方体上的有界低次实多项式 $p:\{0,1\}^N \to [0,1]$（次数至多 $d$、方差至少 $\varepsilon$），必存在某个坐标的影响力（influence）至少为 $(\varepsilon/d)^{O(1)}$。若该猜想成立，则对随机无结构输入的判定问题，量子查询算法相比经典查询算法至多有多项式加速，从而回答 Fortnow 与 Rogers 在 1998 年关于随机 oracle 下能否分离 $\mathsf P$ 与 $\mathsf{BQP}$ 的问题。
+
+Physical Superintelligence（PSI）的 David Turturean（Jim Halverson、Phiala Shanahan 担任顾问）公布[证明公告](https://psi.inc/research/aaronson-ambainis/)、论文及 [Lean 4 仓库](https://github.com/physical-superintelligence/aaronson-ambainis)。团队用内部研究框架调度**非公开版 Anthropic Claude 模型**，在运行第三天得出完整并通过 Lean 检查的证明，随后两度加强定量界，最终证明存在坐标 $i$ 满足
+
+$$
+\operatorname{Inf}_i[p] \ge \frac{8\sqrt{15}}{125\pi^4}\,\frac{\varepsilon^{5/2}}{d^6} \ge \left(\frac{\varepsilon}{d}\right)^7.
+$$
+
+证明沿 Shachar Lovett 与 Jiapeng Zhang 的分数证书（fractional certificate）框架展开，借助单项式矩阵行列式的最低次项构造出加强版的配对不等式（扩展了 David Reimer 的蝴蝶引理），借此替代了 Lovett–Zhang 遗留的猜想，并结合了 Agarwal–Ben-David、Kulkarni–Tal 与 Filmus–Hatami–Keller–Lifshitz 等人的既有结果。
+
+仓库将目标命题 `PrintedConjecture` 写在仅导入 Mathlib 的独立文件中，无 `sorry` 与额外公理，并通过 `leanchecker`、独立内核 `lean4lean` 以及 Comparator（含 Rust 内核 `nanoda`）重放验证。Scott Aaronson 在 [11 月 8 日博客](https://scottaaronson.blog/?p=10295)中确认该成果，同时澄清它**不否定一般意义上的量子优势**——既不影响 Shor 算法等利用周期结构的问题，也不影响量子物理模拟或 Yamakawa–Zhandry 类随机 oracle 搜索问题。此前于 8 月解决浅深度情形的 Guy Blanc、Jordan Docter、Carmen Strassle 与 Li-Yang Tan 已审读证明并撰写[专家简明导读](https://guyblanc.github.io/AA_Exposition.pdf)；11 月 9 日亦有研究者基于该核心证书不等式给出了 5 页自包含简化证明。
+
+## 2026-11-04｜Stacks Project：全量形式化与 Weil、Faltings 接力
+
+> **背景**：由哥伦比亚大学 Johan de Jong 于 2005 年发起的 Stacks Project 是现代代数几何的开源基础百科，篇幅约 7,500 页，以永久四字符 tag 组织交换代数、概形、层上同调与代数叠之间庞大的依赖网络。
+
+11 月 4 日，Axiom Math 公布 Stacks Project 全量 Lean 4 形式化（[说明文章](https://axiommath.ai/research/the-stacks-project-formalized/)、[`AxiomMath/Stacks`](https://github.com/AxiomMath/Stacks)，侧边对照站 [stacks.axiommath.ai](https://stacks.axiommath.ai/)），规模约 1,600 万行代码、约 64,000 个模块，覆盖全部可形式化 tag，并同步标注对应的 Grothendieck EGA 与 SGA 编号。形式化过程中，智能体在原文本里定位出数十处缺失假设、正特征边界疏漏或过度推广的命题，为其中部分构造了反例并补充修复路线。仓库分为 `StacksCore`（人工审读）与 `StacksFrontier`（AI 生成、经 Lean 内核检查、待人工审查）两层，全库无 `sorry` 与 `native_decide`，仅依赖 Lean 标准公理；鉴于 Johan de Jong 已于 10 月 21 日请求暂勿向上游仓库提交 AI 生成的评论与 PR，Axiom 将形式化与反例保留在独立开源仓库中。
+
+以此为底座，Axiom 在随后一周内接连公布了多项经典代数几何与代数成果的完整 Lean 4 形式化（并进一步支撑了 11 月 17 日的四维 MMP 形式化）：
+
+- **Weil 猜想（11 月 6 日）**：[`AxiomMath/Weil`](https://github.com/AxiomMath/Weil) 与[说明文章](https://axiommath.ai/research/the-weil-conjectures-formalized-in-lean/)形式化了全部四项古典 Weil 猜想（有限域上光滑射影代数簇 zeta 函数的有理性、函数方程、Betti 数比较与有限域黎曼猜想），主线参考 Freitag–Kiehl 专著，关键的 Deligne 权估计取自 Stacks Project 形式化库（Tag 03VH，沿 Laumon 的 Fourier 变换路线）。全库约 980 个模块，逐字证明了仅依赖 Mathlib 定义的 LeanEval [`weil_conjectures`](https://lean-lang.org/eval/problems/weil_conjectures/) 命题。
+- **簇代数教材前七章（11 月 10 日）**：发布对应 Lean 形式化（[说明文章](https://axiommath.ai/research/cluster-algebras-formalized-in-lean/)）。
+- **Faltings 定理（11 月 12 日）**：[`AxiomMath/Mordell`](https://github.com/AxiomMath/Mordell) 与[说明文章](https://axiommath.ai/research/faltings-theorem-formalized/)采用 Vojta–Bombieri 路线完成原 Mordell 猜想的首次机器验证证明，专用代码约 11 万行（约 430 个模块），复用约 640 万行 Stacks Project 基础设施，同样逐字证明仅依赖 Mathlib 定义的 LeanEval [`faltings`](https://lean-lang.org/eval/problems/faltings/) 命题。
+
+上述后续项目均属既有经典数学的机器形式化，无 `sorry`、`native_decide` 或新增公理；仓库同时注明代码由 AI 智能体编写，**尚未经过人工审读**。
+
+<a id="anthropic-eth"></a>
+
+## 2026-10-27｜Anthropic / Claude：独立否定 ETH 与形式化
+
+就在 OpenAI 公布 ETH 反例次日，Anthropic 在 [`anthropics/formal-math/eth`](https://github.com/anthropics/formal-math/tree/main/eth) 公开由内部研究版 Claude 独立发现的论文 *A $2^{o(n)}$ Time Algorithm for 3-SAT* 及其 Lean 4 形式化。与 OpenAI 路线相近，该工作构造单个确定性图灵机，对 $n\ge4$ 个变量、$m\ge2$ 个子句的任意 $k$-CNF 公式精确计数满足赋值，时间界为
+
+$$
+2^{O\!\left(\min\left\{k^2 n\log\log n/\sqrt{\log n},\; k m/\sqrt{\log m}\right\}\right)},
+$$
+
+核心同样基于网格上的张量网络递归收缩，取 $k=3$ 即直接否定 ETH。
+
+仓库将主命题（`ETHIsFalse` 与 `MainTheorem`）写在仅导入 Mathlib 的单文件 `MainResults.lean` 中，依托 Mathlib 图灵机定义，无 `sorry`、仅依赖三条标准公理，并通过 Comparator 及独立内核 `nanoda` 验证。仓库强调该界纯属渐近意义、对实际 SAT 求解没有实用含义，并附注称给公开版 Claude Opus 5.5 提供约百字的核心思路提示，即可自行推导出 $O(2^{\delta n})$ 版本的 ETH 否定。
+
+## 2026-10-26｜有限单群分类定理：4,310 万行形式化与勘误
+
+> **背景**：有限单群分类定理（CFSG，又称“巨型定理”）断言每个有限单群必为循环群、交错群、16 族 Lie 型单群或 26 个散在单群之一。其第一代证明分散于约百位数学家的 500 余篇论文、共约 15,000 页，被视为人类历史上篇幅最长的数学证明。
+
+Axiom Math 公布有限单群分类定理首个完整机器检查证明（[说明文章](https://axiommath.ai/research/the-enormous-theorem-formalized/)、[`AxiomMath/CFSG`](https://github.com/AxiomMath/CFSG)，浏览站 [cfsg.axiommath.ai](https://cfsg.axiommath.ai/)）。团队自 10 月 2 日启动，历时 24 天指挥数十个 AxiomProver 智能体沿第一代证明路线生成约 **4,310 万行** Lean 4 代码（基于 Mathlib 并复用约 120 万行 `Qiuzhen-CFSG` 代码），期间向原分类核心学者 Richard Lyons 与 Ronald Solomon 咨询证明路径。
+
+形式化过程在已发表文献中检出 **34 处值得注意的偏差**，包括 Aschbacher–Smith 准薄群专著中一处涉及 $\mathrm{SL}_2(5)$ 的等式反例，以及 John Walter 1986 年非平衡群定理（UGT）论著中一处闭包断言的反例（$\mathrm{PSL}_2(49)$ 的域对合中心化子导出被排除的 $\mathrm{PSL}_2(7)$）。为修补这一缺口，AxiomProver 借助 Solomon 1976 年的极大 2-分量理论，证明并形式化了一项新的群论结果（*Preservation of simple tops*）。11 月 16 日，Axiom 又公开应用项目 [`CFSG-applications`](https://axiommath.ai/research/beyond-the-classification-what-the-cfsg-corpus-unlocks/)，展示借助该语料库在每题不到一天内形式化了 30 条跨两个世纪的已发表群论定理（含 Hall–Paige 猜想对全部 26 个散在单群的条件形式化，并指出 Giulietti–Korchmáros 2019 论文漏列 $\mathrm{SL}(2,3)$）。
+
+该项工作属既有经典定理的形式化，全库无 `sorry`、`native_decide` 或自定义公理。但 Kevin Buzzard 在 [11 月 12 日的分析](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)中提醒，该项目采用的目标命题取自 AI 生成的 [TauCeti](https://github.com/TauCetiProject/TauCeti) 库，其陈述文件导入逾 25 万行代码，其中约 5,600 行关键定义（涵盖多数尚未进入 Mathlib 的散在单群构造）**尚未经过人类专家逐一核验**。
+
+<a id="local-smoothing-kakeya"></a>
 
 ## 2026-10-26｜局部平滑：全维挂谷与 Fourier 限制估计
 
@@ -42,7 +322,7 @@ $$
 
 据 [OpenAI 公告](https://openai.com/index/building-scientific-understanding-with-academic-communities/)，模型于 10 月 16 日产生证明，17 日完成形式化。[目前 Lean 已覆盖的结论](https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/docs/378.md)是：在规范编码长度 $L$ 下，用多项式空间达到 $(L+1)^{O_k(1)}2^{O_k(n(\log\log n)^2/\sqrt{\log n})}$。这个界比论文主定理多了一个 $\log\log n$ 因子，不过仍是次指数时间，足以否定 ETH。
 
-Aaronson 在 [10 月 26 日博客](https://scottaaronson.blog/?p=10239)中记录并讨论了这一结果。次指数时间当然不是多项式时间，所以这并没有解决 P 与 NP。依赖 ETH 的条件归约本身仍然成立，只是原来的困难性判断不能再靠这个假设支撑，相关工作也不会因此自动获得更快的算法。
+Aaronson 在 [10 月 26 日博客](https://scottaaronson.blog/?p=10239)中记录并讨论了这一结果。OpenAI 的[更新日志](https://github.com/openai/math/blob/main/history.md)注明，由 Russell Impagliazzo、Ramamohan Paturi 与 Ryan Williams 牵头的独立计算机科学家工作组正负责审读与阐释证明；次日 Anthropic 也公开了 Claude 的[独立 ETH 否定与 Lean 形式化](#anthropic-eth)。次指数时间当然不是多项式时间，所以这并没有解决 P 与 NP。依赖 ETH 的条件归约本身仍然成立，只是原来的困难性判断不能再靠这个假设支撑，相关工作也不会因此自动获得更快的算法。
 
 <a id="yang-mills-qcd"></a>
 
@@ -54,7 +334,7 @@ Aaronson 在 [10 月 26 日博客](https://scottaaronson.blog/?p=10239)中记录
 
 据公告，纯 Yang–Mills 存在性的自然语言证明于 9 月 9 日产生，QCD 证明于 9 月 18 日产生；10 月 16 日完成的是 Yang–Mills 存在性的 Lean 形式化，公告没有说明 QCD 和统一理论的全部结论都已完成形式化。
 
-独立工作组选择暂不公开模型原始证明，先自行撰写论述。截至 10 月 27 日，证明包还没有公开；Yang–Mills 千禧年问题要求的质量隙，同样不在此次公告的结论中。
+独立工作组（Michael R. Douglas、David J. Gross、Arthur Jaffe、Igor R. Klebanov、Nikita Nekrasov）在 10 月末[首份声明](https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf)中决定先审查再公开。11 月 10 日与 25 日，工作组已陆续公开纯 Yang–Mills 部分的 Lean 源码与两份评估（详见[独立工作组评估条目](#yang-mills-assessment-1)）；而 QCD 与统一补全的证明包仍未公开，Yang–Mills 千禧年问题要求的正质量隙同样不在现有结论中。
 
 ## 2026-10-19｜Siegel 零点：证明简化与有效常数
 
@@ -64,7 +344,7 @@ OpenAI 第 003 组的 *Uniform exclusion of Landau–Siegel zeros* 写道：存�
 
 10 月 20 日，他提出进一步量化常数的[公开挑战](https://terrytao.wordpress.com/2026/10/20/an-experimental-ai-math-challenge-using-tenth-discriminant-bounds-to-explore-arguments-ruling-out-siegel-zeroes/)，为假想的“第十个类数一判别式”寻找有效上界。这个挑战考察的是新方法的定量能力；类数一问题本身此前已有解答。
 
-[准黎曼界追踪项目](https://github.com/GTimG/QuasiRiemannTracker)持续收集后续改进，并区分提交与验证状态。
+[准黎曼界追踪项目](https://github.com/GTimG/QuasiRiemannTracker)持续收集后续改进并区分提交与验证状态：截至 11 月 15 日，该项目经 CI 形式化验证的 Dirichlet $L$ 函数无零半平面最佳界已从最初的 $7/8=0.875$ 推进至 **$\theta \le 0.873345856106\ldots$**（引入精确连续体接触与九次多项式孤立根验证）。此外，10 月 28 日 Maksym Radziwill 在 Courant 研究所作了准黎曼猜想专题报告（见陶哲轩 [10 月 27 日预告](https://terrytao.wordpress.com/2026/10/27/the-quasi-riemann-hypothesis/)）。11 月 20 日，Levent Alpöge 将 OpenAI 此处排除 Siegel 零点的论证视为数域上“重数为 1 的 Stepanov 方法”，进而与 Claude 协作推进并发布了完整的黎曼猜想与 Dirichlet 广义黎曼猜想 Lean 证明（详见[11 月 20 日专章](#riemann-hypothesis-2026)）。
 
 ## 2026-10-08｜Busy Beaver：超过 Graham 数与一致性机器压缩
 
@@ -72,7 +352,7 @@ OpenAI 第 003 组的 *Uniform exclusion of Landau–Siegel zeros* 写道：存�
 
 [Jeffrey Ketchersid 与 Claude 智能体的项目](https://github.com/jeff87654/busy-beaver)给出 **10 状态机器计分超过 Graham 数**的证明。Aaronson 在 [10 月 12 日的更新](https://scottaaronson.blog/?p=10169)中记录，团队还将“停机当且仅当 ZFC 不一致”的机器从 393 状态压缩到 335 状态。
 
-10 月 14-19 日，Mira-Cult 先给出 254 状态构造，mira-emmy 随后将其压缩到 **[253 状态](https://github.com/jeff87654/busy-beaver/tree/main/ZF)**，并给出 Coq 中的端到端等价性证明。10 月 22 日，仓库还记录了负责人运行 Gemini Argon 得到的 $BB(7)$ 候选和机器检查证明，并注明这些结果尚未经过 bbchallenge 社区审阅。
+10 月 14-19 日，Mira-Cult 先给出 254 状态构造，mira-emmy 随后将其压缩到 **[253 状态](https://github.com/jeff87654/busy-beaver/tree/main/ZF)**，并给出 Coq 中的端到端等价性证明。10 月 22 日，仓库记录了负责人运行 Gemini Argon 得到的 $BB(7)$ 候选和机器检查证明，并注明尚未经过 bbchallenge 社区审阅。10 月底至 11 月中旬，仓库继续利用 Gemini Argon 与项目代理批量刷新 $BB(11)$ 至 $BB(21)$、$BB(25)$、$BB(30/32/34)$ 及多符号 $BB(4,4)$、$BB(5,3)$、$BB(5,4)$ 的快速增长层级下界，全部附带无额外公理的 Coq 证明。
 
 这些结果给出了构造下界和更紧凑的一致性编码，但还没有确定 $BB(7)$、$BB(10)$ 的精确值。至于“停机当且仅当 ZFC 不一致”，这个等价性本身并不证明 ZFC 不一致。
 
@@ -119,11 +399,13 @@ OpenAI 第 003 组的 *Uniform exclusion of Landau–Siegel zeros* 写道：存�
 
 **撤稿与修订。** [10 月 7 日撤回的三篇](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/history.md)分别涉及分裂阿贝尔八维簇的 Weil 类、K3 曲面的 Kuga–Satake 对应及 K3 曲面乘积的有理 Hodge 猜想。[Lekili–Sheridan 于 10 月 22 日指出](https://arxiv.org/html/2610.30976v1)，论文混用自交符号约定，使构造留下次数为 2 的自交点，并在所分析情形下产生障碍，原先的无障碍 Lagrangian 浸入论证因此失效，需要新的数学输入修复。同日还有 14 篇修补了证明或澄清了条件，13 篇更新了引用，这些都不属于撤稿。CM 阿贝尔簇论文仍列于目录，使用另一条路线。
 
-本节的批量发布统计和论文链接仍采用 10 月 12 日版本。10 月 26 日新增局部平滑和 ETH 两篇手稿后，目录增至 **721 篇、373 组**，并补入 CM Hodge 形式化；这些更新见[新版本仓库](https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/README.md)与[更新日志](https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/history.md)。
+本节的批量发布统计和论文链接仍采用 10 月 12 日版本。10 月 26 日新增局部平滑和 ETH 两篇手稿后，目录增至 721 篇、373 组；11 月 23–24 日又先后补入 $\mathsf{VP}\ne\mathsf{VNP}$ 与第 379、380 组共 10 篇手稿（涵盖矩阵乘法精确指数 $9/4$、Valiant 谱系全分离、DFT/整数乘法对数指数 $1/2$、向日葵猜想、强多项式时间线性规划与多项式 Hirsch 反例，见上文 [11 月 23–24 日各条目](#matrix-mul-exact-2026)），使总目录增至 **730 篇、375 组**；这些更新见[新版本仓库](https://github.com/openai/math/blob/main/README.md)与[更新日志](https://github.com/openai/math/blob/main/history.md)。此外，OpenAI 该批手稿中的四维最小模型纲领论文已于 11 月 17 日由 Axiom Math 独立完成 Lean 形式化（见上文 11 月 17 日条目）。
 
-**社区修订。** 10 月 24 日，研究者在[陶哲轩博客](https://terrytao.wordpress.com/2026/10/24/oai-math-revised-a-community-hub-for-revising-openais-math-write-ups/)介绍 [`oai-math-revised`](https://github.com/mathcommunity/oai-math-revised/)，邀请大家共同改善手稿的可读性、补全引用，并建立可浏览的修订版本。项目侧重澄清陈述、依赖和证明，不为所收录论文作统一的正确性背书。
+**社区修订与验证审视。** 10 月 24 日，研究者在[陶哲轩博客](https://terrytao.wordpress.com/2026/10/24/oai-math-revised-a-community-hub-for-revising-openais-math-write-ups/)介绍 [`oai-math-revised`](https://github.com/mathcommunity/oai-math-revised/)，邀请大家共同改善手稿的可读性、补全引用，并建立可浏览的修订版本；项目侧重澄清陈述、依赖和证明，不为所收录论文作统一的正确性背书。11 月 13 日，袁新意、倪忆、孙晓明、肖梁、袁源、张瑞祥、郑凡等数学家又通过陶哲轩的[博客](https://terrytao.wordpress.com/2026/11/13/introducing-mathhelm-a-place-to-discuss-ai-generated-papers/)推出实名学术讨论平台 [**MathHelm**](https://mathhelm.org/)，集中收集对这批 722 篇手稿及其他 AI 论文的审读笔记与引用补充，并禁止用于 AI 模型训练。验证边界方面，Kevin Buzzard 在 [11 月 12 日文章](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)中指出，OpenAI 约 290 项附带 Lean 代码的条目中，约 38 项的形式化目标并非论文主定理（例如第 194 组宣称证明 Lech 重数猜想，Lean 代码实际仅涵盖推论 5.4），并强调评估 AI 生成的 Lean 证明须逐项核查陈述对齐、沙箱重编、Comparator 比对以及多独立内核复核（Lean 官方已于 10 月中旬起引入经验证内核 `con-leche` 与 [Lean Kernel Arena](https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels/)）。
 
 相关解读：[Aaronson 综述](https://scottaaronson.blog/?p=10169)；[Persiflage 数论解读](https://galoisrepresentations.org/2026/10/08/a-brief-digest-of-some-new-openai-results/)；[Kalai 综述](https://gilkalai.wordpress.com/2026/10/07/updates-sharing-ai-progress-on-mathematics-amazing-and-my-lecture-plans/)；[数学物理专家访谈](https://www.scientificamerican.com/article/the-most-exciting-claims-from-openais-heap-of-new-proofs/)。
+
+<a id="quasi-rh-2026"></a>
 
 ## 2026-10-06｜准黎曼猜想：固定半平面的无零区域
 
@@ -131,7 +413,7 @@ OpenAI 第 003 组的 *Uniform exclusion of Landau–Siegel zeros* 写道：存�
 
 OpenAI [第 003 组](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf)称，$\zeta(s)$ 及所有 Dirichlet $L$ 函数在 **$\operatorname{Re}(s)>7/8$** 的半平面无零，另一路线得到 **$\operatorname{Re}(s)>11/12$**。$7/8$ 结论还覆盖 $\mathbb Q(\sqrt{-3})$ 上的有限阶 Hecke $L$ 函数；主特征在 $s=1$ 的极点不在函数取值的通常论域内。
 
-固定半平面界把零点统一推离实部 1，因而可以改善素数分布的误差估计。[Persiflage 的解读](https://galoisrepresentations.org/2026/10/08/a-brief-digest-of-some-new-openai-results/)讨论了它与既有无零区域的区别。但它没有证明零点全部位于临界线，也不覆盖任意数域、任意 $L$ 函数。仓库的 [Lean 范围说明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/003.md)未包含论文全部后续应用。
+固定半平面界把零点统一推离实部 1，因而可以改善素数分布的误差估计。[Persiflage 的解读](https://galoisrepresentations.org/2026/10/08/a-brief-digest-of-some-new-openai-results/)讨论了它与既有无零区域的区别。但它没有证明零点全部位于临界线，也不覆盖任意数域、任意 $L$ 函数。仓库的 [Lean 范围说明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/003.md)未包含论文全部后续应用。（此后在 11 月 20 日，Alpöge 与 Claude 公布了覆盖全部 Dirichlet $L$ 函数临界线的完整证明，见[11 月 20 日专章](#riemann-hypothesis-2026)。）
 
 ## 2026-10-06｜Hilbert 第十问题：有理数版本被证明不可判定
 
@@ -167,7 +449,7 @@ OpenAI [第 002 组](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b208
 
 OpenAI 第 102 组给出了 [UGC 的证明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)，并给出 Max-Cut 的 Goemans–Williamson 近似比、Vertex Cover 的二倍阈值，以及 Min-UnCut 和有向反馈顶点集常数因子困难性的直接归约。相关最优性结论由此不再依赖 UGC 假设。
 
-这里证明的是 NP-hardness：若能高效越过相应阈值，就能导出 NP 问题的多项式时间算法；但它本身并没有证明 $\mathsf P\ne\mathsf{NP}$。仓库公开了[五项形式化的范围说明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/102.md)。[Dana Moshkovitz 的初读](https://scottaaronson.blog/?p=10169)认为构造不同于熟悉的 long code、short code，同时指出原文难读，引用和解释也不足。
+这里证明的是 NP-hardness：若能高效越过相应阈值，就能导出 NP 问题的多项式时间算法；但它本身并没有证明 $\mathsf P\ne\mathsf{NP}$。仓库公开了[五项形式化的范围说明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/102.md)。[Dana Moshkovitz 的初读](https://scottaaronson.blog/?p=10169)认为构造不同于熟悉的 long code、short code，同时指出原文难读，引用和解释也不足；11 月上旬她在 UT Austin 作了三小时公开讲座，拆解 AI 发现的新型树状编码如何绕开 Long Code 与 Hadamard Code 的障碍（录像见 Aaronson [11 月 10 日博客](https://scottaaronson.blog/?p=10318)），完整可靠性分析与人类整理版论文仍在进行中。
 
 ## 2026-10-06｜$\mathsf L=\mathsf{RL}=\mathsf{BPL}$：对数空间的去随机化
 
@@ -183,7 +465,7 @@ OpenAI [第 103 组](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b208
 
 OpenAI [第 107 组](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf)称，复数域上 **$\omega\le9/4=2.25$**，即对每个 $\varepsilon>0$，都存在算术复杂度为 $O_\varepsilon(n^{9/4+\varepsilon})$ 的算法。同组还改进矩形矩阵乘法，并给出任意固定域上的另一上界 $\omega<2.371054886006746$。
 
-[形式化说明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/107.md)分别列出复数域和一般域的命题。这里统计的是[算术运算次数](https://scottaaronson.blog/?p=10169)，不是大数位复杂度；它也不保证存在复杂度恰好为 $O(n^{2.25})$、常数因子又实用的实现。
+[形式化说明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/107.md)分别列出复数域和一般域的命题。这里统计的是[算术运算次数](https://scottaaronson.blog/?p=10169)，不是大数位复杂度；它也不保证存在复杂度恰好为 $O(n^{2.25})$、常数因子又实用的实现。（后续重大进展：11 月 24 日 OpenAI 进一步证明了匹配下界，在任意域上将矩阵乘法指数精确锁定为 $\omega = 9/4$ 并反驳了 $\omega=2$ 猜想，见[11 月 24 日矩阵乘法条目](#matrix-mul-exact-2026)。）
 
 ## 2026-10-06｜Erdős 等差数列猜想：倒数和发散的整数集
 
@@ -240,6 +522,8 @@ A. Fauzan 的[《$\zeta(5)$ is irrational》](https://zenodo.org/records/2282641
 
 [9 月 11 日提交的论文](https://arxiv.org/abs/2609.13641)研究在方格中心连接四条直臂的多骨牌，按它们能否铺满矩形、条带、半平面和整个平面等情形作了完整分类，并给出 Lean 4 形式化。作者说明，分类延续 2020-2021 年的人类工作，后续证明开发与形式化工作得到 AI 协助，Lean 检查覆盖分类命题及有限证书。
 
+<a id="kakeya-3d-formalization"></a>
+
 ## 2026-09｜三维挂谷：连接两项形式化开发
 
 > **背景**：挂谷集在每个方向上包含单位线段。三维挂谷猜想要求这些集合的 Hausdorff 维数为 3；“粘性”条件下的 Assouad 维数估计是证明中的一个重要组成部分，两种维数不能直接混用。
@@ -275,7 +559,7 @@ Numina 的 [`kakeya-3d` 项目](https://github.com/project-numina/kakeya-3d)则�
 
 10 月 6 日，Alexander Bastounis、Fabian Circelli、Anders C. Hansen [提交论文](https://arxiv.org/abs/2610.08144)，以 OpenAI 的 Navier–Stokes 材料为例，指出自然语言证明自动翻译成 Lean 时可能存在语义不一致。他们质疑的是形式化命题与原文是否对应，并没有据此证明目标 PDE 定理为假。
 
-10 月 13 日，*Scientific American* [采访正在阅读证明的专家](https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/)。Gonzalo Cao-Labora 等人指出，最终论证与先前被引用的 Córdoba–Martínez-Zoroa 路线存在明显细节差异；两者都使用外力，并不意味着构造相同。这修正了 9 月讨论中对证明路径的部分判断，但模型的数据来源仍无法据此确定。[10 月 17 日的报道](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/)转述了这轮审读。截至 10 月 26 日，未查到 Clay 对该成果的最终裁定。
+10 月 13 日，*Scientific American* [采访正在阅读证明的专家](https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/)。Gonzalo Cao-Labora 等人指出，最终论证与先前被引用的 Córdoba–Martínez-Zoroa 路线存在明显细节差异；两者都使用外力，并不意味着构造相同。这修正了 9 月讨论中对证明路径的部分判断，但模型的数据来源仍无法据此确定。[10 月 17 日的报道](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/)转述了这轮审读。在机械核查层面，[Lean Kernel Arena](https://arena.lean-lang.org/test/navier-stokes-euler/) 的测试显示其 2,860 万行导出证明已通过 `nano-lean`、`gruszka`、`sokonanoda` 等多个独立内核检查；不过正如 Buzzard 在 [11 月 12 日文章](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)中指出，多内核通过检验的是 Lean 形式化命题本身，并不能自动消除 PDF 自然语言稿与 Lean 代码之间的语义分歧。另外，11 月 20 日 Alpöge 与 Buckmaster 另行公布了**无外力（$f=0$）**三维 Euler 与 Navier–Stokes 爆破证明及 Lean 形式化（见[11 月 20 日无外力流体条目](#unforced-ns-2026)）。截至 11 月 22 日，仍未查到 Clay 研究所对上述流体成果的最终裁定。
 
 ## 2026-09｜正曲率：$S^3\times S^3$ 度量的反例报告
 
@@ -291,7 +575,7 @@ Numina 的 [`kakeya-3d` 项目](https://github.com/project-numina/kakeya-3d)则�
 
 9 月 4 日，据 [Anthropic 公告](https://www.anthropic.com/research/formalizing-fermats-last-theorem)，Claude 在 Prove2Me 平台上经过约 11 天的协作，生成约 1,300 万行 Lean 代码，最终证明使用约 29,500 个中间定理。其路线遵循 Darmon、Diamond 与 Taylor 对原证明的阐述；研究者提供了少量高层指导，系统复用了 Mathlib、Kevin Buzzard 领导的 FLT 项目与 `flt-regular` 的部分工作。
 
-[公开仓库](https://github.com/anthropics/fermats-last-theorem)提供 Lean 构建、独立检查器和命题比较程序。这项成果是已有定理的机器检查版本，代码行数也包含代码展开和工程组织带来的开销。
+[公开仓库](https://github.com/anthropics/fermats-last-theorem)提供 Lean 构建、独立检查器和命题比较程序。这项成果是已有定理的机器检查版本，代码行数也包含代码展开和工程组织带来的开销。11 月 9 日，Anthropic 在 [Claude Fable 5.2 发布说明](https://www.anthropic.com/claude-fable-and-mythos-5-2)中进一步报告：约 1,000 个 Fable 5.2 智能体在给定 60 条目标陈述、一句话经典路线概要、相关定义及初版中 47 条已证引理的条件下，仅用 **30 小时**便重新完成费马大定理的完整 Lean 形式化，动作 token 降至初版三分之一，代码长度缩短为七分之一（同等配置下的 Opus 5.5 在 30 小时内仅完成约 26%）。
 
 ## 2026-09｜Köthe：矩阵形式反例与后续论文
 
