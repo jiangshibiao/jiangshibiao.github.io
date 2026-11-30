@@ -151,7 +151,7 @@ $$
 
 证明直接采用 Mathlib 原生定义覆盖 RH 与全部 Dirichlet $L$ 函数的 GRH，并桥接验证了 DeepMind [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d8d031d4998c78575159ccab9a7a9e95ce043883/FormalConjectures/Millennium/RiemannHypothesis.lean) 中的目标命题。范围上，一般数域的 Dedekind $\zeta$ 函数与更广泛的自守 $L$ 函数（ERH）**尚未包含在此次提交中**。人机分工方面，Alpöge 把握整体概念转向——他把 10 月 OpenAI 的 Siegel 零点证明看作数域上“重数为 1 的 Stepanov 方法”，推动向高重数自守框架推广；而 Claude 提出了串联迭代 theta 提升链的关键突破，并包揽了绝大多数高秩自守形式与 Lean 工程实现。
 
-11 月 21 日，**Lean 与 Mathlib 社区**发表由 Lean FRO 与 Mathlib Initiative 背书的[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，罕见地正式认证*“黎曼猜想的陈述与证明均正确”*。截至 11 月 25 日，以 MIT 数学家 **Andrew Sutherland**（核查主页见 [`math.mit.edu/~drew/grh/`](https://math.mit.edu/~drew/grh/)）为核心的社区团队已完成全部四项独立核查（见[核查笔记](https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md)）：
+11 月 21 日，**Lean 与 Mathlib 社区**发表由 Lean FRO 与 Mathlib Initiative 背书的[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，罕见地正式认证*“黎曼猜想的陈述与证明均正确”*。截至 11 月 25 日，以 MIT 数学家 **Andrew Sutherland**（核查主页见 [`math.mit.edu/~drew/grh/`](https://math.mit.edu/~drew/grh/)）为核心的社区团队已完成全部四项独立核查（见 `alpoge` 分支[核查笔记](https://github.com/leanprover-community/riemann-hypothesis/blob/alpoge/verification/NOTES.md)）：
 
 - **陈述可靠与初等交叉检验**：除直接对齐 Mathlib 既有定义外，社区还将该证明与独立仓库拼接，无条件推出了完全不涉及 $\zeta$ 函数定义的初等算术命题——**Robin 不等式**、**Lagarias 不等式**及分圆域理想版 Robin 不等式，基本排除了“定义写错导致空证”的可能。
 - **独立隔离重编**：在无网络只读沙箱中重新编译全部源码，并导出与原始结果逐字节一致的 61.57 GB 证明文件。
@@ -169,7 +169,7 @@ $$
 
 11 月 26 日，Andrew Sutherland 在 [`math.mit.edu/~drew/shortgrh/`](https://math.mit.edu/~drew/shortgrh/) 确认两版本均已通过离线沙箱重编及 `lake comparator --paranoid` 多内核全套检查；社区主仓库 [`leanprover-community/riemann-hypothesis`](https://github.com/leanprover-community/riemann-hypothesis) 也已将 `main` 分支切换至可读版 `grh/`。不过仓库仍注明：压缩版代码与文档均由 Claude 生成，目前仅通过机器检查，尚无人类数学家通读全文或配套论文。
 
-**人类可读重构手稿（11 月 24–26 日）**：针对原版与压缩版均缺乏传统论文的现状，社区迅速产出了多份 AI 辅助整理的常规数学手稿，其中传播最广的是亚利桑那州立大学 **Jimmie Adriazola** 在 [`jimjamzola/RH-Alpoge-Reconstruction`](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) 发布的 [*The Alpöge Proof of the Riemann Hypothesis*](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/manuscript/main.pdf)——该稿从原版 20 日归档的终端声明 `riemannHypothesis` 反向梳理依赖图，由最初 66 页笔记、225 页初稿、24–25 日热传的 **287 页**版本，于 11 月 25 日进一步修订至 **297 页**，按两大部分系统重构证明主线（Part I 从 Landau 素数和判据与 Stepanov 重数思想归约到算术定理 Theorem A；Part II 展开迭代 theta 提升链、Bessel Poincaré 级数、高度与协体积估计、扭曲素数处上同调/同余界及总装）。作者明确披露其本人并非数论专家，文稿借助 Claude、GPT 与 Kimi 协助整理，目前仅 60 处段落建立了与原 Lean 声明的索引对照，第 18.7 节亦列出了尚待数学核验的比较与文献输入，**尚未经过同行评审，也不构成独立于 Lean 的完整传统证明**。同期主要可读化进展还包括：
+**人类可读重构手稿（11 月 24–26 日）**：针对原版与压缩版均缺乏传统论文的现状，社区迅速产出了多份 AI 辅助整理的常规数学手稿，其中传播最广的是亚利桑那州立大学 **Jimmie Adriazola** 在 [`jimjamzola/RH-Alpoge-Reconstruction`](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) 发布的 [*The Alpöge Proof of the Riemann Hypothesis*](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/manuscript/main.pdf)——该稿从原版 20 日归档的终端声明 `riemannHypothesis` 反向梳理依赖图，由最初 66 页笔记、225 页初稿、24–25 日热传的 **287 页**版本，于 11 月 25 日修订至 **297 页**，按两大部分系统重构证明主线（Part I 从 Landau 素数和判据与 Stepanov 重数思想归约到算术定理 Theorem A；Part II 展开迭代 theta 提升链、Bessel Poincaré 级数、高度与协体积估计、扭曲素数处上同调/同余界及总装）。11 月 26 日，Adriazola 又基于 `lsernau/grh-lean` 压缩可读版推出 **117 页**新版工作稿 [*The Alpöge–Claude Argument for the Riemann Hypothesis*](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/canonical/main.pdf)（原 297 页归档重构稿仍保留）。作者明确披露其本人并非数论专家，文稿借助 Claude、GPT 与 Kimi 协助整理，且尚未完成与 Lean 声明的全量核对或同行评审，**不构成独立于 Lean 的完整传统证明**。同期主要可读化进展还包括：
 
 - **Michael O. Rubinstein**（滑铁卢大学）的解析数论风格导读已由 164 页 v1 更新至 **265 页 v2**（11 月 22 日，[`zeta-paper_v2.pdf`](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf)），专攻黎曼 $\zeta$ 函数情形并将主不等式归约至 13 条经典表述假设；
 - **Sahibzada Allahyar** 发布了 51 页脉络导读（[`reconstruction.pdf`](https://github.com/sahibzada-allahyar/math/blob/main/preprint/alpoge-riemann/reconstruction.pdf)）；
@@ -224,9 +224,9 @@ Anthropic 发布[研究博客](https://www.anthropic.com/research/claude-black-h
 
 **首份评估结论与局限**：工作组确认，OpenAI 10 月 28 日提交的 Lean 证明成立——对任意单紧规范群，均可从四维 Wilson 格点规范理论的标度极限构造出满足 Wightman 公理的非平凡相对论性量子场论（含规范不变局域场、平移 Ward 恒等式、迹反常短距渐近律、单圈渐近自由及 OPE 余项界）。工作组在 Lean 4.32.0 下全量重编 9,470 个模块（仅依赖三条标准公理），编写更强的联合验收定理并通过 Comparator 检查，但同时指出代码冗余严重、尚未跑第三方外部内核，且工作组**尚未完全读懂证明的数学细节**。
 
-**11 月 25 日第二份评估**：工作组在 [`yang-mills-group/YM`](https://github.com/yang-mills-group/YM) 发布了对 OpenAI 11 月 4 日更新提交（[`OpenAI-YM-20261104`](https://github.com/yang-mills-group/OpenAI-YM-20261104)）的 [11 月评估摘要](https://github.com/yang-mills-group/submissions/blob/main/docs/assessments/november-4-assessment.pdf)（PDF）。该版本在继承 10 月存在性构造的基础上，澄清了格点场归一并新增**在任意有限阶 $N$ 上与提交的 Landau 规范 $\overline{\mathrm{MS}}$ 微扰图参考相匹配**（并非断言级数收敛），相关 Existence 与 Matching 目标均仅依赖标准公理通过 Comparator 检查；但工作组同时提醒，所提交的微扰图参考与传统 Yang–Mills 微扰理论在全阶上是否完全一致仍处于非常有限的人工审读阶段。
+**11 月 25 日后续评估扩展**：工作组在总索引库 [`yang-mills-group/submissions`](https://github.com/yang-mills-group/submissions) 集中更新了 11 月多项提交的评估摘要（由 GPT Astra 在人工监督下生成、人工审读仍非常有限，有别于 10 月由具名专家正式背书的 Assessment 1）：针对 OpenAI 11 月 4 日更新提交（[`OpenAI-YM-20261104`](https://github.com/yang-mills-group/OpenAI-YM-20261104)）的 [11 月评估摘要](https://github.com/yang-mills-group/submissions/blob/main/docs/assessments/november-4-assessment.pdf)确认，该版本在继承 10 月存在性构造的基础上澄清了格点场归一，并新增**在任意有限阶 $N$ 上与提交的 Landau 规范 $\overline{\mathrm{MS}}$ 微扰图参考相匹配**（并非断言级数收敛），相关 Existence 与 Matching 目标均仅依赖标准公理通过 Comparator 检查；同批还公开了 11 月 4 日有质量 QCD（[`yang-mills-group/QCD`](https://github.com/yang-mills-group/QCD)、[评估摘要](https://github.com/yang-mills-group/QCD/blob/main/docs/assessment-1.pdf)）、11 月 15 日手征 $\mathrm{SU}(5)$（[`yang-mills-group/chiral`](https://github.com/yang-mills-group/chiral)、[评估摘要](https://github.com/yang-mills-group/chiral/blob/main/docs/assessment-1.pdf)）的初评与核查记录，以及 11 月 15 日更新的自然语言总稿（[`continuum-yang-mills-theory.pdf`](https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/main/continuum-yang-mills-theory.pdf)）。
 
-需要强调的是，**10 月与 11 月两次提交均未解决完整的 Jaffe–Witten 千禧年问题**：它们没有证明正质量隙（mass gap）、无限体积极限唯一性或真空唯一性；QCD 与统一补全模型同样不在已评估范围内。此外，**Alpöge 与 Sussman 11 月 15 日的提交**仍在评估中。
+需要强调的是，**10 月与 11 月全部提交均未解决完整的 Jaffe–Witten 千禧年问题**：它们没有证明正质量隙（mass gap）、无限体积极限唯一性或真空唯一性；QCD 与手征 $\mathrm{SU}(5)$ 目前亦仅有 AI 辅助初评摘要、尚待人工深入审读。此外，**Alpöge 与 Sussman 11 月 15 日的提交**仍在评估中。
 
 ## 2026-11-09｜Property F 猜想：非退化方向证明与形式化
 
@@ -681,7 +681,7 @@ Epoch 暂将该题标为 AI 解决，同时明确说明，若后续材料显示�
 
 > **背景**：黎曼猜想要求所有非平凡零点都在 $\operatorname{Re}(s)=1/2$ 上。研究“渐近来看，至少有多少比例的零点在该线上”，则是一个较弱的问题，还须区分重数、单零点和互异零点的统计。
 
-8 月 10 日，[Anthropic 公告](https://www.anthropic.com/research/riemann-zeta)称，其内部 Claude 模型改进了这一比例界。Levent Alpöge 与 Ralph Furman 在[随后的论文](https://arxiv.org/abs/2608.13637v2)中写道：按重数计数，至少三分之二的非平凡零点是临界线上的单零点，至少六分之五是互异零点；采用 Montgomery–Taylor 窗口后，常数分别为 0.6725 和 0.8362。论文注明，证明由 Claude 发现，作者负责检查和阐述，并提供 [Lean 形式化](https://github.com/anthropics/zeta-23-lean)。
+8 月 10 日，[Anthropic 公告](https://www.anthropic.com/research/riemann-zeta)称，其内部 Claude 模型改进了这一比例界。Levent Alpöge 与 Ralph Furman 在[随后的论文](https://arxiv.org/abs/2608.13637v2)中写道：按重数计数，至少三分之二的非平凡零点是临界线上的单零点，至少六分之五是互异零点；采用 Montgomery–Taylor 窗口后，常数分别为 0.6725 和 0.8362。论文注明，证明由 Claude 发现，作者负责检查和阐述，并提供 [Lean 形式化](https://github.com/anthropics/formal-math/tree/main/zeta23)。
 
 公告用约 41.6% 描述原纪录，精确比较应以论文对统计量的定义为准。
 
