@@ -961,6 +961,14 @@ v1.5 的总分为文字识别分、表格 TEDS、公式 CDM 三项均值；v1.6 
 
 框架和数据入口公开，各子集遵循原数据许可。仓库持续新增任务和模型接口，包括音乐及 MMAU 子集；既支持原生音频模型，也支持语音识别与语言模型串联的系统。
 
+### MediaStormBench
+
+*1⭐️ · 裸模型 · 规则评分 · 公开 · 按版本*
+
+[MediaStormBench](https://tech.ysjf.com/mediastormbench/)（[论文](https://arxiv.org/abs/2611.32172)）由影视飓风面向实际影视制作流程构建，按制作环节逐步公开子集。首个公开子集 **CameraLogBench** 聚焦调色环节：将去除全部元数据的实拍视频帧或色卡图输入多模态模型，要求仅凭画面判断相机录制所用的 Log 编码（传输函数）与原生色域，候选覆盖 ARRI LogC3/4、Sony S-Log3、DJI D-Log/D-Log M、RED Log3G10、Canon C-Log2/3、Apple Log 等 13 种 Log 曲线及非 Log／无法判断选项。
+
+测试分为实拍视频（330 段素材）、相机实拍色卡和按厂商公开公式渲染的合成色卡三列，按正确率计分，并以小型合成数据分类器、随机猜测（5.9%）及始终选出现频率最高的 DJI D-Log（16.4%）作对照。[评测代码](https://github.com/MediaStorm-Tech/MediaStormBench/tree/main/CameraLogBench)以 Apache-2.0 开源，[数据集](https://huggingface.co/datasets/mediatech-tech/MediaStormBench)以 CC BY-NC 4.0 公开；该榜定位为专业后期垂直视觉辨识，不纳入综合能力排行计算。
+
 ## 安全与指令
 
 ### IFBench
