@@ -5,7 +5,7 @@ date: 2026-11-30 10:00:00
 description: 按领域梳理主流大模型评测的任务设计、评分口径、开放范围、维护状态与第三方独立审计线索。
 tags: [Review, LLM]
 title: 大模型 Benchmark 图鉴
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 本文按能力维度梳理主流大模型的公开评测基准，覆盖任务设计、评分方式、开放范围、维护状态与第三方质量审计线索。全篇分为九章——**知识与推理、数学与科学、编程与工程、Agent 与工具、职业与专业、视觉／多模态与长文、安全与指令、综合与偏好**、**物理世界与机器人**。
@@ -89,9 +89,9 @@ updated: 2026-11-30
 
 [致知](https://llm2014.github.io/llm_benchmark/) 由 [toyama nao](https://www.zhihu.com/people/toyama) 在逻辑／推理榜中用中文私有题跟踪规则归纳、状态操作、多轮线索利用等非常规任务。题库长期不超过 28 题、270 个用例，每月换题。按题归一化计分；十月对超过 80K／128K 推理 token 的简单／复杂题扣分，最多扣单题一半。“上限探索”以最佳已知解为满分，后来突破会重算旧分。
 
-[![致知 2026 年 11 月逻辑榜，按中位分数降序排列的前 13 行](AI-Benchmarks/toyama-2026-11.png)](https://llm2014.github.io/llm_benchmark/)
+[![致知 2026 年 12 月逻辑榜，按中位分数降序排列的前 13 行](AI-Benchmarks/toyama-2026-12.png)](https://llm2014.github.io/llm_benchmark/)
 
-*致知网站 2026 年 11 月逻辑榜，按中位分降序截取前 13 行。点击查看[完整榜单](https://llm2014.github.io/llm_benchmark/)。*
+*致知网站 2026 年 12 月逻辑榜，按中位分降序截取。点击查看[完整榜单](https://llm2014.github.io/llm_benchmark/)。*
 
 题型、规则、结果和历史公开，完整试题私有。网站另设 **Agent 榜**，按应用开发、动画、数据处理、Metal、科学任务、Rust 应用和调试等任务展示完成情况，并记录 Claude Code 等运行框架；**视觉榜**测试图像输入下的表现，列出极限分、中位分、耗时和成本。
 
@@ -853,7 +853,7 @@ v1.5 的总分为文字识别分、表格 TEDS、公式 CDM 三项均值；v1.6 
 
 *4⭐️ · 裸模型／工具增强 · 模型裁判 · 公开 · 静态*
 
-[Chartography](https://github.com/surge-ai/chartography) 用 100 张职业图表及专家问题测试专业读图，覆盖工程、金融、供应链与医疗，包括等高线、Bode 图、Kaplan–Meier 曲线等。每题由从业者编写并经另外三位专家核验，参考答案带有与图表精度相符的容差；模型裁判对照问题、参考答案和回答判分。题目、图像及 Inspect AI 评分框架公开。
+[Chartography](https://github.com/surge-ai/chartography) 用 100 张职业图表及专家问题测试专业读图，覆盖工程、金融、供应链与医疗，包括等高线、Bode 图、Kaplan–Meier 曲线等。每题由从业者编写并经另外三位专家核验，参考答案带有与图表精度相符的容差；模型裁判对照问题、参考答案和回答判分。题目、图像及 Inspect AI 评分框架公开；早期 v1.0 为直接读图（无工具），Surge 官网主榜现已升级为使用 Agentic Harness 的 **v1.1（带工具）** 口径，比较历史模型卡数字时需区分是否启用工具。
 
 [Anthropic 的对照检查](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card)（§8.13.1）把全部 100 张图重绘为新数据和新答案，五个受测模型在重绘集上的总体分数均未下降。该对照同时更换了图表数据、答案与题目难度。
 
@@ -1151,7 +1151,7 @@ v1.5 的总分为文字识别分、表格 TEDS、公式 CDM 三项均值；v1.6 
 
 *5⭐️ · 对象：平台 · 裸模型／生成系统 · 人工评审 · 部分公开 · 滚动*
 
-[Arena](https://arena.ai/) 通过匿名成对比较收集用户偏好；[WebDev Arena](https://arena.ai/leaderboard/code/webdev) 将同类方法用于生成网页或应用。根据胜负、平局与对手关系估计相对排名，并报告相应不确定性；平台另有基于自动裁判的离线衍生基准 Arena-Hard（见上文）。
+[Arena](https://arena.ai/) 通过匿名成对比较收集用户偏好，Text Arena 同时提供原始偏好与控制回复长度及排版风格的 **Style Control** 口径（[大模型通用能力排名](https://jiangshibiao.github.io/AI-Benchmarks-Ranking/)采用 `Text Arena (Style Control)`）；[WebDev Arena](https://arena.ai/leaderboard/code/webdev) 将同类方法用于生成网页或应用。根据胜负、平局与对手关系估计相对排名，并报告相应不确定性；平台另有基于自动裁判的离线衍生基准 Arena-Hard（见上文）。
 
 方法及部分对话、投票数据公开，规模以各榜单的对战数和有效票数计。用户请求、参与模型与投票持续变化，排名反映相应对手池中的人类偏好。
 
