@@ -5,7 +5,7 @@ date: 2026-11-30 10:00:00
 description: 按领域梳理主流大模型评测的任务设计、评分口径、开放范围、维护状态与第三方独立审计线索。
 tags: [Review, LLM]
 title: 大模型 Benchmark 图鉴
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 本文按能力维度梳理主流大模型的公开评测基准，覆盖任务设计、评分方式、开放范围、维护状态与第三方质量审计线索。全篇分为九章——**知识与推理、数学与科学、编程与工程、Agent 与工具、职业与专业、视觉／多模态与长文、安全与指令、综合与偏好**、**物理世界与机器人**。
@@ -89,7 +89,7 @@ updated: 2026-12-01
 
 [致知](https://llm2014.github.io/llm_benchmark/) 由 [toyama nao](https://www.zhihu.com/people/toyama) 在逻辑／推理榜中用中文私有题跟踪规则归纳、状态操作、多轮线索利用等非常规任务。题库长期不超过 28 题、270 个用例，每月换题。按题归一化计分；十月对超过 80K／128K 推理 token 的简单／复杂题扣分，最多扣单题一半。“上限探索”以最佳已知解为满分，后来突破会重算旧分。
 
-[![致知 2026 年 12 月逻辑榜，按中位分数降序排列的前 13 行](AI-Benchmarks/toyama-2026-12.png)](https://llm2014.github.io/llm_benchmark/)
+[![致知 2026 年 12 月逻辑榜，按中位分数降序排列的前 15 行](AI-Benchmarks/toyama-2026-12.png)](https://llm2014.github.io/llm_benchmark/)
 
 *致知网站 2026 年 12 月逻辑榜，按中位分降序截取。点击查看[完整榜单](https://llm2014.github.io/llm_benchmark/)。*
 
