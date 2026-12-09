@@ -1,76 +1,637 @@
 ---
 categories: Fun
+cover: ../post_images/Board-Game-Light-Fun.jpg
 date: 2024-01-03 21:30:31
 description: 本文会为我玩过的轻中度桌游进行排序和打分，并给予详细评价。
 tags: [Collection, Board Game]
 title: 轻度桌游推荐
-updated: 2025-12-12
+updated: 2026-12-09
 ---
 
 ## 前言
 
-桌游，顾名思义是桌上游戏，发源于德国，内容涉及战争、贸易、文化、艺术、城市建设、历史等多个方面，大多使用纸质材料加上精美的模型辅助。本文会为我玩过的 **轻中度桌游**（$BGG \le 2.5$）进行汇总和评价。
+桌游，顾名思义是桌上游戏，发源于欧美（尤其是德国），大多以版图、卡牌、木质米宝或模型为载体。从传统的扑克、麻将、象棋，到大众熟知的《大富翁》《三国杀》《狼人杀》，都属于桌游；广阔的现代桌游世界衍生出了丰富的机制与主题，大致分为偏重机制运营的 **德式** 与偏重主题对抗的 **美式**。其中既有《行动代号》《谁是牛头王》这类聚会/毛线游戏、《璀璨宝石》《卡卡颂》这样的经典入坑德式，以及近两年走红的《自然和弦》《森森不息》和合作佳作《天合小队》《炸弹克星》；如果想体验更烧脑的重度德式，则会遇到高人气的《方舟动物园》、BGG 总榜第一《工业革命·伯明翰》、近期凭借《失落的舰队》扩展再上台阶的《盖亚计划》，以及近两年迅速蹿红的《SETI》。此外，圈内还有不少风格鲜明的知名设计师值得追踪，比如以极高规则复杂度闻名的“复杂哥” Vital Lacerda（《看板》《里斯本》）和擅长工放与拼图的“乌老师” Uwe Rosenberg（《农家乐》《奥丁的盛宴》）。
 
-桌游圈的 Wikipedia 是 [BGG](https://boardgamegeek.com/)，很多热门桌游都可以在线上桌游平台 [BGA](https://en.boardgamearena.com/) 中找到。
+线下体验可以去 **猎人桌游**、**猫头鹰桌游** 等知名桌游连锁店（大多支持教学与拼车），线上低成本试水首选 [BGA](https://en.boardgamearena.com/)；查国际评分与重度看 [BGG](https://boardgamegeek.com/)，国内查资料与二手行情用 [集石](https://www.gstonegames.com/)、看中文众筹上 [摩点](https://www.modian.com/)。实体盒建议优先支持 **游卡**、**艾赐魔袋**、**米宝海豚**、**香蕉桌游**、**游人码头**、**杠一**、**栢龙** 等正版厂商与代理；若在电商或二手市场遇到非正版（俗称“祖国版”），注意区分 **100游** 这类做工粗糙、甚至滥改素材与数值的厂商，与 **临龙** 这类印刷与板件质感非常在线的厂商。
 
-标签说明：
-+ 玩家类型：多人竞争/分两组竞争/双人竞争/多人合作。
-+ 核心玩法：卡牌收集/卡牌打出/卡牌管理，推理/猜词/拼图/数字/几何/纸笔/闯关/记忆力/赌狗/嘴炮/棋类/赛车，种族选择/资源运营/成套收集/艺术性。
+本文汇总了我玩过的 **52 款轻中度桌游**（BGG 重度 $\le 2.5$，另有姊妹篇 [《重度桌游推荐》](/Board-Game-Heavy-Strategy/)），下方的表格支持多维筛选。
 
 ## 综合打分表格
 
-| 打分 | 释义                                 |
-| :--: | :----------------------------------- |
-|  S   | 我会主动邀请朋友玩这款桌游，至今百玩不厌 |
-|  A   | 我乐意和朋友一起游玩这款桌游   |
-|  B   | 我可以接受朋友的邀请游玩，但不会主动去玩 |
-|  C   | 因为某些原因，我不想玩这款桌游          |
+<div id="bg-light-filter" class="bg-filter-box">
+  <div class="bg-filter-row">
+    <span class="bg-flabel">风格</span>
+    <button class="bg-chip active" data-f="style" data-v="all">全部</button>
+    <button class="bg-chip" data-f="style" data-v="轻策">轻策</button>
+    <button class="bg-chip" data-f="style" data-v="聚会">聚会</button>
+    <span class="bg-sep"></span>
+    <span class="bg-flabel">模式<span class="bg-fhint">(多选)</span></span>
+    <button class="bg-chip active" data-f="mode" data-v="all">全部</button>
+    <button class="bg-chip" data-f="mode" data-v="竞争">竞争</button>
+    <button class="bg-chip" data-f="mode" data-v="分组">分组</button>
+    <button class="bg-chip" data-f="mode" data-v="合作">合作</button>
+    <span class="bg-sep"></span>
+    <button class="bg-chip" data-f="bga" data-v="yes">仅看 BGA 可玩</button>
+  </div>
+  <div class="bg-filter-row">
+    <span class="bg-flabel">机制<span class="bg-fhint">(多选)</span></span>
+    <button class="bg-chip active" data-f="mech" data-v="all">不限</button>
+    <button class="bg-chip" data-f="mech" data-v="卡牌">卡牌</button>
+    <button class="bg-chip" data-f="mech" data-v="拼图">拼图</button>
+    <button class="bg-chip" data-f="mech" data-v="收集">收集</button>
+    <button class="bg-chip" data-f="mech" data-v="运营">运营</button>
+    <button class="bg-chip" data-f="mech" data-v="推理">推理</button>
+    <button class="bg-chip" data-f="mech" data-v="猜词">猜词</button>
+    <button class="bg-chip" data-f="mech" data-v="赌狗">赌狗</button>
+    <button class="bg-chip" data-f="mech" data-v="纸笔">纸笔</button>
+    <button class="bg-chip" data-f="mech" data-v="棋类">棋类</button>
+  </div>
+  <div class="bg-filter-row">
+    <span class="bg-flabel">重度</span>
+    <span class="bg-wrange">
+      <input type="number" id="bg-light-wmin" class="bg-winput" step="0.1" min="1.0" max="5.0" value="1.0" aria-label="最小重度" />
+      <span class="bg-wdash">–</span>
+      <input type="number" id="bg-light-wmax" class="bg-winput" step="0.1" min="1.0" max="5.0" value="2.5" aria-label="最大重度" />
+    </span>
+    <span class="bg-sep"></span>
+    <span class="bg-flabel">个人评级</span>
+    <button class="bg-chip active" data-f="tier" data-v="all">全部</button>
+    <button class="bg-chip bg-chip-s" data-f="tier" data-v="S">S</button>
+    <button class="bg-chip bg-chip-a" data-f="tier" data-v="A">A</button>
+    <button class="bg-chip bg-chip-b" data-f="tier" data-v="B">B</button>
+    <span class="bg-sep"></span>
+    <span class="bg-flabel">BGG评分</span>
+    <span class="bg-wrange">
+      <input type="number" id="bg-light-bmin" class="bg-winput" step="0.1" min="1.0" max="10.0" value="5.5" aria-label="最小BGG评分" />
+      <span class="bg-wdash">–</span>
+      <input type="number" id="bg-light-bmax" class="bg-winput" step="0.1" min="1.0" max="10.0" value="8.5" aria-label="最大BGG评分" />
+    </span>
+  </div>
+  <div class="bg-filter-row">
+    <span class="bg-flabel">人数<span class="bg-fhint">(多选)</span></span>
+    <button class="bg-chip active" data-f="players" data-v="all">不限</button>
+    <button class="bg-chip" data-f="players" data-v="1">1</button>
+    <button class="bg-chip" data-f="players" data-v="2">2</button>
+    <button class="bg-chip" data-f="players" data-v="3">3</button>
+    <button class="bg-chip" data-f="players" data-v="4">4</button>
+    <button class="bg-chip" data-f="players" data-v="5">5</button>
+    <button class="bg-chip" data-f="players" data-v="6">6</button>
+    <button class="bg-chip" data-f="players" data-v="7">7</button>
+    <button class="bg-chip" data-f="players" data-v="8">8</button>
+    <button class="bg-chip" data-f="players" data-v=">8">>8</button>
+    <label class="bg-best-only"><input type="checkbox" id="bg-light-best-chk" /> 仅看最佳</label>
+  </div>
+  <div class="bg-filter-bar-foot">
+    <div class="bg-sort-group">
+      <span class="bg-flabel">排序</span>
+      <button class="bg-chip active" data-sort="default">默认推荐</button>
+      <button class="bg-chip" data-sort="weight-asc">重度 ↑</button>
+      <button class="bg-chip" data-sort="weight-desc">重度 ↓</button>
+      <button class="bg-chip" data-sort="bgg-asc">BGG评分 ↑</button>
+      <button class="bg-chip" data-sort="bgg-desc">BGG评分 ↓</button>
+    </div>
+    <div class="bg-meta-right">
+      <span id="bg-light-count">显示 52 / 52 款</span>
+      <button class="bg-reset" id="bg-light-reset-btn">重置</button>
+    </div>
+  </div>
+</div>
 
-|                            中文名                            |   年份    |         (最佳)人数          | 评分 | 重度 | BGA |          打分情况          |
-| :----------------------------------------------------------: | :-------: | :-------------------------: | :--: | :--: | :------------------------: | -------------------------- |
-| [七大奇迹](https://boardgamegeek.com/boardgame/68448/7-wonders) |   2010    |       2,3,**4,5**,6,7       | 7.7  | 2.32 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=sevenwonders) | 🦐S 🍦A 🌚A 😂A 🐎A 💎A 🐳A 🏓A 🔫B |
-| [X行星之谜](https://boardgamegeek.com/boardgame/279537/the-search-for-planet-x) |   2020    |       1,**2**,**3**,4       | 7.9  | 2.42 | 无 |           🦐S 💎S            |
-| [炸弹克星](https://boardgamegeek.com/boardgame/413246/bomb-busters) |   2024    |        2,3,**4**,5        | 8.0  | 1.99 | 无 |    🦐S        |
-| [谍报风云](https://boardgamegeek.com/boardgame/225694/decrypto) |   2018    |        **4**,**6**,8        | 7.8  | 1.81 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=decrypto) |        🦐S 🍦S 🌚S 😂A         |
-| [行动代号](https://boardgamegeek.com/boardgame/178900/codenames) |   2015    |        2,3,4,5,**6**,7,**8**        | 7.5 | 1.26 | 无 |        🦐S         |
-| [欢迎来到月球](https://boardgamegeek.com/boardgame/339789/welcome-to-the-moon) |   2021    |  1,2,**3**,**4**,5,...,100  | 7.9  | 2.45 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=welcometothemoon) |             🦐S             |
-| [欢迎来到](https://boardgamegeek.com/boardgame/233867/welcome) |   2018    |  1,2,**3**,**4**,5,...,100  | 7.5  | 1.84 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=welcometo) |    🦐S 🔫S 🏓S 🍦A 😂A 🐳A 🌚B    |
-| [卡斯卡迪亚之旅](https://boardgamegeek.com/boardgame/295947/cascadia) |   2021    |       1,**2**,**3**,4       | 8.0  | 1.83 | 无 |        🦐S 🍦S 🐎S 🌚B         |
-| [国家公园](https://boardgamegeek.com/boardgame/266524/parks) |   2019    |        1,2,**3**,4,5        | 7.7  | 2.13 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=parks) |        🦐A 🐎A 🍦B 🌚B         |
-| [展翅翱翔](https://boardgamegeek.com/boardgame/266192/wingspan) |   2019    |        1,2,**3**,4,5        | 8.1  | 2.46 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=wingspan) |       🐎S 🦐A 🌚A 😂A 🍦B       |
-| [森森不息](https://boardgamegeek.com/boardgame/391163/forest-shuffle) |   2023    |        **2**,3,4,5        | 7.7  | 2.20 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=forestshuffle) |       🦐A       |
-| [星际探险队·深海任务](https://boardgamegeek.com/boardgame/324856/crew-mission-deep-sea) |   2021    |         2,3,**4**,5         | 8.2  | 2.05 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=thecrewdeepsea) |        🍦S 🦐A 😂B 🌚C         |
-| [拼布艺术](https://boardgamegeek.com/boardgame/163412/patchwork) |   2014    |            **2**            | 7.6  | 1.60 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=patchwork) |           🦐S 🌚C            |
-| [并购风云](https://boardgamegeek.com/boardgame/5/acquire) |   1963   |            2,3,**4**,5,6            | 7.4 | 2.49 | 无 |           🦐A            |
-| [璀璨宝石·对决](https://boardgamegeek.com/boardgame/364073/splendor-duel) |   2022    |            **2**            | 8.0  | 1.97 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=splendorduel) |          🦐A 🐎A 😂B          |
-| [冠军挑战者](https://boardgamegeek.com/boardgame/359970/challengers) |   2022    | 1,2,3,**4**,5,**6**,7,**8** | 7.1  | 1.78 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=challengers) |    🍦S 🐳S 🔫S 🏓S 🦐A 😂A 🌚B    |
-| [卡波](https://boardgamegeek.com/boardgame/271321/cabo-second-edition) | 2010,2019 |        2,**3**,**4**        | 7.3  | 1.27 | 无 |        🐳S 🦐A 🔫A 🏓A         |
-| [郎中闯江湖](https://boardgamegeek.com/boardgame/244521/quacks) | 2018 | 2,3,**4** | 7.8 | 1.94 | 无 | 🦐A |
-| [重筑家园](https://boardgamegeek.com/boardgame/417197/rebirth) | 2024 | 2,**3**,4 | 7.8 | 1.99 | 无 | 🦐A |
-| [自然和弦](https://boardgamegeek.com/boardgame/9209/ticket-to-ride) |   2024    |         1,**2,3**,4         | 8.0  | 2.00 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=harmonies) |           🦐A            |
-| [卡卡颂](https://boardgamegeek.com/boardgame/822/carcassonne) |   2000    |         **2**,3,4,5         | 7.4  | 1.90 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=carcassonne) |    🍦S 🐳S 🌚S 🦐A 😂A 🔫B 🏓B    |
-| [铁路环游](https://boardgamegeek.com/boardgame/9209/ticket-to-ride) |   2004    |         2,3,**4**,5         | 7.4  | 1.82 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=tickettoride) |           🦐A 🌚B            |
-| [无间风云](https://boardgamegeek.com/boardgame/153064/good-cop-bad-cop) | 2014 | 4,5,**6**,7,**8** | 6.5 | 1.26 | [有](https://boardgamearena.com/gamepanel?game=goodcopbadcop) | 🦐A |
-| [马戏星探](https://boardgamegeek.com/boardgame/291453/scout) |   2019    |         2,3,**4**,5         | 7.8  | 1.34 | 无 |        🍦S 😂S 🦐A 🌚A         |
-| [海盐折纸](https://boardgamegeek.com/boardgame/9209/ticket-to-ride) |   2022    |         **2**,3,4         | 7.5  | 1.48 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=seasaltpaper) |           🦐A            |
-| [花砖物语](https://boardgamegeek.com/boardgame/230802/azul)  |   2017    |          **2**,3,4          | 7.8  | 1.76 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=azul) |  🦐A 🍦A 🐎A 🌚B 😂B 🐳B 🔫B 🏓B   |
-| [璀璨宝石](https://boardgamegeek.com/boardgame/148228/splendor) |   2014    |          2,**3**,4          | 7.4  | 1.78 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=splendor) |    🏓S 🦐A 🍦A 🌚A 😂A 🔫A 🐳B    |
-| [战争之匣](https://boardgamegeek.com/boardgame/249259/war-chest) |   2018    |          **2**,3,4          | 7.9  | 2.30 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=warchest) |        🦐A 🍦A 🌚A 😂A         |
-| [火力狂飙](https://boardgamegeek.com/boardgame/366013/heat-pedal-metal) |   2022    |     1,2,3,4,**5**,**6**     | 8.1  | 2.19 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=heat) |        🍦A 🦐B 🌚B 😂B         |
-| [礼尚往来](https://boardgamegeek.com/boardgame/375651/thats-not-a-hat) | 2023 | 3,4,**5**,6,7,8 | 7.0 | 1.05 | 无 | 🦐A |
-| [小城大案·罪恶都市](https://boardgamegeek.com/boardgame/318977/micromacro-crime-city) |   2020    |          1,**2**,3          | 7.5  | 1.10 | 无 |          🦐A 😂A 🌚B          |
-| [时空神探·巴黎1920](https://boardgamegeek.com/image/8476488/kronologic-paris-1920) |   2024    |          1,**2**,**3**,4          | 7.5  | 2.16 | 无 |          🦐A          |
-| [荣耀之城](https://boardgamegeek.com/boardgame/205398/citadels) | 2000,2016 |      2,3,4,**5**,6,7,8      | 7.3  | 2.03 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=citadels) |          🌚S 🦐A 🍦C          |
-|  [彩虹数列](https://boardgamegeek.com/boardgame/335609/ten)  |   2021    |        1,2,3,**4**,5        | 7.1  | 1.47 | 无 |           🦐A 🐎A            |
-|  [画物语](https://boardgamegeek.com/boardgame/39856/dixit)   |   2008    |     3,4,**5**,**6**,7,8     | 7.2  | 1.20 | 无 |          🦐A 🍦C 🌚C          |
-| [印加宝藏](https://boardgamegeek.com/boardgame/15512/diamant) | 2005 |        3,4,5,**6**,**7**,**8**        | 6.8  | 1.12 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=incangold) |             🦐B             |
-| [动物元老院](https://boardgamegeek.com/boardgame/368061/zoo-vadis) | 2023 | 3,4,**5**,6,7 | 7.5 | 2.13 | 无 | 🦐B |
-| [七来运转](https://boardgamegeek.com/boardgame/420087/flip-7) | 2005 |        3,4,**5**,**6**,7,8        | 7.2  | 1.05 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=flipseven) |             🦐B             |
-| [遥远之地](https://boardgamegeek.com/boardgame/385761/faraway) |   2023    |      **2**,**3**,4,5,6      | 7.6  | 1.94 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=faraway) |        🦐B 🍦B 🌚B 😂B         |
-| [城堡嘉年华](https://boardgamegeek.com/boardgame/416851/castle-combo) |   2024   |      **2**, 3, 4, 5      | 7.6  | 1.74 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=castlecombo) |        🦐B         |
-| [谁是牛头王](https://boardgamegeek.com/boardgame/432/take-5) |   1994    | 2,3,4,**5**,**6**,7,8,9,10  | 7.0  | 1.20 | [有](https://zh-cn.boardgamearena.com/gamepanel?game=sechsnimmt) |        🦐B 🍦B 🌚B 🐎B         |
-|   [拉密](https://boardgamegeek.com/boardgame/811/rummikub)   |   1977    |          2,3,**4**          | 6.5  | 1.72 | 无 |           🦐B 🌚C            |
-|  [马尼拉](https://boardgamegeek.com/boardgame/15817/manila)  |   2005    |          3,**4**,5          | 7.0  | 2.04 | 无 |           🦐B 🍦C            |
+| 桌游 | 个人评级 | 分类 | 核心机制 | (最佳)人数 | 重度 | BGG评分 | BGA |
+| :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
+| [七大奇迹](#七大奇迹-7-Wonders) | S | 轻策·竞争 | 卡牌·运营 | 2,3,**4,5**,6,7 | 2.31 | [7.7](https://boardgamegeek.com/boardgame/68448/7-wonders) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=sevenwonders) |
+| [X行星之谜](#X-行星之谜-The-Search-for-Planet-X) | S | 轻策·竞争 | 推理·纸笔 | 1,**2**,**3**,4 | 2.43 | [7.9](https://boardgamegeek.com/boardgame/279537/the-search-for-planet-x) | 无 |
+| [炸弹克星](#炸弹克星-Bomb-Busters) | S | 聚会·合作 | 推理 | 2,3,**4**,5 | 2.01 | [8.0](https://boardgamegeek.com/boardgame/413246/bomb-busters) | 无 |
+| [谍报风云](#谍报风云-Decrypto) | S | 聚会·分组 | 猜词·推理 | **4**,**6**,8 | 1.82 | [7.8](https://boardgamegeek.com/boardgame/225694/decrypto) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=decrypto) |
+| [行动代号](#行动代号-Codenames) | S | 聚会·分组 | 猜词 | 2,3,4,5,**6**,7,**8** | 1.25 | [7.5](https://boardgamegeek.com/boardgame/178900/codenames) | 无 |
+| [猜字解底](#猜字解底) | S | 聚会·竞争 | 猜词 | 2,**3**,**4**,**5**,**6** | - | - | 无 |
+| [欢迎来到月球](#欢迎来到月球-Welcome-to-the-Moon) | S | 轻策·竞争 | 纸笔·收集 | 1,**2**,**3**,**4**,5,...,100 | 2.46 | [7.8](https://boardgamegeek.com/boardgame/339789/welcome-to-the-moon) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=welcometothemoon) |
+| [欢迎来到](#欢迎来到-Welcome-to) | S | 轻策·竞争 | 纸笔·收集 | 1,2,**3**,**4**,5,...,100 | 1.85 | [7.5](https://boardgamegeek.com/boardgame/233867/welcome) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=welcometo) |
+| [卡斯卡迪亚之旅](#卡斯卡迪亚之旅-Cascadia) | S | 轻策·竞争 | 拼图 | 1,**2**,**3**,4 | 1.84 | [7.9](https://boardgamegeek.com/boardgame/295947/cascadia) | 无 |
+| [天合小队](#天合小队-Sky-Team) | S | 轻策·合作 | 推理·运营 | **2** | 2.04 | [8.1](https://boardgamegeek.com/boardgame/373106/sky-team) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=skyteam) |
+| [拼布艺术](#拼布艺术-Patchwork) | S | 轻策·竞争 | 拼图·运营 | **2** | 1.60 | [7.6](https://boardgamegeek.com/boardgame/163412/patchwork) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=patchwork) |
+| [国家公园](#国家公园-Parks) | A | 轻策·竞争 | 运营 | 1,2,**3**,4,5 | 2.13 | [7.6](https://boardgamegeek.com/boardgame/266524/parks) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=parks) |
+| [展翅翱翔](#展翅翱翔-Wingspan) | A | 轻策·竞争 | 卡牌·运营 | 1,2,**3**,4,5 | 2.48 | [8.0](https://boardgamegeek.com/boardgame/266192/wingspan) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=wingspan) |
+| [森森不息](#森森不息-Forest-Shuffle) | A | 轻策·竞争 | 卡牌·收集 | **2**,3,4,5 | 2.23 | [7.7](https://boardgamegeek.com/boardgame/391163/forest-shuffle) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=forestshuffle) |
+| [星际探险队·深海任务](#星际探险队·深海任务-The-Crew-Mission-Deep-Sea) | A | 轻策·合作 | 卡牌·推理 | 2,3,**4**,5 | 2.06 | [8.0](https://boardgamegeek.com/boardgame/324856/crew-mission-deep-sea) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=thecrewdeepsea) |
+| [并购风云](#并购风云-Acquire) | A | 轻策·竞争 | 拼图·运营 | 2,3,**4**,5,6 | 2.49 | [7.4](https://boardgamegeek.com/boardgame/5/acquire) | 无 |
+| [璀璨宝石·对决](#璀璨宝石·对决-Splendor-Duel) | A | 轻策·竞争 | 运营 | **2** | 2.05 | [7.9](https://boardgamegeek.com/boardgame/364073/splendor-duel) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=splendorduel) |
+| [冠军挑战者](#冠军挑战者-Challengers) | A | 聚会·竞争 | 卡牌 | 1,2,3,**4**,5,**6**,7,**8** | 1.79 | [7.0](https://boardgamegeek.com/boardgame/359970/challengers) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=challengers) |
+| [卡波](#卡波-CABO) | A | 聚会·竞争 | 卡牌·推理 | 2,**3**,**4** | 1.21 | [7.3](https://boardgamegeek.com/boardgame/271321/cabo-second-edition) | 无 |
+| [郎中闯江湖](#郎中闯江湖-Quacks) | A | 聚会·竞争 | 赌狗·运营 | 2,3,**4** | 1.95 | [7.8](https://boardgamegeek.com/boardgame/244521/quacks) | 无 |
+| [重筑家园](#重筑家园-Rebirth) | A | 轻策·竞争 | 拼图 | 2,**3**,4 | 1.97 | [7.8](https://boardgamegeek.com/boardgame/417197/rebirth) | 无 |
+| [自然和弦](#自然和弦-Harmonies) | A | 轻策·竞争 | 拼图 | 1,**2,3**,4 | 2.01 | [8.0](https://boardgamegeek.com/boardgame/414317/harmonies) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=harmonies) |
+| [卡卡颂](#卡卡颂-Carcassonne) | A | 轻策·竞争 | 拼图 | **2**,3,4,5 | 1.88 | [7.4](https://boardgamegeek.com/boardgame/822/carcassonne) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=carcassonne) |
+| [铁路环游](#铁路环游-Ticket-to-Ride) | A | 轻策·竞争 | 卡牌·收集 | 2,3,**4**,5 | 1.82 | [7.4](https://boardgamegeek.com/boardgame/9209/ticket-to-ride) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=tickettoride) |
+| [璀璨宝石·宝可梦](#璀璨宝石·宝可梦-Splendor-Pokemon) | A | 轻策·竞争 | 运营 | 2,**3**,4 | 1.85 | [7.9](https://boardgamegeek.com/boardgame/406291/seupeulrendeo-pokemon-splendor-pokemon) | 无 |
+| [璀璨宝石](#璀璨宝石-Splendor) | A | 轻策·竞争 | 运营 | 2,**3**,4 | 1.77 | [7.4](https://boardgamegeek.com/boardgame/148228/splendor) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=splendor) |
+| [无间风云](#无间风云-Good-Cop-Bad-Cop) | A | 聚会·分组 | 推理 | 4,5,**6**,7,**8** | 1.26 | [6.5](https://boardgamegeek.com/boardgame/153064/good-cop-bad-cop) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=goodcopbadcop) |
+| [马戏星探](#马戏星探-SCOUT) | A | 聚会·竞争 | 卡牌 | 2,3,**4**,5 | 1.40 | [7.8](https://boardgamegeek.com/boardgame/291453/scout) | 无 |
+| [骷髅王](#骷髅王-Skull-King) | A | 聚会·竞争 | 卡牌·赌狗 | 2,3,**4**,**5**,**6**,7,8 | 1.73 | [7.5](https://boardgamegeek.com/boardgame/150145/skull-king) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=skullking) |
+| [海盐折纸](#海盐折纸-Sea-Salt-Paper) | A | 轻策·竞争 | 卡牌·收集 | **2**,3,4 | 1.50 | [7.5](https://boardgamegeek.com/boardgame/367220/sea-salt-and-paper) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=seasaltpaper) |
+| [花砖物语](#花砖物语-Azul) | A | 轻策·竞争 | 拼图·收集 | **2**,3,4 | 1.78 | [7.7](https://boardgamegeek.com/boardgame/230802/azul) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=azul) |
+| [格格不入](#格格不入-Blokus) | A | 轻策·竞争 | 棋类·拼图 | 2,3,**4** | 1.73 | [6.9](https://boardgamegeek.com/boardgame/2453/blokus) | 无 |
+| [三角格格不入](#三角格格不入-Blokus-Trigon) | A | 轻策·竞争 | 棋类·拼图 | 2,**3**,**4** | 1.92 | [6.9](https://boardgamegeek.com/boardgame/21550/blokus-trigon) | 无 |
+| [战争之匣](#战争之匣-War-Chest) | A | 轻策·竞/组 | 棋类 | **2**,3,4 | 2.32 | [7.8](https://boardgamegeek.com/boardgame/249259/war-chest) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=warchest) |
+| [噤声寻宝记·地下墓穴](#噤声寻宝记·地下墓穴-Clank-Catacombs) | A | 轻策·竞争 | 卡牌·拼图·赌狗 | 2,**3**,4 | 2.49 | [8.2](https://boardgamegeek.com/boardgame/365717/clank-catacombs) | 无 |
+| [火力狂飙](#火力狂飙-Heat-Pedal-to-the-Metal) | A | 轻策·竞争 | 卡牌·运营 | 1,2,3,4,**5**,**6** | 2.20 | [8.0](https://boardgamegeek.com/boardgame/366013/heat-pedal-metal) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=heat) |
+| [礼尚往来](#礼尚往来-That’s-Not-a-Hat) | A | 聚会·竞争 | 猜词·卡牌 | 3,4,**5**,6,7,8 | 1.08 | [7.0](https://boardgamegeek.com/boardgame/375651/thats-not-a-hat) | 无 |
+| [罪案疑云·天使之城](#罪案疑云·天使之城-Detective-City-of-Angels) | A | 轻策·竞争 | 推理 | 1,2,**3**,**4**,5 | 2.35 | [7.8](https://boardgamegeek.com/boardgame/218074/detective-city-of-angels) | 无 |
+| [小城大案·罪恶都市](#小城大案·罪恶都市-Micromacro-Crime-City) | A | 聚会·合作 | 推理 | 1,**2**,3,4 | 1.11 | [7.4](https://boardgamegeek.com/boardgame/318977/micromacro-crime-city) | 无 |
+| [时空神探·巴黎1920](#时空神探·巴黎1920-Kronologic-Paris-1920) | A | 轻策·竞争 | 推理·纸笔 | 1,2,**3**,4 | 2.05 | [7.5](https://boardgamegeek.com/boardgame/402111/kronologic-paris-1920) | 无 |
+| [荣耀之城](#荣耀之城-Citadels) | A | 聚会·竞争 | 推理·运营 | 2,3,4,**5**,6,7,8 | 2.05 | [7.2](https://boardgamegeek.com/boardgame/205398/citadels) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=citadels) |
+| [彩虹数列](#彩虹数列-TEN) | A | 聚会·竞争 | 赌狗·收集 | 1,2,3,**4**,5 | 1.45 | [7.0](https://boardgamegeek.com/boardgame/335609/ten) | 无 |
+| [画物语](#画物语-Dixit) | A | 聚会·竞争 | 猜词·卡牌 | 3,4,**5**,**6**,7,8 | 1.19 | [7.2](https://boardgamegeek.com/boardgame/39856/dixit) | 无 |
+| [印加宝藏](#印加宝藏-Diamant) | B | 聚会·竞争 | 赌狗 | 3,4,5,**6**,**7**,**8** | 1.11 | [6.8](https://boardgamegeek.com/boardgame/15512/diamant) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=incangold) |
+| [动物元老院](#动物元老院-Zoo-Vadis) | B | 聚会·竞争 | 运营 | 3,4,**5**,6,7 | 2.09 | [7.4](https://boardgamegeek.com/boardgame/368061/zoo-vadis) | 无 |
+| [七来运转](#七来运转-Flip-7) | B | 聚会·竞争 | 赌狗·卡牌 | 3,4,**5**,**6**,7,8 | 1.04 | [7.2](https://boardgamegeek.com/boardgame/420087/flip-7) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=flipseven) |
+| [快艇骰子](#快艇骰子-Yahtzee) | B | 聚会·竞争 | 赌狗·纸笔 | 2,**3**,**4**,5,6,7,8,9,10 | 1.17 | [5.6](https://boardgamegeek.com/boardgame/2243/yahtzee) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=yatzy) |
+| [遥远之地](#遥远之地-Faraway) | B | 轻策·竞争 | 卡牌·收集 | 2,**3**,4,5,6 | 1.95 | [7.5](https://boardgamegeek.com/boardgame/385761/faraway) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=faraway) |
+| [城堡嘉年华](#城堡嘉年华-Castle-Combo) | B | 轻策·竞争 | 卡牌·拼图 | **2**,3,4,5 | 1.74 | [7.7](https://boardgamegeek.com/boardgame/416851/castle-combo) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=castlecombo) |
+| [谁是牛头王](#谁是牛头王-Take-5) | B | 聚会·竞争 | 卡牌·赌狗 | 2,3,4,**5**,**6**,7,8,9,10 | 1.19 | [7.0](https://boardgamegeek.com/boardgame/432/take-5) | [有](https://zh-cn.boardgamearena.com/gamepanel?game=sechsnimmt) |
+| [拉密](#拉密-Rummikub) | B | 聚会·竞争 | 棋类·收集 | 2,3,**4** | 1.71 | [6.5](https://boardgamegeek.com/boardgame/811/rummikub) | 无 |
+| [马尼拉](#马尼拉-Manila) | B | 聚会·竞争 | 赌狗·运营 | 3,**4**,5 | 2.04 | [7.0](https://boardgamegeek.com/boardgame/15817/manila) | 无 |
+
+<style>
+.bg-filter-box {
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(128, 138, 156, 0.07);
+  border: 1px solid rgba(128, 138, 156, 0.22);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.bg-filter-row, .bg-filter-bar-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.bg-filter-row + .bg-filter-row { margin-top: 8px; }
+.bg-filter-bar-foot {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(128, 138, 156, 0.28);
+  justify-content: space-between;
+}
+.bg-sort-group, .bg-meta-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.bg-flabel {
+  font-weight: 600;
+  opacity: 0.72;
+  margin-right: 2px;
+  font-size: 12px;
+}
+.bg-fhint {
+  font-weight: 400;
+  opacity: 0.8;
+  font-size: 11px;
+  margin-left: 1px;
+}
+.bg-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(128, 138, 156, 0.3);
+  margin: 0 4px;
+}
+.bg-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 138, 156, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.bg-chip:hover { border-color: #49b1f5; color: #49b1f5; }
+.bg-chip.active { background: #3b78b8; border-color: #3b78b8; color: #fff; font-weight: 600; }
+.bg-chip-s.active { background: #d9534f; border-color: #d9534f; }
+.bg-chip-a.active { background: #3b78b8; border-color: #3b78b8; }
+.bg-chip-b.active { background: #6b7b8c; border-color: #6b7b8c; }
+.bg-best-only {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  font-size: 12.5px;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.88;
+  transition: opacity 0.15s ease;
+}
+.bg-best-only.disabled { opacity: 0.42; pointer-events: none; }
+.bg-wrange {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.bg-winput {
+  width: 46px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 138, 156, 0.38);
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.bg-winput::-webkit-outer-spin-button,
+.bg-winput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.bg-winput:focus { outline: none; border-color: #3b78b8; }
+.bg-wdash { opacity: 0.6; font-size: 12px; }
+.bg-enhanced-table { font-size: 13.5px; }
+.bg-enhanced-table th,
+.bg-enhanced-table td {
+  padding: 7px 6px !important;
+  white-space: nowrap;
+}
+.bg-enhanced-table td:first-child {
+  white-space: normal;
+  min-width: 128px;
+}
+.bg-enhanced-table td:nth-child(6),
+.bg-enhanced-table td:nth-child(7) { font-variant-numeric: tabular-nums; }
+#bg-light-count { font-size: 12.5px; opacity: 0.78; font-weight: 500; }
+.bg-reset {
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 138, 156, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.bg-reset:hover { border-color: #d9534f; color: #d9534f; }
+.bg-tier-badge {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.bg-tier-badge:hover { transform: translateY(-1px); }
+.bg-tier-badge.matched { box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 3.5px currentColor; }
+.bg-tier-S { background: #d9534f; }
+.bg-tier-A { background: #3b78b8; }
+.bg-tier-B { background: #7b8794; }
+.bg-tag-wrap, .bg-mech-wrap {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  justify-content: center;
+  align-items: center;
+}
+.bg-cat-pill, .bg-mech-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.bg-mech-tag { border-radius: 4px; }
+.bg-cat-pill:hover, .bg-mech-tag:hover { transform: translateY(-1px); filter: brightness(0.95); }
+.bg-cat-pill.matched, .bg-mech-tag.matched { box-shadow: inset 0 0 0 1.5px currentColor; font-weight: 700; filter: saturate(1.3) contrast(1.08); }
+.bg-tag-wrap.has-filter .bg-cat-pill:not(.matched),
+.bg-mech-wrap.has-filter .bg-mech-tag:not(.matched) { opacity: 0.46; }
+.bg-st-light { background: rgba(59, 120, 184, 0.13); color: #2b5f94; }
+.bg-st-light.matched { background: rgba(59, 120, 184, 0.28); }
+.bg-st-party { background: rgba(217, 119, 87, 0.15); color: #b54d2b; }
+.bg-st-party.matched { background: rgba(217, 119, 87, 0.30); }
+.bg-md-vs   { background: rgba(110, 125, 145, 0.14); color: #475569; }
+.bg-md-vs.matched { background: rgba(110, 125, 145, 0.28); }
+.bg-md-team { background: rgba(126, 91, 166, 0.15); color: #64408f; }
+.bg-md-team.matched { background: rgba(126, 91, 166, 0.30); }
+.bg-md-coop { background: rgba(54, 144, 114, 0.15); color: #226b54; }
+.bg-md-coop.matched { background: rgba(54, 144, 114, 0.30); }
+[data-theme="dark"] .bg-st-light { background: rgba(98, 164, 232, 0.18); color: #8ec5ff; }
+[data-theme="dark"] .bg-st-light.matched { background: rgba(98, 164, 232, 0.34); }
+[data-theme="dark"] .bg-st-party { background: rgba(235, 144, 112, 0.18); color: #f5aa8e; }
+[data-theme="dark"] .bg-st-party.matched { background: rgba(235, 144, 112, 0.35); }
+[data-theme="dark"] .bg-md-vs   { background: rgba(160, 174, 192, 0.18); color: #cbd5e1; }
+[data-theme="dark"] .bg-md-vs.matched { background: rgba(160, 174, 192, 0.34); }
+[data-theme="dark"] .bg-md-team { background: rgba(169, 134, 214, 0.20); color: #cbb2f0; }
+[data-theme="dark"] .bg-md-team.matched { background: rgba(169, 134, 214, 0.36); }
+[data-theme="dark"] .bg-md-coop { background: rgba(82, 189, 152, 0.18); color: #7ee0be; }
+[data-theme="dark"] .bg-md-coop.matched { background: rgba(82, 189, 152, 0.34); }
+.bg-m-card   { background: rgba(29, 132, 196, 0.14); color: #156599; }
+.bg-m-card.matched { background: rgba(29, 132, 196, 0.29); }
+.bg-m-tile   { background: rgba(42, 157, 114, 0.14); color: #1c7554; }
+.bg-m-tile.matched { background: rgba(42, 157, 114, 0.29); }
+.bg-m-engine { background: rgba(88, 101, 212, 0.14); color: #3f4cb3; }
+.bg-m-engine.matched { background: rgba(88, 101, 212, 0.29); }
+.bg-m-set    { background: rgba(217, 130, 43, 0.15); color: #a85d12; }
+.bg-m-set.matched { background: rgba(217, 130, 43, 0.30); }
+.bg-m-deduce { background: rgba(142, 84, 196, 0.15); color: #6d38a3; }
+.bg-m-deduce.matched { background: rgba(142, 84, 196, 0.30); }
+.bg-m-word   { background: rgba(199, 78, 138, 0.14); color: #9e2c66; }
+.bg-m-word.matched { background: rgba(199, 78, 138, 0.29); }
+.bg-m-luck   { background: rgba(209, 73, 91, 0.14);  color: #a8283b; }
+.bg-m-luck.matched { background: rgba(209, 73, 91, 0.29); }
+.bg-m-write  { background: rgba(58, 134, 148, 0.15); color: #246570; }
+.bg-m-write.matched { background: rgba(58, 134, 148, 0.30); }
+.bg-m-chess  { background: rgba(130, 116, 82, 0.16); color: #615435; }
+.bg-m-chess.matched { background: rgba(130, 116, 82, 0.31); }
+[data-theme="dark"] .bg-m-card   { background: rgba(70, 175, 240, 0.18); color: #7ec8f8; }
+[data-theme="dark"] .bg-m-card.matched { background: rgba(70, 175, 240, 0.35); }
+[data-theme="dark"] .bg-m-tile   { background: rgba(75, 195, 148, 0.18); color: #7ce0b8; }
+[data-theme="dark"] .bg-m-tile.matched { background: rgba(75, 195, 148, 0.35); }
+[data-theme="dark"] .bg-m-engine { background: rgba(125, 138, 240, 0.20); color: #a5b0ff; }
+[data-theme="dark"] .bg-m-engine.matched { background: rgba(125, 138, 240, 0.37); }
+[data-theme="dark"] .bg-m-set    { background: rgba(240, 165, 85, 0.18); color: #f5bb7a; }
+[data-theme="dark"] .bg-m-set.matched { background: rgba(240, 165, 85, 0.35); }
+[data-theme="dark"] .bg-m-deduce { background: rgba(178, 124, 232, 0.20); color: #cfa6f7; }
+[data-theme="dark"] .bg-m-deduce.matched { background: rgba(178, 124, 232, 0.37); }
+[data-theme="dark"] .bg-m-word   { background: rgba(235, 125, 180, 0.18); color: #f2a0ca; }
+[data-theme="dark"] .bg-m-word.matched { background: rgba(235, 125, 180, 0.35); }
+[data-theme="dark"] .bg-m-luck   { background: rgba(235, 112, 128, 0.18); color: #f79aa7; }
+[data-theme="dark"] .bg-m-luck.matched { background: rgba(235, 112, 128, 0.35); }
+[data-theme="dark"] .bg-m-write  { background: rgba(95, 185, 200, 0.18); color: #87d4e0; }
+[data-theme="dark"] .bg-m-write.matched { background: rgba(95, 185, 200, 0.35); }
+[data-theme="dark"] .bg-m-chess  { background: rgba(185, 170, 132, 0.20); color: #cfc2a1; }
+[data-theme="dark"] .bg-m-chess.matched { background: rgba(185, 170, 132, 0.36); }
+.bg-pnum {
+  display: inline-block;
+  padding: 0 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.bg-pnum:hover { background: rgba(59, 120, 184, 0.16); color: #2b5f94; }
+.bg-pnum.matched { background: #3b78b8; color: #fff !important; padding: 0 4px; }
+[data-theme="dark"] .bg-pnum:hover { background: rgba(98, 164, 232, 0.22); color: #8ec5ff; }
+.bg-empty-row td { text-align: center; padding: 20px !important; opacity: 0.65; }
+</style>
+<script data-pjax>
+(function initBgLightTable() {
+  const box = document.getElementById('bg-light-filter');
+  if (!box || box.dataset.bound === '1') return;
+  let el = box.nextElementSibling;
+  while (el && el.tagName !== 'TABLE' && !el.querySelector('table')) el = el.nextElementSibling;
+  const table = el ? (el.tagName === 'TABLE' ? el : el.querySelector('table')) : null;
+  if (!table || !table.tBodies[0]) return;
+  box.dataset.bound = '1';
+  table.classList.add('bg-enhanced-table');
+
+  const tbody = table.tBodies[0];
+  const origRows = Array.from(tbody.rows);
+  const total = origRows.length;
+
+  const MECH_CLS = {
+    '卡牌': 'bg-m-card', '拼图': 'bg-m-tile', '运营': 'bg-m-engine',
+    '收集': 'bg-m-set', '推理': 'bg-m-deduce', '猜词': 'bg-m-word',
+    '赌狗': 'bg-m-luck', '纸笔': 'bg-m-write', '棋类': 'bg-m-chess'
+  };
+
+  function parsePlayers(txt) {
+    const out = new Set();
+    const cleaned = txt.replace(/(\d+)\s*,?\s*(?:\.\.\.|…)\s*,?\s*(\d+)/g, (_, a, b) => {
+      const s = Number(a), e = Math.min(Number(b), 12);
+      const arr = [];
+      for (let i = s; i <= e; i++) arr.push(i);
+      return arr.join(',');
+    });
+    (cleaned.match(/\d+/g) || []).forEach(n => out.add(Number(n)));
+    return Array.from(out);
+  }
+
+  function enhancePlayerCell(td, bestSet) {
+    const raw = td.textContent.trim();
+    const html = raw.replace(/\d+/g, (numStr) => {
+      const n = Number(numStr);
+      const val = n > 8 ? '>8' : String(n);
+      const isBest = bestSet.has(n);
+      const inner = isBest ? '<strong>' + numStr + '</strong>' : numStr;
+      return '<span class="bg-pnum" data-f="players" data-v="' + val + '" title="点击筛选人数">' + inner + '</span>';
+    });
+    td.innerHTML = html;
+  }
+
+  const items = origRows.map((tr, idx) => {
+    const tds = tr.cells;
+    const tier = tds[1].textContent.trim();
+    const cat = tds[2].textContent.trim();
+    const mechs = tds[3].textContent.trim().split(/[·、,/，\s]+/).filter(Boolean);
+    const allNums = parsePlayers(tds[4].textContent);
+    const bestNums = Array.from(tds[4].querySelectorAll('strong')).flatMap(s => parsePlayers(s.textContent));
+    const wRaw = parseFloat(tds[5].textContent.trim());
+    const bRaw = parseFloat(tds[6].textContent.trim());
+    const weight = Number.isFinite(wRaw) ? wRaw : NaN;
+    const bgg = Number.isFinite(bRaw) ? bRaw : NaN;
+    const hasBga = tds[7].textContent.trim().includes('有');
+
+    const style = cat.startsWith('聚会') ? '聚会' : '轻策';
+    const modes = [];
+    const modePills = [];
+    if (cat.includes('竞')) { modes.push('竞争'); modePills.push({ lbl: '竞争', v: '竞争', cls: 'bg-md-vs' }); }
+    if (cat.includes('组')) { modes.push('分组'); modePills.push({ lbl: '分组', v: '分组', cls: 'bg-md-team' }); }
+    if (cat.includes('合')) { modes.push('合作'); modePills.push({ lbl: '合作', v: '合作', cls: 'bg-md-coop' }); }
+
+    tds[1].innerHTML = '<span class="bg-tier-badge bg-tier-' + tier + '" data-f="tier" data-v="' + tier + '" title="点击筛选评级">' + tier + '</span>';
+    const stCls = style === '聚会' ? 'bg-st-party' : 'bg-st-light';
+    tds[2].innerHTML = '<span class="bg-tag-wrap">' +
+      '<span class="bg-cat-pill ' + stCls + '" data-f="style" data-v="' + style + '" title="点击筛选风格">' + style + '</span>' +
+      modePills.map(mp => '<span class="bg-cat-pill ' + mp.cls + '" data-f="mode" data-v="' + mp.v + '" title="点击筛选模式">' + mp.lbl + '</span>').join('') +
+      '</span>';
+    tds[3].innerHTML = '<span class="bg-mech-wrap">' + mechs.map(m => '<span class="bg-mech-tag ' + (MECH_CLS[m] || '') + '" data-f="mech" data-v="' + m + '" title="点击筛选机制">' + m + '</span>').join('') + '</span>';
+    enhancePlayerCell(tds[4], new Set(bestNums));
+
+    return { tr, idx, tier, cat, style, modes, mechs, allNums, bestNums, weight, bgg, hasBga };
+  });
+
+  const WMIN_DEF = 1.0, WMAX_DEF = 2.5;
+  const BMIN_DEF = 5.5, BMAX_DEF = 8.5;
+  const state = { style: 'all', modes: new Set(), mechs: new Set(), tier: 'all', bMin: BMIN_DEF, bMax: BMAX_DEF, wMin: WMIN_DEF, wMax: WMAX_DEF, players: new Set(), bestOnly: false, bga: false, sort: 'default' };
+  const countEl = document.getElementById('bg-light-count');
+  const bestChk = document.getElementById('bg-light-best-chk');
+  const bMinEl = document.getElementById('bg-light-bmin');
+  const bMaxEl = document.getElementById('bg-light-bmax');
+  const wMinEl = document.getElementById('bg-light-wmin');
+  const wMaxEl = document.getElementById('bg-light-wmax');
+
+  function matchOnePlayer(nums, val) {
+    if (val === '>8') return nums.some(n => n > 8);
+    return nums.includes(Number(val));
+  }
+
+  function cmpNum(a, b, asc) {
+    const na = Number.isNaN(a), nb = Number.isNaN(b);
+    if (na && nb) return 0;
+    if (na) return 1;
+    if (nb) return -1;
+    return asc ? a - b : b - a;
+  }
+
+  function syncChips() {
+    box.querySelectorAll('.bg-chip[data-f]').forEach(b => {
+      const k = b.dataset.f, v = b.dataset.v;
+      if (k === 'bga') b.classList.toggle('active', state.bga);
+      else if (k === 'mode') b.classList.toggle('active', v === 'all' ? state.modes.size === 0 : state.modes.has(v));
+      else if (k === 'mech') b.classList.toggle('active', v === 'all' ? state.mechs.size === 0 : state.mechs.has(v));
+      else if (k === 'players') b.classList.toggle('active', v === 'all' ? state.players.size === 0 : state.players.has(v));
+      else b.classList.toggle('active', state[k] === v);
+    });
+    box.querySelectorAll('.bg-chip[data-sort]').forEach(b => b.classList.toggle('active', b.dataset.sort === state.sort));
+  }
+
+  function applyFilterAction(key, val, toggleSingle) {
+    if (key === 'bga') {
+      state.bga = !state.bga;
+    } else if (key === 'mode' || key === 'mech' || key === 'players') {
+      const set = key === 'mode' ? state.modes : (key === 'mech' ? state.mechs : state.players);
+      if (val === 'all') set.clear();
+      else if (set.has(val)) set.delete(val);
+      else set.add(val);
+    } else {
+      state[key] = (toggleSingle && state[key] === val) ? 'all' : val;
+    }
+    syncChips();
+    render();
+  }
+
+  function render() {
+    const bestLbl = bestChk.closest('.bg-best-only');
+    if (bestLbl) bestLbl.classList.toggle('disabled', state.players.size === 0);
+    const emptyRow = tbody.querySelector('.bg-empty-row');
+    if (emptyRow) emptyRow.remove();
+
+    const bNarrowed = state.bMin > BMIN_DEF + 1e-6 || state.bMax < BMAX_DEF - 1e-6;
+    const wNarrowed = state.wMin > WMIN_DEF + 1e-6 || state.wMax < WMAX_DEF - 1e-6;
+    let visible = items.filter(it => {
+      if (state.style !== 'all' && it.style !== state.style) return false;
+      for (const md of state.modes) {
+        if (!it.modes.includes(md)) return false;
+      }
+      for (const m of state.mechs) {
+        if (!it.mechs.includes(m)) return false;
+      }
+      if (state.tier !== 'all' && it.tier !== state.tier) return false;
+      if (state.bga && !it.hasBga) return false;
+      if (Number.isNaN(it.bgg)) {
+        if (bNarrowed) return false;
+      } else {
+        if (it.bgg < state.bMin - 1e-6 || it.bgg > state.bMax + 1e-6) return false;
+      }
+      if (Number.isNaN(it.weight)) {
+        if (wNarrowed) return false;
+      } else {
+        if (it.weight < state.wMin - 1e-6 || it.weight > state.wMax + 1e-6) return false;
+      }
+      if (state.players.size > 0) {
+        const pool = state.bestOnly ? it.bestNums : it.allNums;
+        for (const p of state.players) {
+          if (!matchOnePlayer(pool, p)) return false;
+        }
+      }
+      return true;
+    });
+
+    if (state.sort === 'weight-asc') visible.sort((a, b) => cmpNum(a.weight, b.weight, true) || a.idx - b.idx);
+    else if (state.sort === 'weight-desc') visible.sort((a, b) => cmpNum(a.weight, b.weight, false) || a.idx - b.idx);
+    else if (state.sort === 'bgg-asc') visible.sort((a, b) => cmpNum(a.bgg, b.bgg, true) || a.idx - b.idx);
+    else if (state.sort === 'bgg-desc') visible.sort((a, b) => cmpNum(a.bgg, b.bgg, false) || a.idx - b.idx);
+    else visible.sort((a, b) => a.idx - b.idx);
+
+    const visSet = new Set(visible.map(v => v.tr));
+    const hasCatFilter = state.style !== 'all' || state.modes.size > 0;
+    const hasMechFilter = state.mechs.size > 0;
+    items.forEach(it => {
+      const show = visSet.has(it.tr);
+      it.tr.style.display = show ? '' : 'none';
+      if (show) {
+        it.tr.querySelectorAll('[data-f="tier"]').forEach(el => el.classList.toggle('matched', state.tier === el.dataset.v));
+        const tagWrap = it.tr.querySelector('.bg-tag-wrap');
+        if (tagWrap) tagWrap.classList.toggle('has-filter', hasCatFilter);
+        const mechWrap = it.tr.querySelector('.bg-mech-wrap');
+        if (mechWrap) mechWrap.classList.toggle('has-filter', hasMechFilter);
+        it.tr.querySelectorAll('[data-f="style"]').forEach(el => el.classList.toggle('matched', state.style === el.dataset.v));
+        it.tr.querySelectorAll('[data-f="mode"]').forEach(el => el.classList.toggle('matched', state.modes.has(el.dataset.v)));
+        it.tr.querySelectorAll('[data-f="mech"]').forEach(el => el.classList.toggle('matched', state.mechs.has(el.dataset.v)));
+        it.tr.querySelectorAll('[data-f="players"]').forEach(el => el.classList.toggle('matched', state.players.has(el.dataset.v)));
+      }
+    });
+    visible.forEach(it => tbody.appendChild(it.tr));
+
+    if (visible.length === 0) {
+      const tr = document.createElement('tr');
+      tr.className = 'bg-empty-row';
+      tr.innerHTML = '<td colspan="8">没有符合当前筛选条件的桌游，可点击右侧「重置」查看全部。</td>';
+      tbody.appendChild(tr);
+    }
+    countEl.textContent = '显示 ' + visible.length + ' / ' + total + ' 款';
+  }
+
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.id === 'bg-light-reset-btn') {
+      state.style = 'all'; state.modes.clear(); state.mechs.clear();
+      state.tier = 'all'; state.bMin = BMIN_DEF; state.bMax = BMAX_DEF; state.wMin = WMIN_DEF; state.wMax = WMAX_DEF;
+      state.players.clear(); state.bestOnly = false; state.bga = false; state.sort = 'default';
+      bestChk.checked = false;
+      bMinEl.value = BMIN_DEF.toFixed(1);
+      bMaxEl.value = BMAX_DEF.toFixed(1);
+      wMinEl.value = WMIN_DEF.toFixed(1);
+      wMaxEl.value = WMAX_DEF.toFixed(1);
+      syncChips();
+      render();
+      return;
+    }
+    if (btn.dataset.f) {
+      applyFilterAction(btn.dataset.f, btn.dataset.v, false);
+      return;
+    }
+    if (btn.dataset.sort) {
+      state.sort = btn.dataset.sort;
+      syncChips();
+      render();
+    }
+  });
+
+  tbody.addEventListener('click', (e) => {
+    const tag = e.target.closest('[data-f]');
+    if (!tag) return;
+    applyFilterAction(tag.dataset.f, tag.dataset.v, true);
+  });
+
+  bestChk.addEventListener('change', () => {
+    state.bestOnly = bestChk.checked;
+    render();
+  });
+
+  function onRangeInput() {
+    const bMin = parseFloat(bMinEl.value), bMax = parseFloat(bMaxEl.value);
+    const wMin = parseFloat(wMinEl.value), wMax = parseFloat(wMaxEl.value);
+    state.bMin = Number.isFinite(bMin) ? bMin : -Infinity;
+    state.bMax = Number.isFinite(bMax) ? bMax : Infinity;
+    state.wMin = Number.isFinite(wMin) ? wMin : -Infinity;
+    state.wMax = Number.isFinite(wMax) ? wMax : Infinity;
+    render();
+  }
+  bMinEl.addEventListener('input', onRangeInput);
+  bMaxEl.addEventListener('input', onRangeInput);
+  wMinEl.addEventListener('input', onRangeInput);
+  wMaxEl.addEventListener('input', onRangeInput);
+
+  render();
+})();
+</script>
 
 
 ## 七大奇迹 7 Wonders
@@ -116,7 +677,7 @@ updated: 2025-12-12
 
 ![](Board-Game-Light-Fun/bomb-busters.jpg)
 
-《炸弹克星》的名字很容易和毛线桌游《爆炸猫》搞混，但实际上这款游戏很新，与《爆炸猫》在重度和游戏性上都有着天壤之别。**我的癖好是德式 >> 美式，竞争 >> 合作，但我愿意将这款合作游戏摆到非常高的位置。**游戏是经典的多关卡难度递增模式，所有关卡的玩法核心很接近：大家要严格保证自己手牌的数字递增，通过猜测每一方的手牌去两两配对相同数字来 “拆弹”，但对于危险的黄线或红线数字要尽量规避，随机性和推理性并存；每一关又有独自的特色，甚至会修改某个核心机制，初玩时总让人眼前一亮。我觉得**这是一款非常适合给四个人在桌游店推新的游戏**，大家花掉一个下午的时间来闯关，有时不担责任甩锅队友，有时嘻嘻哈哈压力队友，有时紧张兮兮生怕爆炸。从这里我们也能看出来，游戏稍显颓势的地方就是重开性不足，特别是固定搭子一起玩通关后。
+《炸弹克星》的名字很容易和毛线桌游《爆炸猫》搞混，但实际上这款游戏很新，与《爆炸猫》在重度和游戏性上都有着天壤之别。**我的癖好是德式 >> 美式，竞争 >> 合作，但我愿意将这款合作游戏摆到非常高的位置。** 游戏是经典的多关卡难度递增模式，所有关卡的玩法核心很接近：大家要严格保证自己手牌的数字递增，通过猜测每一方的手牌去两两配对相同数字来 “拆弹”，但对于危险的黄线或红线数字要尽量规避，随机性和推理性并存；每一关又有独自的特色，甚至会修改某个核心机制，初玩时总让人眼前一亮。我觉得 **这是一款非常适合给四个人在桌游店推新的游戏**，大家花掉一个下午的时间来闯关，有时不担责任甩锅队友，有时嘻嘻哈哈压力队友，有时紧张兮兮生怕爆炸。从这里我们也能看出来，游戏稍显颓势的地方就是重开性不足，特别是固定搭子一起玩通关后。
 
 锐评一下当前《炸弹克星》的桌游配置：我觉得线下游玩的唯一问题是数字牌的材质是塑料，手动混洗的时候手感不佳；如果出个豪华版把数字牌换成麻将材质就好了，这样也不需要多余的塑料架子来辅助站立了。
 
@@ -172,15 +733,25 @@ updated: 2025-12-12
 + 《行动代号》的单局游戏时间非常可控，而《谍报风云》的终局触发机制方差很大。
 + 《谍报风云》里要从一无所知开始慢慢探索对方的词汇，适合那种探索欲和解谜欲很强的人；《行动代号》里一开始本方和对方的词汇都已全部公开，没有黑盒，只需要联想（队长）和揣摩（队员）。
 
+## 猜字解底
+
+**主要特征**：多人竞争；猜词；国产聚会词游，适合推新。
+
+![](Board-Game-Light-Fun/cai-zi-jie-di.jpg)
+
+《猜字解底》是 $2025$ 年由游卡网络发行、鄢超设计的国产聚会猜词桌游，支持 $2 \sim 6$ 人（常见 $3 \sim 6$ 人）游玩，单局时长约 $10 \sim 20$ 分钟，目前暂未被 BGG 收录。
+
+<!-- TODO: 待补充具体规则亮点与个人玩后感 -->
+
 ## 欢迎来到月球 Welcome to the Moon
 
 **主要特征**：多人竞争；数字，成套收集，闯关；支持任意人数，适合聚会和推新，可以全程抄袭高手。
 
+![](Board-Game-Light-Fun/welcome-to-the-moon.jpg)
+
 《欢迎来到月球》是《欢迎来到》的进阶与融合版，借用了美式的思路，采用八关独立但又相互串联的闯关结构，每一关都有独特的图纸布局、得分方式和额外机制。例如某一章会加入“能源线路连通”、某一章加入“轨道飞船移动”，甚至还有章节引入小游戏式的目标系统，让玩家在熟悉基础机制后不断获得新鲜感。
 
 本作同样支持任意人数并行游玩，但由于关卡花样更多、内容更复杂，新手上手并不如《欢迎来到》顺滑。作为休闲类的聚会桌游，一整套流程体验下来用时太长不太划算，所以我更愿意拆开成单独的关卡和朋友们玩。尽管我只带朋友玩过前两关，其设计感、趣味性都是非常在线的，这也是为什么我将其排在原版之前来推荐。
-
-![](Board-Game-Light-Fun/welcome-to-the-moon.jpg)
 
 ## 欢迎来到 Welcome to
 
@@ -205,6 +776,24 @@ updated: 2025-12-12
 《卡斯卡迪亚之旅》是一款兼具艺术性和游戏性的桌游。整体玩法是拼图，从《卡卡颂》的四角拓展为六角、共同拼图改为各自拼图，减少了不确定性，增加了趣味性和休闲感。每位玩家要在适宜的地形上养小动物，不同小动物需要摆出所需的形状才能得分，大名鼎鼎的《自然和弦》想必就是借鉴了这一机制。
 
 这款游戏我总共只玩过两把（三人局和四人局），属于固定搭子里重开性不高但非常适合推新的休闲向桌游。
+
+## 天合小队 Sky Team
+
+**主要特征**：双人合作；骰子工放，静默推理；2024 德国年度游戏，紧凑刺激。
+
+![](Board-Game-Light-Fun/sky-team.jpg)
+
+《天合小队》是 $2023$ 年推出、并斩获 $2024$ 德国年度游戏大奖（Spiel des Jahres）的纯双人合作桌游。两名玩家分别扮演客机的机长与副驾驶，需要在 $7$ 轮内默契配合，将飞机安全降落在世界各地的机场。每轮开始前双方可以在档板外简单讨论战术，一旦在档板后掷出各自的 $4$ 颗骰子，**整个回合便进入完全静默状态**——两人轮流把骰子填入驾驶舱的引擎推力、机身平衡、无线电、襟翼、起落架、刹车与咖啡等槽位，既要同步校准机身倾角防止侧翻、精准控制航速和进近距离，又要在着陆前逐项放下襟翼与起落架并留出足够制动力。
+
+本作在 BGG 上人气极高（总榜前四十、评分超 $8.0$，且已上线 BGA），公认把“有限沟通合作”与“骰子工放精算”结合得近乎完美：单局仅需 $15 \sim 20$ 分钟，每一次放骰既是在执行操作，也是在向搭档传递手头点数的无声暗号；基础盒内还自带从蒙特利尔到东京、加德满都等 $21$ 个难度递增的机场剧本与风向、燃油、实习生、结冰刹车等模块，重开性与紧张感拉满，堪称近几年双人合作桌游的标杆之作。
+
+## 拼布艺术 Patchwork
+
+**主要特征**：双人竞争；拼图，几何；适合情侣等双人场景。
+
+![](Board-Game-Light-Fun/patch-work.jpg)
+
+《拼布艺术》是一款二人限定的桌游，经常出现在情侣桌游推荐榜的前列。重度只有 $1.6$，非常适合给没玩过桌游的玩家推新。每位玩家各自维护一张 $9 \times 9$ 的画布，按一定规则和方向从选购几何图形拼到自己的画布上。几何图形越是奇形怪状往往就越便宜，如果能严丝合缝拼上就很有成就感。由于整个几何图形的列表在一开始就已经给出，这个游戏可以玩得很休闲也可以玩得比较策略。我们没有购买线下版桌游，BGA 上的体验挺不错。
 
 ## 国家公园 Parks
 
@@ -263,14 +852,6 @@ updated: 2025-12-12
 最开始在线下接触这款桌游时，我们通常作为大型桌游结束后的收尾甜点，玩得关数不多所以 get 不到乐趣。后来机缘巧合拉着同伴专门腾出时间在线上 BGA 游玩，这才慢慢感受到了设计者的良苦用心。有些任务卡各自难度不高但组合起来会让难度变得异常得大，卡关情况时有发生。线下卡关最久的如上图，四人必须各领一个任务而任务之间存在一些关联；线上卡关最久的是一个特殊任务，每回合永远不能先手打粉色牌。
 
 ![](Board-Game-Light-Fun/crew-mission-deep-sea-2.jpg)
-
-## 拼布艺术 Patchwork
-
-**主要特征**：双人竞争；拼图，几何；适合情侣等双人场景。
-
-![](Board-Game-Light-Fun/patch-work.jpg)
-
-《拼布艺术》是一款二人限定的桌游，经常出现在情侣桌游推荐榜的前列。重度只有 $1.6$，非常适合给没玩过桌游的玩家推新。每位玩家各自维护一张 $9 \times 9$ 的画布，按一定规则和方向从选购几何图形拼到自己的画布上。几何图形越是奇形怪状往往就越便宜，如果能严丝合缝拼上就很有成就感。由于整个几何图形的列表在一开始就已经给出，这个游戏可以玩得很休闲也可以玩得比较策略。我们没有购买线下版桌游，BGA 上的体验挺不错。
 
 ## 并购风云 Acquire
 
@@ -382,27 +963,39 @@ updated: 2025-12-12
 
 ![](Board-Game-Light-Fun/ticket-to-ride-2.jpg)
 
+## 璀璨宝石·宝可梦 Splendor: Pokémon
+
+**主要特征**：多人竞争；资源运营，卡牌收集，成套收集；进化机制改版，颜值高且推新极佳。
+
+![](Board-Game-Light-Fun/splendor-pokemon.jpg)
+
+《璀璨宝石·宝可梦》是 $2023$ 年在韩国及港澳台等地推出的官方宝可梦联名改版（BGG 均分 $7.9$，高于原版）。游戏保留了原版《璀璨宝石》拿取指示物（改为红白球、超级球、高级球、大师球等精灵球筹码）与购买三阶卡牌积累永久折扣的骨架，并紧扣主题加入了两大核心改动：一是**免费进化机制**——每回合结束后，只要玩家场上已集齐桌面某张更高阶宝可梦的前置形态和指定颜色数量，就可以直接从市场免费“进化”收服它，显著加快了中后期爆发节奏；二是加入了**稀有（紫）与传说（粉）高分宝可梦卡**，取代原版贵族板块并可直接预定或高价捕获，率先达到 $18$ 分触发终局。
+
+社区普遍认为《璀璨宝石·宝可梦》远非简单换皮：进化机制为原本略显线性的购牌节奏注入了清晰的规划目标与爽点，精灵球亚克力筹码和全套宝可梦立绘也让它在颜值和推新亲和力上远超原版；唯一遗憾是发行区域受限，正版市价普遍高于普通版。
+
+## 璀璨宝石 Splendor
+
+**主要特征**：多人竞争；资源运营，卡牌收集，成套收集；适合聚会和推新。
+
+![](Board-Game-Light-Fun/splendor.jpg)
+
+《璀璨宝石》是一款经典的引擎构筑游戏，规则简单但策略丰富。玩家通过收集宝石 token 来购买发展卡，发展卡不仅提供永久宝石折扣，还能积累声望分数。游戏节奏明快，通常 20-30 分钟就能结束一局，重开率很高。游戏的魅力在于简单的规则下蕴含的深度：是要快速凑齐贵族拜访的条件，还是稳扎稳打构建高效的引擎；是要专注某种颜色专精，还是要均衡发展；何时该卡对手的关键牌（存在多人游戏里经典的你卡还是我卡之间的博弈）。
+
+总结来说，《璀璨宝石》规则清晰、token 质感好、卡牌的美术风格统一，很适合作为桌游推新。宝可梦有一款联名的桌游《璀璨宝石·宝可梦》，在保留原版的玩法上引入了进化机制，据说改得不错。值得一提的是，我早期接触桌游时玩过 100 游出的高仿版《宝石商人》，吐槽一下里面的贵族卡数值不太合理，属于是抄都抄不明白。
+
 ## 无间风云 Good Cop Bad Cop
 
 **主要特征**：多人合作；角色扮演；适合聚会。
 
 ![](Board-Game-Light-Fun/good-cop-bad-cop.jpg)
 
+在《无间风云》里，玩家都身处一个警匪交织的危险城市。每个人都有一个秘密身份，不是蓝方警探，就是红方卧底。其中，警探们的“探长”和卧底们的“主谋”是双方阵营的核心领袖——游戏的核心目标就是保护己方老大，并找机会干掉对方的老大。游戏开局时每人会分配三张代表身份倾向的牌，最终哪一方颜色更多，你就属于哪一方（一些装备牌可能会变换身份）。这个游戏很轻的原因在于，每一方的普通角色都只有一血，强如老大也只有两血。
 
-
-在《无间风云》里，玩家都身处一个警匪交织的危险城市。每个人都有一个秘密身份，不是蓝方警探，就是红方卧底。其中，警探们的“探长”和卧底们的“主谋”是双方阵营的核心领袖——游戏的核心目标就是保护己方老大，并找机会干掉对方的老大。游戏开局时每人会分配三张代表身份倾向的牌，最终哪一方颜色更多，你就属于哪一方。行动、装备
-
-《无间风云》作为一个 BGG 评分并不是很高的桌游，我喜欢它如下几个优点：
+虽然《无间风云》在 BGG 上评分不是很高，我喜欢它如下几个优点：
 
 + **上手简单，适合推新**。行动规则通俗易懂，$5$ 分钟即可介绍完毕，一局游戏大约 $20$ 分钟就能分出胜负。
-+ **过程充满戏剧性**。游戏的核心乐趣不在于复杂的逻辑推理，而在于观察和“嘴炮”——通过调查到的蛛丝马迹和玩家的反应（比如谁总是不敢拿枪？），来猜忌和揪出敌方首领。装备牌带来的意外性和“神反转”也让场面时常充满戏剧性，是聚会破冰、活跃气氛的绝佳选择。
-+ **不绑定嘴炮**。作为
-
-
-
-这就意味着，你最初对自己的身份判断都可能是“薛定谔的忠诚”，充满了不确定性。
-
-我认为《无间风云》最大的两个优点是 **上手简单** 和 **道具**。节奏非常快。
++ **过程充满戏剧性**。游戏的核心乐趣不在于复杂的逻辑推理，而在于观察和“嘴炮”——通过调查到的蛛丝马迹和玩家的反应，来猜忌和揪出敌方首领。装备牌带来的意外性和“神反转”也让场面时常充满戏剧性。
++ **不绑定嘴炮**。作为不公开身份类的游戏，它不像狼人杀一样完全绑定嘴炮，一切都可以根据行动来推理。
 
 ## 马戏星探 SCOUT
 
@@ -413,6 +1006,16 @@ updated: 2025-12-12
 《SCOUT》是一种多人扑克的变种，其最大的特色是 **双向数字** 和 **不可重排** 的设定：游戏开始时你可以决定使用正向或者反向，之后你要严格按照当前的手牌的顺序来打出顺子或对子。玩家每轮必须打出比上家更大或更长的牌组来赢得回合，否则会失去出牌权且必须抽取一张插入己方牌库，当某一方打完手牌时一局游戏结束。这种固定顺序的机制带来了全新的思考方式，需要玩家在出牌时机和牌组组合间找到平衡。有时候你为了攒一波大牌选择隐忍补牌，但憋太久可能会让其他玩家偷鸡打光手牌。一次性小车的设定也很有意思，能带给玩家一轮爆发的机会。
 
 我手上的这盒《SCOUT》是在日本旅游时购入——这可能是迄今为止我们在线下开得次数最多的桌游，得益于其明显的优点：**机制有趣**、**盒小容易携带**、**节奏快互动性强**，很适合重策结束之余玩几把放松一下。因为游戏是积分制，我们通常会轮流当一把先手来结算总分，经常会出现戏剧性场面。开得太多到后来我反而有些抵触心理。
+
+## 骷髅王 Skull King
+
+**主要特征**：多人竞争；卡牌打出，数字；吃墩叫牌，适合聚会。
+
+![](Board-Game-Light-Fun/skull-king.jpg)
+
+《骷髅王》是 $2013$ 年发行的海盗主题吃墩叫牌游戏（Grandpa Beck's Games 新版广为流传）。整局共进行 $10$ 轮，第 $n$ 轮每人发 $n$ 张牌；看牌后所有玩家同时伸手亮拳，竞猜自己本轮能精准吃下的墩数。恰好命中即可得分，多吃或少吃都会按差值扣分；如果敢叫 $0$ 墩并成功一墩不吃，还能按当前轮数倍增斩获高分（反之直接重扣）。核心牌库在四色 $1 \sim 14$ 数字牌（黑色为王牌花色）的基础上，加入了逃跑、海盗、美人鱼与骷髅王四类特殊牌，形成经典的三角克制链（海盗胜数字、骷髅王胜海盗、美人鱼反杀骷髅王），新版还附带海怪、白鲸与战利品等可选模块。
+
+桌游社区普遍将《骷髅王》视作最热闹的多人吃墩聚会款之一，节奏轻快、同时叫牌与临门翻车的节目效果很强，在 $4 \sim 6$ 人局尤为出彩，目前也可在 BGA 线上游玩；相应的，发牌运气与高人数下的场面混沌度都明显高于纯合作推理向的《星际探险队》。
 
 ## 海盐折纸 Sea Salt & Paper
 
@@ -436,15 +1039,29 @@ updated: 2025-12-12
 
 ![](Board-Game-Light-Fun/azul-2.jpg)
 
-## 璀璨宝石 Splendor
+## 格格不入 Blokus
 
-**主要特征**：多人竞争；资源运营，卡牌收集，成套收集；适合聚会和推新。
+**主要特征**：多人竞争；拼图，几何，棋类；经典入门抽象棋。
 
-![](Board-Game-Light-Fun/splendor.jpg)
+![](Board-Game-Light-Fun/blokus-1.jpg)
 
-《璀璨宝石》是一款经典的引擎构筑游戏，规则简单但策略丰富。玩家通过收集宝石 token 来购买发展卡，发展卡不仅提供永久宝石折扣，还能积累声望分数。游戏节奏明快，通常 20-30 分钟就能结束一局，重开率很高。游戏的魅力在于简单的规则下蕴含的深度：是要快速凑齐贵族拜访的条件，还是稳扎稳打构建高效的引擎；是要专注某种颜色专精，还是要均衡发展；何时该卡对手的关键牌（存在多人游戏里经典的你卡还是我卡之间的博弈）。
+《格格不入》是 Bernard Tavitian 于 $2000$ 年设计的经典空间几何抽象棋。棋盘为 $20 \times 20$ 方格，四名玩家各持 $21$ 块由 $1 \sim 5$ 格组成的多格骨牌（Polyomino），从棋盘四角出发轮流落子。核心规则极简却苛刻：**同色棋块之间只能顶点相接（角碰角），绝对不能共边（边碰边）**，而与对手颜色则可任意贴合。所有人都无法继续落子时终局，剩余方格数最少者胜（清空全部 $21$ 块另有额外加分）。
 
-总结来说，《璀璨宝石》规则清晰、token 质感好、卡牌的美术风格统一，很适合作为桌游推新。宝可梦有一款联名的桌游《璀璨宝石·宝可梦》，在保留原版的玩法上引入了进化机制，据说改得不错。值得一提的是，我早期接触桌游时玩过 100 游出的高仿版《宝石商人》，吐槽一下里面的贵族卡数值不太合理，属于是抄都抄不明白。
+作为风靡全球的家庭与推新常青树，《格格不入》公认的魅力在于一分钟即可讲清规则，完全没有文字障碍与随机抽牌，前期抢占中腹通道、中后期互相锁死角落的空间博弈非常纯粹，四人局的攻防格局最为完整；短板则是开局定式相对固定，且多人局后期容易出现集体围堵领先者的局面。
+
+![](Board-Game-Light-Fun/blokus-2.jpg)
+
+## 三角格格不入 Blokus Trigon
+
+**主要特征**：多人竞争；拼图，几何，棋类；六边形网格进阶版。
+
+![](Board-Game-Light-Fun/blokus-trigon-1.jpg)
+
+《三角格格不入》是《格格不入》在 $2006$ 年推出的六边形网格衍生版。棋盘改为六边形大格网，棋块则换成 $22$ 块由 $1 \sim 6$ 个正三角形拼成的斜边多三角块（Polyiamond），并天然支持 $2 \sim 4$ 人游玩（三人局可直接启用内圈对称区域，避免了原版三人局的尴尬）。由于三角形边角呈 $60^\circ / 120^\circ$ 斜向排布，每块棋子的朝向与切入角度比方形网格丰富得多；线下游玩时也有人会按规则严格程度区分不同难度（例如严禁同色角碰边，或放宽为允许角碰边），借此调节盘面的封堵节奏。
+
+BGG 社区普遍认为它在保留原版极简上手门槛的同时，凭借三角斜边带来了更高的空间构型变化与策略纵深（重度略高于原版），尤其是对 $3$ 人局的良好适配广受好评；相应的，斜向几何的视觉判读比直角方格更费眼力，棋块数量与形态的增加也略微拉高了单步思考时间。
+
+![](Board-Game-Light-Fun/blokus-trigon-2.jpg)
 
 ## 战争之匣 War Chest
 
@@ -455,6 +1072,16 @@ updated: 2025-12-12
 《战争之匣》将卡牌构筑与区域控制巧妙结合，创造出了独特的策略体验。游戏开始时玩家从公共池中轮抽组建自己的军队，每个单位都有独特的技能和行动方式。通过袋构筑机制，玩家每回合从袋中抽取指令币来激活对应单位进行操作，既要考虑单位的战场部署，又要管理抽袋概率。游戏最大的亮点是高度的不对称性和丰富的策略维度。不同单位的组合能产生各种战术配合，而版图控制的目标迫使玩家在进攻和防守间找到平衡。
 
 《战争之匣》在传统棋类的基础上增加了很多现代桌游的元素，适合 1v1 或者 2v。我在前几把里津津有味地探索兵种之间的 combo，但玩着玩着就发现它和传统棋类一样具有森严的等级制度。在大家都不具备充足经验的情况下，往往谁的搜索步数多，所以如果你和桌游搭子之间有很大的棋力差距，很快会失去对这个游戏的兴趣。
+
+## 噤声寻宝记·地下墓穴 Clank!: Catacombs
+
+**主要特征**：多人竞争；拼图，卡牌构筑；卡牌驱动的策略类拼图桌游。
+
+![](Board-Game-Light-Fun/clank_catacombs.jpg)
+
+《噤声寻宝记》原作的地城是固定版图，《地下墓穴》则由随机抽取的板块在探索中逐步拼接而成，每局地图都不一样。游戏内核是卡牌构筑+地城探险：所有人从相同的起始牌库出发，途中购买新卡强化移动、战力和收入，不断深入地城抢神器和宝藏；很多强力牌会制造噪音（Clank!），噪音方块进龙袋后，会在龙暴怒时被抽出来咬人，而只有带着宝物活着逃回地面的人才能计分。游戏中我最喜欢的设计是：当某位玩家成功逃回地面或死在地穴时，他会在轮到他的回合化身巨龙进行一次打击，从而加速游戏结束的进程，防止优势玩家在地穴刷分。
+
+这套系统把卡牌构筑与赌狗推险结合得相当巧妙：牌库强化提供了长线节奏规划，龙袋的威胁与深处的神器又不断诱惑玩家再多贪一步。社区普遍认为《地下墓穴》是系列中重开性最高的一作，随机板块彻底避免了固定版图的“背板最优解”；不过相对的，板块图标与细碎规则比原版更多，推新门槛高于《郎中闯江湖》这类纯赌狗游戏，而且死在深处直接零分的惩罚也较为严苛。
 
 ## 火力狂飙 Heat: Pedal to the Metal
 
@@ -479,6 +1106,16 @@ Heat 是一个上限很高的游戏，需要合理地控温、控牌、控冲刺
 
 简单的图案、场上等同于游戏人数的稀少卡牌、清晰甚至幼稚的规则——相信大家会和刚接触这个游戏的我一样，觉得能很轻易地记住全场流动的卡牌。玩了几把后我就意识到不对劲。这个游戏应该是巧妙地利用了人类记忆的弱点，除非我们刻意按某种规则来强行记忆，否则卡牌多次旋转后很容易就会忘记原始图案。
 
+## 罪案疑云·天使之城 Detective City of Angels
+
+**主要特征**：多人竞争；推理；适合推理聚会，有参与游戏的 DM。
+
+![](Board-Game-Light-Fun/detective_city_of_angels.jpg)
+
+《罪案疑云·天使之城》是 1940 年代洛杉矶黑色电影风格的推理游戏。一名玩家扮演“幕后黑手” Chisel，手捧案件手册控制所有嫌疑人的应答；其他玩家扮演侦探，消耗行动点在版图上移动、搜查地点、问讯证人，共同推进游戏进度。侦探彼此是竞争关系，率先交出正确结案报告者胜。侦探问讯时，幕后黑手通过应答卡操纵嫌疑人在几种答复中选一种：他可以选择撒谎，但存在一些机制使得每名侦探有几次逼问真相的机会。
+
+问讯环节是绝对的亮点：侦探可以当场质疑“你在撒谎”，质疑成功就能逼出真话并拿到该证人的把柄，质疑失败则反被 Chisel 拿捏——这一来一回的心智博弈，比《小城大案》的纯观察推理刺激得多，有点像有裁判的剧本杀。缺点也很明确：每个案件只能玩一次，剧透即作废；Chisel 的水平决定全场体验；少数事件是破案关键，所以调查的选择有运气成分。如果喜欢推理主题，又不喜欢《小城大案》这种合作模式，可以考虑玩这款游戏。
+
 ## 小城大案·罪恶都市 Micromacro Crime City
 
 **主要特征**：多人合作；推理，闯关；适合人数少的聚会，特别是情侣。
@@ -493,30 +1130,136 @@ Heat 是一个上限很高的游戏，需要合理地控温、控牌、控冲刺
 
 **主要特征**：多人竞争；推理，纸笔；简易版的《X 行星之谜》。
 
+![](Board-Game-Light-Fun/kronologic-paris-1920.jpg)
 
+《时空神探·巴黎1920》是 2024 年推出的纯物理逻辑推理游戏，背景设在巴黎歌剧院。案件的核心是还原一张“时间 $\times$ 地点 $\times$ 人物”的完整行程表：玩家轮流把某张人物打孔卡叠放到对应的地点板块上执行调查，每次调查都会同时给出两条线索——一条所有玩家共享（例如该地点在某时刻总共有几人），另一条透过孔洞仅由提问者自己看到（例如某位角色在该时刻的精确位置）。玩家在各自档板上整理排除，率先锁定案情答案者获胜。
+
+这套“打孔卡叠放生成公私双轨信息”的物理机关在圈内颇受好评，最大的卖点就是完全摆脱了 APP 依赖，而且单局时间控制在 $30$ 分钟左右，门槛比《X 行星之谜》更低。不过社区讨论中常见的短板也很明确：基础盒只有三大剧本（共 $15$ 个案件），剧本通关后重开性远不如能无限随机生成的《X 行星之谜》，且整体推演链条偏轻，定位更接近面向新手或短时局的轻量推理作品。
 
 ## 荣耀之城 Citadels
 
+**主要特征**：多人竞争；身份隐藏，资源运营；人数弹性大，适合聚会。
+
+![](Board-Game-Light-Fun/citadels.jpg)
+
+《荣耀之城》是 Bruno Faidutti 设计的经典角色轮抽+城市建设游戏。每轮玩家依次秘密挑选角色卡（经典 $8$ 角色包括刺客、盗贼、魔术师、国王、主教、商人、建筑师、军阀），随后按角色编号顺序执行回合：获取金币或地区卡，并出资兴建建筑。角色之间存在强烈的直接克制，例如刺客可以直接令某角色跳过一整轮、盗贼偷光目标的金币、军阀付钱拆毁对手建筑。有玩家建满 $8$ 座建筑（少人局为 $7$ 座）后触发终局，按建筑造价与五色集齐等奖励计分。
+
+作为问世二十余年的常青树，《荣耀之城》最公认的优势在于规则简洁、$2 \sim 8$ 人弹性极大，且 $2016$ 年新版直接内置了多达 $27$ 个可选角色与大量特殊地区卡，重开变化非常充足，目前也可在 BGA 线上游玩。社区中争议最大的点则是其强烈的“针对（Take-that）”体验——被刺客盲狙跳过一整回合或被盗贼洗劫往往挫败感极强，且 $6$ 人以上高人数局的单轮等待时间会明显拉长。
+
 ## 彩虹数列 TEN
+
+**主要特征**：多人竞争；赌狗，成套收集，数字；适合聚会和推新。
+
+![](Board-Game-Light-Fun/ten.jpg)
+
+《彩虹数列》把赌狗翻牌、成套收集与轻量拍卖揉进了一盒小巧的卡牌里。牌库包含四色 $1 \sim 9$ 的数字牌、货币牌与万能牌：轮到你的回合时可以不断翻牌，数字牌累加点数，货币牌会抵消数字点数并累加货币值，但**数字总和或货币总和任一超过 $10$ 都会直接爆掉**，本回合白干且翻出的数字牌全部流入公共市场。如果在爆掉前见好就收，则需二选一——拿走全部数字牌（并可花货币从市场买回一张），或者只拿货币留待后用；翻出万能牌时更会立刻触发一轮全场暗标拍卖。终局按每种颜色的最长连续顺子计分，凑齐整套更有额外加分。
+
+桌游圈对《彩虹数列》的普遍评价是“有真实决策的进阶赌狗”：货币牌的“减点续命”和公开市场的补缺机制，让它比纯二选一的《印加宝藏》多了不少博弈和互动，万能牌拍卖也常能制造出不错的聚会氛围。短板在于核心回合框架依然围绕“翻或停”展开，策略天花板有限，更适合作为 $15 \sim 30$ 分钟的暖场或收尾小品。
 
 ## 画物语 Dixit
 
+**主要特征**：多人竞争；艺术性，猜词；适合聚会，吃脑洞和默契。
+
+![](Board-Game-Light-Fun/dixit-1.jpg)
+
+《画物语》几乎是现代艺术向聚会桌游的代名词，核心组件是一叠风格奇幻、意象丰富的手绘大卡。每轮由一名玩家担任讲述者，暗选一张手牌并给出一个线索（可以是一个词、一句话、甚至一句歌词或哼唱），其余玩家各自挑一张最贴合该线索的手牌混入其中，洗混亮出后由大家暗投哪张才是讲述者的原牌。本作最精妙的规则在于计分限制：**如果所有人都猜中，或者没有任何人猜中，讲述者本轮一分不得**，逼着讲述者把描述精准拿捏在“似懂非懂”的微妙尺度上。
+
+在桌游社区中，《画物语》的美术水准和破冰能力公认属于第一梯队，庞大的扩展画包库也保证了极高的视觉新鲜感（配合《奥德赛》版本可支持至 $12$ 人）。但它也是公认极其“挑人群”的游戏：胜负几乎没有传统策略维度，完全依赖玩家之间的脑洞契合度与熟人默契，遇上风格对频的聚会气氛极佳，若桌上以偏爱严谨算分的玩家居多则容易冷场。
+
+![](Board-Game-Light-Fun/dixit-2.jpg)
+
 ## 印加宝藏 Diamant
+
+**主要特征**：多人竞争；赌狗；适合聚会。
+
+![](Board-Game-Light-Fun/diamant.jpg)
+
+《印加宝藏》（美版名 *Incan Gold*）是极其纯粹的洞穴探险赌狗游戏。游戏共进行五轮，每轮逐张翻开探险卡：翻到宝石卡时，在洞玩家平分宝石、余数留在路上；翻到同一种灾难卡的第二张时，仍在洞中的玩家会直接失去本轮全部收获。每次翻牌前所有玩家同时暗选“继续前进”还是“见好就收”，撤离的玩家不仅能把宝石安全存入帐篷，还能平分路上残留的余宝，若某回合只有一人独自撤离甚至能独吞沿途的高分神器。
+
+这款游戏公认的特点就是“极简规则、极致情绪”：两分钟就能讲完规则，轻松支持 $3 \sim 8$ 人同乐，BGA 上也有线上版，非常适合聚会破冰或作为大型桌游间的调剂。相应的，每回合本质上只有一个二元抉择，策略深度几乎为零，乐趣高度依赖现场读人和看同伴“贪心爆雷”的节目效果。（注：配图右侧线上结算截图出自民间仿制版《印加猫猫》。）
 
 ## 动物元老院 Zoo Vadis
 
-嘴炮。
+**主要特征**：多人竞争；嘴炮，种族选择；人数弹性大，适合谈判爱好者。
+
+![](Board-Game-Light-Fun/zoo-vadis.jpg)
+
+《动物元老院》是 Reiner Knizia 在 $2023$ 年对自己 $1992$ 年经典谈判游戏《你往何处去》（*Quo Vadis?*）的全面重制版。玩家扮演不同动物阵营，试图把自己的动物棋子从入口展区逐级推进到顶层的明星展区。每次晋升都必须通过当前展区的多数投票，于是拉票、交易桂冠（既是分数也是筹码）、交换承诺贯穿整局；新版还加入了非对称的动物技能（特点是只能用在其他玩家身上，天然催生交易）以及可用一枚桂冠收买的中立孔雀。终局不仅比拼桂冠总数，还硬性要求至少有一只动物成功进入明星展区才有资格获胜。
+
+BGG 社区对《动物元老院》的评价相当高，普遍认为它在 $30 \sim 40$ 分钟的时长内把纯粹的谈判博弈做到了极高的精致度，新版对 $3$ 人局的适配和阵营技能设计也广受好评。不过它也是一部典型的纯嘴炮向作品，几乎没有任何隐蔽信息或资源引擎可言，所有胜负都发生在桌面上的讨价还价与临时同盟之中，对不爱谈判的玩家并不友好。
 
 ## 七来运转 Flip 7
 
-## 遥远之地 faraway
+**主要特征**：多人竞争；赌狗，数字；适合聚会。
+
+![](Board-Game-Light-Fun/flip-7.jpg)
+
+《七来运转》是 $2024$ 年迅速爆红的轻量赌狗卡牌游戏（还入围了 $2025$ 年德国年度游戏大奖）。它的牌库构成非常巧妙：数字 $1 \sim 12$ 中，数字 $n$ 恰好有 $n$ 张（再加上 $1$ 张 $0$、若干加分/翻倍修正牌和特殊行动牌）。游戏流程类似二十一点，玩家轮流选择“继续要牌”或“停牌落袋”——一旦翻出与自己面前重复的数字就会立刻爆掉本轮归零；如果成功集齐 $7$ 张不重复的数字牌，则会立即结束本轮并额外获得 $+15$ 分。行动牌（冰冻强迫停牌、连翻三张、第二次机会免爆）则不断在场上制造反转，先达到 $200$ 分触发终局。
+
+社区普遍将它视作新一代聚会毛线爆款：规则一分钟即可上手，三角分布的牌库设计让爆牌概率直观可感，高分牌风险大、低分牌安全但收益低，心理拉扯感很直接，BGA 上也非常热门。短板则和多数纯赌狗游戏一致，随机性极高、决策面窄，核心卖点是多人围观爆牌与甩功能牌的欢乐氛围。
+
+## 快艇骰子 Yahtzee
+
+**主要特征**：多人竞争；赌狗，数字，纸笔；纸笔骰游鼻祖。
+
+![](Board-Game-Light-Fun/yahtzee-1.jpg)
+
+《快艇骰子》是 $1956$ 年问世的经典纸笔掷骰游戏（BGA 上以北欧规则变体 *Yatzy* 的名称提供线上版），堪称现代 Roll & Write 品类的鼻祖。每局共进行 $13$ 轮，每轮玩家掷 $5$ 颗六面骰，最多可重掷两次并任意锁定想要保留的骰子，随后在计分表上挑选一个尚未填写的空格记分：上半区为 $1 \sim 6$ 点累加（总计 $\ge 63$ 分可获 $+35$ 分奖励），下半区涵盖三条、四条、葫芦、小顺、大顺、全选以及五颗同点的 $50$ 分“快艇（Yahtzee）”。
+
+社区对《快艇骰子》的定位非常清晰——极致的零门槛国民休闲游戏，几乎不挑人数，几秒钟就能教完规则，适合随手摸几把或在线消磨时间；但它完全没有玩家间直接互动，核心决策仅限于概率期望取舍与空格止损，整体策略上限和耐玩度都较为有限。
+
+![](Board-Game-Light-Fun/yahtzee-2.jpg)
+
+## 遥远之地 Faraway
+
+**主要特征**：多人竞争；卡牌打出，成套收集；休闲向算分。
+
+![](Board-Game-Light-Fun/faraway-1.jpg)
+
+《遥远之地》是 $2024$ 年法国金鹅奖进阶组得主，规则核心极具辨识度。游戏共进行 $8$ 轮，每轮所有玩家同时从手牌暗选一张地区卡从左往右摆在面前：打出数字越小的玩家，下一轮从公共市场补牌的顺位越靠前；而只要打出的数字大于上一张，就能额外获得一张提供永久图标或分数的圣地卡。真正让这款游戏出圈的是终局的 **逆序结算机制**：所有地区卡扣置后，从右往左一张张翻开计分，每张卡的得分条件只能统计它右侧（以及圣地卡上）已经翻开的图标，越早打出的高分卡越依赖后半程的精准铺垫。
+
+桌游圈公认《遥远之地》在 $15 \sim 20$ 分钟的体量里塞进了极高的巧思，逆向规划的脑力体验非常新鲜，且 BGA 线上版免去了手算的繁琐。常见评价也指出它的体验随人数变化较大：二人局下对顺位和公共牌列的卡位博弈感很强，而 $4 \sim 6$ 人局由于同时暗出牌，很难针对性卡人，整体偏向各自规划与抽牌博弈。
+
+![](Board-Game-Light-Fun/faraway-2.jpg)
 
 ## 城堡嘉年华 Castle Combo
 
+**主要特征**：多人竞争；卡牌收集，拼图；轻量休闲。
+
+![](Board-Game-Light-Fun/castle-combo-1.jpg)
+
+《城堡嘉年华》是 $2024$ 年颇受好评的轻量卡牌拼图游戏。桌面分城堡与村庄两排公共牌列，信使停在哪一排，当前玩家就只能从那一排买牌（可花费钥匙移动信使或刷新整排牌列）。买到的角色卡需要按正交相邻的规则摆进自己面前的 $3 \times 3$ 网格中，入场立即结算即时效果（赚金币、拿钥匙、提供买牌折扣等），放满 $9$ 张卡后统一结算每张卡底部的条件分（如按同盾徽数量、所在行列或相邻角色计分）。
+
+在社区评价中，《城堡嘉年华》主打的就是“短平快、丝滑连招”：一局通常只需 $15 \sim 25$ 分钟，金币与钥匙的双重小经济配合 $3 \times 3$ 空间排布，决策节奏非常紧凑，BGA 上的开桌量也一直居高不下。不过它的定位非常纯粹——几乎没有直接玩家交互，且受限于轻量卡池与固定 $9$ 步流程，耐玩度与策略纵深不及中重策引擎构筑游戏。
+
+![](Board-Game-Light-Fun/castle-combo-2.jpg)
+
 ## 谁是牛头王 Take-5
+
+**主要特征**：多人竞争；数字，卡牌打出；人数弹性大，适合聚会。
+
+![](Board-Game-Light-Fun/take-5.jpg)
+
+《谁是牛头王》（原名 *6 nimmt!*）是 Wolfgang Kramer $1994$ 年的经典聚会卡牌。牌库共有 $1 \sim 104$ 的唯一数字牌，每张牌印有 $1 \sim 7$ 个不等的牛头（负分）。每轮所有玩家同时暗选一张手牌亮出，按数字从小到大依次接入桌面四行牌列中“行尾数字小于它且差值最小”的那一行末尾。如果某张牌成了该行的第 $6$ 张，打出者就必须收走前 $5$ 张并吃下上面的所有牛头；如果打出的数字比四行行尾都小，则必须任选一整行收走。
+
+这款游戏之所以能畅销三十余年，核心在于极低的学习成本与 $2 \sim 10$ 人的超广人数覆盖（BGA 同样常年热门）。社区里有一个非常经典的共识：它在 $3 \sim 5$ 人局其实带有一定的记牌、算安全区间与心理博弈；但到了 $7 \sim 10$ 人的大聚会局，场上变量彻底失控，几乎变成纯看运气和笑点的“灾难模拟器”。
 
 ## 拉密 Rummikub
 
+**主要特征**：多人竞争；数字，卡牌打出；经典数字麻将。
+
+![](Board-Game-Light-Fun/rummikub.jpg)
+
+《拉密》诞生于上世纪七十年代，俗称“以色列麻将”或“数字麻将”。整套牌由四色 $1 \sim 13$ 各两副外加两张百搭牌组成。每名玩家首次出牌需要完成“破冰”（打出点数之和 $\ge 30$ 的合法牌组，即至少三张的同色顺子或异色同数）；破冰之后，玩家每回合不仅能把手牌拼上桌面，还可以**任意拆分、重组桌面上所有已有的合法组合**，只要回合结束时桌面所有牌组依然合法即可，出不了牌则需摸一张，率先清空手牌者胜。
+
+作为风靡全球半个世纪的家庭桌游常青树，《拉密》公认的魅力在于“桌面全员共享重构”带来的强烈逻辑拼图感，且规则极易向长辈或非桌游玩家普及。但它在线下聚会中的老毛病同样人尽皆知：后期桌面牌组极其庞大时，非常容易触发分析瘫痪（AP），单人盯着桌面拆解数分钟会让其余玩家的等待体验明显变差。
+
 ## 马尼拉 Manila
 
-嘴炮。
+**主要特征**：多人竞争；赌狗，拍卖；适合聚会。
+
+![](Board-Game-Light-Fun/manila.jpg)
+
+《马尼拉》是 $2005$ 年的经典投机竞速桌游，玩家在三条满载货物（肉豆蔻、丝绸、人参、玉石）的货船之间押注盈利。每轮先通过竞拍选出“港务局长”：中标者决定三条货船的出发位置、以原价购入一张股票，并执掌本轮的三次掷骰推进。随后大家轮流派出手下占据各类收益位——登上船舱等待到港分钱、押注港口或修船厂、甚至当海盗半路劫船，或是花钱买保险对冲翻船风险。每轮货船抵达港口都会推高对应货物的股价，当任意一种货物股价涨到顶时游戏结束，资产最多者胜。
+
+社区对《马尼拉》的共识非常鲜明：它把拍卖定价、风险对冲与掷骰赌博捏合得极富趣味性，港务局长的出价博弈以及“船快到岸还是快沉了”的集体围观掷骰，很能烘托 $4 \sim 5$ 人聚会的气氛。不过底层推进完全由骰子决定，策略只能优化期望而无法对抗极端的骰运波动，本质上依然是一款偏重热闹与随机性的投机游戏。
