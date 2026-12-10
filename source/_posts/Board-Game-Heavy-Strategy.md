@@ -10,9 +10,9 @@ updated: 2026-12-09
 
 桌游，顾名思义是桌上游戏，发源于欧美（尤其是德国），大多以版图、卡牌、木质米宝或模型为载体。从传统的扑克、麻将、象棋，到大众熟知的《大富翁》《三国杀》《狼人杀》，都属于桌游；广阔的现代桌游世界衍生出了丰富的机制与主题，大致分为偏重机制运营的 **德式** 与偏重主题对抗的 **美式**。其中既有《行动代号》《谁是牛头王》这类聚会/毛线游戏、《璀璨宝石》《卡卡颂》这样的经典入坑德式，以及近两年走红的《自然和弦》《森森不息》和合作佳作《天合小队》《炸弹克星》；如果想体验更烧脑的重度德式，则会遇到高人气的《方舟动物园》、BGG 总榜第一《工业革命·伯明翰》、近期凭借《失落的舰队》扩展再上台阶的《盖亚计划》，以及近两年迅速蹿红的《SETI》。此外，圈内还有不少风格鲜明的知名设计师值得追踪，比如以极高规则复杂度闻名的“复杂哥” Vital Lacerda（《看板》《里斯本》）和擅长工放与拼图的“乌老师” Uwe Rosenberg（《农家乐》《奥丁的盛宴》）。
 
-线下体验可以去 **猎人桌游**、**猫头鹰桌游** 等知名桌游连锁店（大多支持教学与拼车），线上低成本试水首选 [BGA](https://en.boardgamearena.com/)；查国际评分与重度看 [BGG](https://boardgamegeek.com/)，国内查资料与二手行情用 [集石](https://www.gstonegames.com/)、看中文众筹上 [摩点](https://www.modian.com/)。实体盒建议优先支持 **游卡**、**艾赐魔袋**、**米宝海豚**、**香蕉桌游**、**游人码头**、**杠一**、**栢龙** 等正版厂商与代理；若在电商或二手市场遇到非正版（俗称“祖国版”），注意区分 **100游** 这类做工粗糙、甚至滥改素材与数值的厂商，与 **临龙** 这类印刷与板件质感非常在线的厂商。
+线下体验可以去 **猎人桌游**、**猫头鹰桌游** 等知名桌游连锁店（大多支持教学与拼车），线上低成本试水首选 [BGA](https://en.boardgamearena.com/)；查国际评分与重度看 [BGG](https://boardgamegeek.com/)，国内查资料与二手行情用 [集石](https://www.gstonegames.com/)、看中文众筹上 [摩点](https://www.modian.com/)。实体盒建议优先支持 **游卡**、**艾赐魔袋**、**米宝海豚**、**香蕉桌游**、**游人码头**、**杠一**、**栢龙** 等正版厂商与代理；电商或二手市场上也有不少盗版，包括 **100游** 这类做工粗糙、甚至滥改素材与数值的厂商，以及 **临龙** 这类印刷与板件质感非常在线的厂商。
 
-本文汇总了我玩过的 **44 款重度桌游**（BGG 重度 $> 2.5$，另有姊妹篇 [《轻度桌游推荐》](/Board-Game-Light-Fun/)），下方的表格支持多维筛选。
+本文汇总了我玩过的 **44 款重度桌游**（BGG 重度 $> 2.5$，另有姊妹篇 [《轻度桌游推荐》](/Board-Game-Light-Fun/)）。
 
 <div id="bg-heavy-filter" class="bg-filter-box">
   <div class="bg-filter-row">
@@ -414,7 +414,7 @@ updated: 2026-12-09
     if (cat.includes('组')) { modes.push('分组'); modePills.push({ lbl: '分组', v: '分组', cls: 'bg-md-team' }); }
     if (cat.includes('半合')) { modes.push('合作'); modePills.push({ lbl: '半合作', v: '合作', cls: 'bg-md-coop' }); }
     else if (cat.includes('合')) { modes.push('合作'); modePills.push({ lbl: '合作', v: '合作', cls: 'bg-md-coop' }); }
-
+    
     tds[1].innerHTML = '<span class="bg-tier-badge bg-tier-' + tier + '" data-f="tier" data-v="' + tier + '" title="点击筛选评级">' + tier + '</span>';
     const stCls = style === '美式' ? 'bg-st-amer' : 'bg-st-euro';
     tds[2].innerHTML = '<span class="bg-tag-wrap">' +
@@ -423,7 +423,7 @@ updated: 2026-12-09
       '</span>';
     tds[3].innerHTML = '<span class="bg-mech-wrap">' + mechs.map(m => '<span class="bg-mech-tag ' + (MECH_CLS[m] || '') + '" data-f="mech" data-v="' + m + '" title="点击筛选机制">' + m + '</span>').join('') + '</span>';
     enhancePlayerCell(tds[4], new Set(bestNums));
-
+    
     return { tr, idx, tier, cat, style, modes, mechs, allNums, bestNums, weight, bgg, hasBga };
   });
 
@@ -495,13 +495,13 @@ updated: 2026-12-09
       }
       return true;
     });
-
+    
     if (state.sort === 'weight-asc') visible.sort((a, b) => a.weight - b.weight || a.idx - b.idx);
     else if (state.sort === 'weight-desc') visible.sort((a, b) => b.weight - a.weight || a.idx - b.idx);
     else if (state.sort === 'bgg-asc') visible.sort((a, b) => a.bgg - b.bgg || a.idx - b.idx);
     else if (state.sort === 'bgg-desc') visible.sort((a, b) => b.bgg - a.bgg || a.idx - b.idx);
     else visible.sort((a, b) => a.idx - b.idx);
-
+    
     const visSet = new Set(visible.map(v => v.tr));
     const hasCatFilter = state.style !== 'all' || state.modes.size > 0;
     const hasMechFilter = state.mechs.size > 0;
@@ -521,7 +521,7 @@ updated: 2026-12-09
       }
     });
     visible.forEach(it => tbody.appendChild(it.tr));
-
+    
     if (visible.length === 0) {
       const tr = document.createElement('tr');
       tr.className = 'bg-empty-row';
@@ -961,7 +961,6 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 在重策社区中，《时空乱序》公认做到了顶级的科幻主题融合与机制严谨度，丰富的模块化扩展（如基础盒自带的《末日模块》与大型扩展《时间裂隙》）以及 BGA 线上版都大幅拓展了寿命。它的主要短板同样典型：实体版收纳与 set up 体量庞大（尤其是配齐外骨骼模型后），规则细节偏多，且基础版下部分路线（如部分超级建筑与阵营）强弱存在一定讨论空间。
 
-![](Board-Game-Heavy-Strategy/anachrony-2.jpg)
 
 ## 阿纳克遗迹 Lost Ruins of Arnak
 
@@ -999,13 +998,12 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；拼图，资源运营；轻量家族向，推新友好。
 
-![](Board-Game-Heavy-Strategy/sanctuary-1.jpg)
+![](Board-Game-Heavy-Strategy/sanctuary.jpg)
 
 《方舟保护区》是《方舟动物园》设计师 Matthias Wigge 在 $2025$ 年推出的姊妹新作，定位为更轻快、聚焦拼图体验的家族进阶版。游戏保留了《方舟动物园》最标志性的“行动卡强度槽位循环”（用完回最左、其余右移变强）以及动物园生态、标签联动与保育项目的核心风味，但将原本庞大的手牌体系彻底改造成了 $135$ 块各不相同的六边形动物、建筑与项目板块，让玩家直接通过板块轮抽与网格拼图来经营园区。
 
 圈内普遍把《方舟保护区》看作《方舟动物园》的精准“降维减重版”：单局时长压缩至 $45 \sim 60$ 分钟，重度降到 $3$ 以下，省去了大量卡牌文字阅读与繁琐图标结算，非常适合作为推新或轻量局替代品；相应的，它的引擎构筑天花板与后期爆发感也明显收窄，无法取代原版在硬核重策局中的地位。
 
-![](Board-Game-Heavy-Strategy/sanctuary-2.jpg)
 
 ## 复仇女神号·全面封锁 Nemesis: Lockdown
 
@@ -1023,25 +1021,23 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；资源运营，路铁网络；重度极高，适合高端局。
 
-![](Board-Game-Heavy-Strategy/nucleum-1.jpg)
+![](Board-Game-Heavy-Strategy/nucleum.jpg)
 
 《核子激荡》由 Simone Luciani 与 Dávid Turczi 联手操刀，常被桌游圈视作《工业革命·伯明翰》与《水坝》的硬核融合体。游戏架空在发现核能的 $19$ 世纪萨克森工业区，玩家既要像《伯明翰》一样铺设铁路、运输煤炭与铀矿、建造各类城市建筑，又必须为这些建筑接入电网（燃煤或核电站）才能真正翻面得分。它最具辨识度的设计在于 **双用途行动片**：每一块行动片既可以打在个人面板上执行上下两个动作，也可以直接永久铺到主版图上变成一段铁路并立刻触发相邻颜色匹配收益，迫使玩家不断在“保留引擎”与“拆引擎铺路”之间做痛苦取舍。
 
 在重策玩家群体中，《核子激荡》收获了极高的机制评价：系统耦合极其致密，没有固定时代切分，靠自主充电（Recharge）决定自己的发育节奏，策略自由度与后期爆发感都非常惊人，目前也已上线 BGA。相对地，它的上手门槛与图标密度比《伯明翰》高出一截，前几局非常容易因为低估能源/轨道/合同三者的联动而手忙脚乱，对局时长也普遍偏长。
 
-![](Board-Game-Heavy-Strategy/nucleum-2.jpg)
 
 ## 奥丁的盛宴 A Feast For Odin
 
 **主要特征**：多人竞争；工放，拼图；内容量大，一局时间较长。
 
-![](Board-Game-Heavy-Strategy/a-feast-for-odin-1.jpg)
+![](Board-Game-Heavy-Strategy/a-feast-for-odin.jpg)
 
 《奥丁的盛宴》是“乌老师” Uwe Rosenberg 工放与拼图美学的集大成之作。主版图直接铺开了多达 $60+$ 个按 $1 \sim 4$ 名工人分列强度的行动格，捕鲸、畜牧、贸易、劫掠、探索岛屿、移民一应俱全。所有生产与劫掠得来的物资最终都要汇入经典的 **负空间拼图系统**：玩家用橙、红、绿、蓝四类板块（遵守同色不可相邻等拼接规则）去覆盖个人版图与海外岛屿上的 $-1$ 扣分格，同时围出收入格与额外奖励格，并在每轮末用食物摆满维京长桌来喂饱族人。
 
 桌游圈对《奥丁的盛宴》的口碑非常稳固，公认它是最具成就感的“沙盒式重策”之一：因为工位极其丰富，玩家很少被彻底卡死，每一局都能走出截然不同的维京致富流派，BGA 线上版也广受欢迎。常见的两点槽点则是实体版配件和 set up 工程量极其惊人，以及玩家间直接互动偏弱；此外，《挪威人》扩展在社区里口碑极佳，被普遍认为大幅优化了行动版图平衡与节奏。
 
-![](Board-Game-Heavy-Strategy/a-feast-for-odin-2.jpg)
 
 ## 指环王：护戒同盟的命运 The Lord of the Rings: Fate of the Fellowship
 
@@ -1087,37 +1083,34 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；拼图，区控；机制抽象，主题偏干。
 
-![](Board-Game-Heavy-Strategy/tigris-and-euphrates-1.jpg)
+![](Board-Game-Heavy-Strategy/tigris-and-euphrates.jpg)
 
 《两河流域》是桌游大师 Reiner Knizia 于 $1997$ 年问世的传世名作。玩家在美索不达米亚的方格地图上轮流放置红、绿、蓝、黑四色板块并派遣对应四色领袖，逐步拼凑出多个王国并修建纪念碑。本作的对抗机制极富戏剧性：同一王国内出现两名同色领袖会爆发 **内战**，比拼各自神庙数量与手牌暗补；放置板块将两个独立王国连通则会爆发 **外战**，胜者直接吞并整片疆域。而它最封神的设计在于 **木桶短板计分法**——终局时你的最终得分不看四色总和，而是直接等于**得分最低的那一种颜色**，迫使玩家四线均衡发展、随时提防被对手针对短板。
 
 作为统治 BGG 榜单多年的古典神作，《两河流域》至今仍被视作抽象拼图与高张力对抗的教科书（BGA 亦可游玩）。不过社区也普遍承认它的年代特征非常明显：几乎抽离了现代桌游的华丽主题包装，板块盲抽带来一定的运气波动，且残酷的王国合并战争对新手非常不友好。
 
-![](Board-Game-Heavy-Strategy/tigris-and-euphrates-2.jpg)
 
 ## 星蚀·黎明重现 Eclipse: New Dawn for the Galaxy
 
 **主要特征**：多人竞争；4X，骰子战斗；体量宏大，一局时间很长。
 
-![](Board-Game-Heavy-Strategy/eclipse-1.jpg)
+![](Board-Game-Heavy-Strategy/eclipse.jpg)
 
 《星蚀》是把传统美式太空 4X（探索、扩张、开发、消灭）与德式资源运营结合得最成功的代表作之一（$2020$ 年的修订版《星蚀·二次黎明》大幅优化了收纳、模型与种族平衡）。玩家通过六边形星域拼图探索银河、攀爬三条科技树，并用极具代表性的 **行动圆盘维护系统** 控制扩张节奏——每执行一次行动或占领一片星系，都会从个人面板移走一枚圆盘，暴露出越来越高的回合维护费，扩张过猛随时可能财政破产。而最令玩家津津乐道的莫过于 **飞船蓝图自由改装**：玩家可以亲手为拦截舰、巡洋舰、无畏舰插拔推进器、护盾、电脑与离子炮，打造出截然不同的舰队配置。
 
 在桌游圈中，《星蚀》公认是体验最接近“一晚上打完一场太空史诗”的德味 4X 佳作，飞船 DIY 的爽感无可替代。但它最著名的争议点也集中在两点：一是战斗结算采用掷骰制，精心改装的舰队偶尔会被极端骰运击穿；二是多人数局（如 $4 \sim 6$ 人）耗时普遍在 $3 \sim 4$ 小时以上，且后期大规模舰队会战的等待时间较长。
 
-![](Board-Game-Heavy-Strategy/eclipse-2.jpg)
 
 ## 茂林源记 Root
 
 **主要特征**：多人竞争；非对称对抗，卡牌打出；教学成本高，阵营平衡挑人。
 
-![](Board-Game-Heavy-Strategy/root-1.jpg)
+![](Board-Game-Heavy-Strategy/root.jpg)
 
 《茂林源记》由 Cole Wehrle 设计、Leder Games 出版，是现代桌游“极致非对称设计”的里程碑。在绘本般可爱的森林外表下，其实包裹着一款硬核的政治兵棋对抗游戏：基础四阵营几乎在玩四款完全不同的游戏——猫咪贵族走扩张与建筑引擎，飞鹰王朝玩不能违背的“编程法案”，森林联盟靠煽动起义打游击，神秘游侠则像 RPG 冒险者一样满地图做任务和交易，大家仅靠一套共享的花色卡牌与林地统治规则串联在同一张版图上。
 
 社区对《茂林源记》的评价高度统一：设计想象力与 Kyle Ferrin 的美术水准都堪称顶流，海量的后续阵营扩展更让组合无穷无尽（此外还有评价极高的 Steam / 移动端电子版）。但它的门槛同样臭名昭著——**教学成本翻倍**（不仅要懂自己怎么玩，更必须懂其他所有阵营的得分爆发点），且阵营间不存在系统强制平衡，全靠桌上玩家自行识别领先者并联合制衡，因此在新手混老手的局里极易出现某一方无人管束而迅速失控的局面。
 
-![](Board-Game-Heavy-Strategy/root-2.jpg)
 
 ## 大领主 El Grande
 
