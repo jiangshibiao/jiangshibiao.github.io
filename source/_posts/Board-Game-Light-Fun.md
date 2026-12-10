@@ -741,6 +741,8 @@ updated: 2026-12-09
 
 《猜字解底》是 $2025$ 年由游卡网络发行、鄢超设计的国产聚会猜词桌游，支持 $2 \sim 6$ 人（常见 $3 \sim 6$ 人）游玩，单局时长约 $10 \sim 20$ 分钟，目前暂未被 BGG 收录。
 
+![](Board-Game-Light-Fun/cai-zi-jie-di-2.jpg)
+
 <!-- TODO: 待补充具体规则亮点与个人玩后感 -->
 
 ## 欢迎来到月球 Welcome to the Moon
