@@ -1,6 +1,6 @@
 ---
 categories: Dev
-cover: ../post_images/Django.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Django.jpg
 date: 2020-04-24 20:54:18
 description: 记录了我 2020.3-2020.6 在浙江大学上的《BS体系软件设计》这门课的课程设计所用到的后端知识点。
 tags: [Course, Django, Web, Python]

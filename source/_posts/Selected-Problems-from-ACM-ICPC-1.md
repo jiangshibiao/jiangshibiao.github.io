@@ -1,6 +1,6 @@
 ---
 categories: Algo
-cover: ../post_images/Selected-Problems-from-ACM-ICPC.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Selected-Problems-from-ACM-ICPC.png
 date: 2020-07-28 20:59:59
 description: 记录了 OI/ICPC 向的算法题，去其琐碎、留其精髓，望博君一笑。
 tags: [Collection, OI/ICPC]
@@ -12,10 +12,10 @@ updated: 2025-03-19
 
 | 文章内容                                                     | 简介                                                       |
 | ------------------------------------------------------------ | ---------------------------------------------------------- |
-| [奇思妙想](https://jiangshibiao.github.io/Interesting-Problems-Fancy-Idea/) | 数学和计算机领域，通过小小思考后能豁然开朗的趣题。         |
-| [概率和期望](https://jiangshibiao.github.io/Interesting-Problems-Probability/) | 数学和计算机领域，与概率和期望相关的趣题。                 |
-| [算法题精选-1](https://jiangshibiao.github.io/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，去其琐碎、留其精髓，望博君一笑。       |
-| [算法题精选-2](https://jiangshibiao.github.io/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，相比上一期题意更简洁，出处往往不可考。 |
+| [奇思妙想](/Interesting-Problems-Fancy-Idea/) | 数学和计算机领域，通过小小思考后能豁然开朗的趣题。         |
+| [概率和期望](/Interesting-Problems-Probability/) | 数学和计算机领域，与概率和期望相关的趣题。                 |
+| [算法题精选-1](/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，去其琐碎、留其精髓，望博君一笑。       |
+| [算法题精选-2](/Selected-Problems-from-ACM-ICPC-2/) | OI/ICPC 向的算法题，相比上一期题意更简洁，出处往往不可考。 |
 
 ## CEOI 2006 ANTENNA
 
@@ -132,7 +132,7 @@ $$X=\sum \limits_{i=1}^{M} a_i + \min \limits_{i=M+1}^N \{a_i\}-1$$
 
 **题意**：环形的蛋糕被切成了 $3n(n \leq 500)$ 份，每份有一个大小 $a_i$。你和 Alice、Bob 一起取蛋糕。每轮你先选一块，然后 Alice 和 Bob 分别取逆时针和顺时针的下一块。问你取的 $n$ 份蛋糕大小之和最大能是多少。
 
-![](Selected-Problems-from-ACM-ICPC-1/环形取数.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Selected-Problems-from-ACM-ICPC-1/%E7%8E%AF%E5%BD%A2%E5%8F%96%E6%95%B0.png)
 
 **题解**：设 $f_{i,j}$ 表示蛋糕 $i \sim j$ 这段的最优值，但是无法进一步转移。
 

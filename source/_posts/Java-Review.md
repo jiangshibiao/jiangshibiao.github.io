@@ -1,6 +1,6 @@
 ---
 categories: Lang
-cover: ../post_images/Java-Review.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Java-Review.jpg
 date: 2021-08-22 16:20:20
 description: 记录了我对 Java 语法的系统性学习。
 tags: [Digest, Java]
@@ -20,7 +20,7 @@ Java 由 SUN 公司 James Gosling 首创，原名 Oak，最初是针对嵌入式
 
 Java是将代码编译成一种“字节码”（类似于抽象的CPU指令），并针对不同平台编写虚拟机，负责加载字节码并执行。对于 java 开发者来说，就实现了“一次编写，到处运行”的效果。源文件 `*.java` 经过编译得到了字节码文件 `*.class` 后，就可以在虚拟机上运行。`javac` 就是编译命令，而 `java` 是执行命令。
 
-![](Java-Review/layer.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Review/layer.png)
 
 ## Basic Grammar
 
@@ -139,7 +139,7 @@ Java 支持重载（overload）和重写（override）。前者方法名相同�
 
 Java 有四种类内成员的修饰符，相比 C++ 多了一个 default。
 
-![](Java-Review/class.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Review/class.png)
 
 ## Exception and Logging
 
@@ -373,7 +373,7 @@ interface Hello {
 
 Java 在 `java.util` 包提供了容器类，主要有 List，Set 和 Map 等。
 
-![](Java-Review/collection.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Review/collection.png)
 
 容器的对象不能设为基本类型（所以容器里也支持放入 null）。容器可以用统一的迭代器来高效遍历。
 

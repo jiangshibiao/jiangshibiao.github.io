@@ -136,9 +136,9 @@ updated: 2022-05-04
 
 ## ER模型
 
-![](Data-Based-System/10.png)
-![](Data-Based-System/11.png)
-![](Data-Based-System/12.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/10.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/11.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/12.png)
 
 ## 范式理论
 
@@ -154,12 +154,12 @@ updated: 2022-05-04
     - $F$ 能推出的极大函数依赖集，称为 $F$ 的闭包（closure），记作 $F^+$。
 + 函数依赖集闭包
     - **Armstrong’s 公理**
-        ![](Data-Based-System/2.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/2.png)
     - 推导 $F^+$
-        ![](Data-Based-System/3.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/3.png)
     - 属性 $a$ 在 $F$ 下的闭包记为 $a^+$。
         + 求 $a^+$ 的方法
-            ![](Data-Based-System/4.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/4.png)
     - 检验
         + $a$ 是否是 `super key`。 $R \subseteq a^+$
         + $\alpha \rightarrow \beta$ 是否成立。$\beta \subseteq \alpha^+$
@@ -180,7 +180,7 @@ updated: 2022-05-04
     - 将 Schema $R$ 分解成 $(R1，R2)$，必须满足 $R1 \cup R2 =R$。
     - **无损连接分解（Lossless-join decomposition）**：
         对于 Schema $R$ 的所有关系 $r$，满足 $\prod_{R1}(r) \Join \prod_{R2}(r) =r$
-        ![](Data-Based-System/1.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/1.png)
         + 二元分解的判定：以下依赖在 $F^+$ 至少有一个成立：
             $$\{R_1 \cap R_2 \} \rightarrow R_1$$
             $$\{R_1 \cap R_2 \} \rightarrow R_2$$
@@ -213,7 +213,7 @@ updated: 2022-05-04
         + 任意一个非根非叶节点，有 $\lceil \frac{M}{2} \rceil \sim ~ M$ 个孩子。
         + 如果根不是叶节点，至少要有两个孩子。
     - 高度和size的估算
-        ![](Data-Based-System/24.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/24.png)
 
 ## 查询
 
@@ -235,11 +235,11 @@ updated: 2022-05-04
         + 查询 Disjunction ：直接暴力查询，除非所有条件都有 `index`。
     - **cost for join**:
         + Nested-Loop Join
-            ![](Data-Based-System/6.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/6.png)
             - 最坏情况：$n_r \times b_s + b_r$ `transfer`， $n_r + b_r$ `seek`
             - 最好情况：$b_r + b_s$ `transfer`，$2$ `seek`
         + Block Nested-Loop Join
-            ![](Data-Based-System/7.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/7.png)
             - 最坏情况 $b_r \times b_s + b_r$ `transfer`。
             - Let the relation with smaller number of blocks be outer relation.
             - 最好情况：与上同理。
@@ -279,7 +279,7 @@ updated: 2022-05-04
     - Isolation.
     - Durability.
 + Transaction state
-    ![](Data-Based-System/5.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/5.png)
       - `aborted`: `roll back` 结束后返回到的初始状态。
 + The shadow-database scheme
     - 始终指向正确的数据库。
@@ -322,13 +322,13 @@ updated: 2022-05-04
 
 + Multiple Granularity（多粒度）
     - 描述成一个树结构
-        ![](Data-Based-System/22.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/22.png)
         - 意向锁
             + `Intention-shared` (IS，共享型意向锁)
             + `Intention-exclusive` (IX ，排它型意向锁)
             + `Shared and intention-exclusive` (SIX，共享排它型意向锁)
         - Compatibility Matrix
-            ![](Data-Based-System/23.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/23.png)
         - Transaction Ti can lock a node Q, using the following rules:
         1. The lock compatibility matrix must be observed.
         2. The root of the tree must be locked first, and may be locked in any mode.
@@ -351,8 +351,8 @@ updated: 2022-05-04
     - 先进行 `undo` 操作（有 `start` 无 `commit`）再进行 `redo` 操作（有 `start` 有 `commit`）
     - `recover` 时，只有那些在最近一次 `checkpoint` 里或者之后开始的事务，才需要对其 `redo` 或者 `undo`。
     - 并发恢复
-        ![](Data-Based-System/8.png)
-        ![](Data-Based-System/9.png "markdown" "width:450px")
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/8.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/9.png "markdown" "width:450px")
 + ARIES：a state of the art recovery method
 
 ## XML
@@ -362,11 +362,11 @@ updated: 2022-05-04
 + 元素（Element）
     - 元素可以拥有一些属性（attribute）
         + 用 `name = value` 标注
-            ![](Data-Based-System/13.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/13.png)
         + 元素中还可以定义 子元素（Subelement）
             + use attributes for identifiers of elements, and use subelements for contents.
 + 用命名空间来防止变量名重复
-    ![](Data-Based-System/14.png "markdown" "width:350px")
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/14.png "markdown" "width:350px")
 + 用 `![CDATA[...]]` 套起来的是不套用XML语法的纯字符串
 + Document Type Definition (DTD)
     - 不含有类型（全以字符串储存）
@@ -374,11 +374,11 @@ updated: 2022-05-04
         + `<!ELEMENT element (subelements-specification)>`
         + `<!ATTLIST element (attributes)>`
     - ELEMENT 定义规则
-        ![](Data-Based-System/15.png "markdown" "width:400px")
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/15.png "markdown" "width:400px")
         - ELEMENT 支持正则表达式
-            ![](Data-Based-System/16.png "markdown" "width:350px")
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/16.png "markdown" "width:350px")
         - Attribute 定义规则
-            ![](Data-Based-System/17.png "markdown" "width:400px")
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/17.png "markdown" "width:400px")
 + XPath
     - Result of path expression:  set of values that along with their containing elements/attributes match the specified path.
     - 查询 []
@@ -393,10 +393,10 @@ updated: 2022-05-04
         + `IDREFS` 可以建立与 0 或 多个 `ID` 的联系。
 + XQuery
     - 基本语法
-        ![](Data-Based-System/18.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/18.png)
         - FLWOR Syntax
-            ![](Data-Based-System/19.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/19.png)
         - join 操作
-            ![](Data-Based-System/19.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/19.png)
         + 这句话等价于
-            ![](Data-Based-System/20.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Based-System/20.png)

@@ -1,20 +1,20 @@
 ---
 categories: Study
-cover: ../post_images/AI-Benchmarks.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/AI-Benchmarks.jpg
 date: 2026-11-30 10:00:00
 description: 按领域梳理主流大模型评测的任务设计、评分口径、开放范围、维护状态与第三方独立审计线索。
 tags: [Review, LLM]
 title: 大模型 Benchmark 图鉴
-updated: 2026-12-08
+updated: 2026-12-14
 ---
 
 本文按能力维度梳理主流大模型的公开评测基准，覆盖任务设计、评分方式、开放范围、维护状态与第三方质量审计线索。全篇分为九章——**知识与推理、数学与科学、编程与工程、Agent 与工具、职业与专业、视觉／多模态与长文、安全与指令、综合与偏好**、**物理世界与机器人**。
 
 正文优先收录被多家前沿实验室反复引用的现役评测，以及历史上奠定范式的核心基线；每章内部按厂商采用度星级（1—5⭐️）由高到低排列，其余细分任务、早期项目与补充基线汇总在文末附录。整理和核对版本、判分器与题目质量线索时，主要参考了 [Benchmark Almanac](https://www.benchmarkalmanac.com/)、[BenchmarkList](https://benchmarklist.com/benchmarks/)、[BenchLM](https://benchlm.ai/benchmarks) 等公开聚合目录，以及 [Benchmarks’ Last Exam](https://benchmarks-last-exam.com/benchmarks/) 与 [Epoch AI Benchmark Reviews](https://epoch.ai/benchmarks) 的独立质量审查，再尽量回溯至原论文和官方仓库。
 
-![主流前沿大模型综合能力总览与八大领域分布](AI-Benchmarks/frontier-overview-v1-dashboard.png)
+![主流前沿大模型综合能力总览与八大领域分布](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/frontier-overview-v1-dashboard.png?v=2)
 
-> 整理完这套榜单后，我从除了《物理世界与机器人》的前八章中选取了 55 项榜单（要求至少有 4 款模型使用了该榜单进行了测评），把他们的公开评测结果汇总成了上面这张主流前沿模型的综合能力总览。具体的评分口径、聚合算法与多组偏差实验单独拆成了另一篇文章：[《大模型通用能力排名》](https://jiangshibiao.github.io/AI-Benchmarks-Ranking/)。
+> 整理完这套榜单后，我从除了《物理世界与机器人》的前八章中选取了 56 项榜单（要求至少有 4 款模型使用了该榜单进行了测评，并对新纳入榜单附带饱和度与同机构集中度护栏），把他们的公开评测结果汇总成了上面这张主流前沿模型的综合能力总览。具体的评分口径、聚合算法与多组偏差实验单独拆成了另一篇文章：[《大模型通用能力排名》](/AI-Benchmarks-Ranking/)。
 
 **常用指标**：`Accuracy / pass@1`（单次成功率）、`pass@k`（$k$ 次候选中至少成功一次）、`mean@k`（$k$ 次均值）、`pass^k`（同题重复 $k$ 次全部成功，衡量稳定性）、`best-of-k`（$k$ 次选优，须看选择器条件）、`Strict / All-pass`（全条件通过）与 `Partial / Mean Pass`（部分得分聚合）、`成对胜率` 及 `Elo / Bradley–Terry`（相对能力评分）。
 
@@ -35,7 +35,7 @@ updated: 2026-12-08
 
 [GPQA](https://arxiv.org/abs/2311.12022) 是专家编写的研究生级生物、物理和化学选择题；原始主集 448 题，Diamond 是 198 题精选子集。按选项正确率评分。专家与非专家的答题验证用于筛选高质量问题。
 
-![GPQA 的出题验证流程与跨学科人工验证结果](AI-Benchmarks/gpqa-curation-validation.png)
+![GPQA 的出题验证流程与跨学科人工验证结果](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/gpqa-curation-validation.png)
 
 *左图展示出题、专家反馈、修订与非本专业验证；右图按答题者专业和题目领域统计人工正确率。取自 [GPQA 原始论文 Figure 1、2](https://arxiv.org/html/2311.12022v1#S1.F1)，并排拼接。*
 
@@ -47,7 +47,7 @@ updated: 2026-12-08
 
 [HLE](https://lastexam.ai/) 覆盖百余学科的高难度文本与图像问题，公开定稿有 2,500 题，主要要求明确的最终答案。依据参考答案判定正确性，并评价置信度校准；原始实现使用模型裁判核对答案。
 
-![HLE 的古典学铭文翻译题与化学反应题并排展示](AI-Benchmarks/hle-question-examples.png)
+![HLE 的古典学铭文翻译题与化学反应题并排展示](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/hle-question-examples.png)
 
 *左为铭文翻译，右为有机反应机制判断。截取 [HLE 论文 Figure 2](https://arxiv.org/html/2501.14249v12#S1.F2) 中的两道含图题，并排拼接。*
 
@@ -73,7 +73,7 @@ updated: 2026-12-08
 
 **[ARC-AGI-2](https://arcprize.org/arc-agi/2/)** 保留网格输入与精确匹配评分，增加符号解释、组合及上下文依赖。公开训练集 1,000 题，公开、semi-private 与 private 评测集各 120 题；官方通过人类测试校准难度，并修订可被暴力搜索破解的任务。
 
-![ARC-AGI-2 的两道官方示例，左右并排展示符号解释与组合推理任务](AI-Benchmarks/arc-agi-2-examples.png)
+![ARC-AGI-2 的两道官方示例，左右并排展示符号解释与组合推理任务](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/arc-agi-2-examples.png)
 
 *左图是符号解释，右图是组合推理；每幅图上方展示一组输入—输出关系，下方给出待解输入。图片取自 [ARC-AGI-2 官方介绍](https://arcprize.org/arc-agi/2/)，并排拼接。*
 
@@ -89,7 +89,7 @@ updated: 2026-12-08
 
 [致知](https://llm2014.github.io/llm_benchmark/) 由 [toyama nao](https://www.zhihu.com/people/toyama) 在逻辑／推理榜中用中文私有题跟踪规则归纳、状态操作、多轮线索利用等非常规任务。题库长期不超过 28 题、270 个用例，每月换题。按题归一化计分；十月对超过 80K／128K 推理 token 的简单／复杂题扣分，最多扣单题一半。“上限探索”以最佳已知解为满分，后来突破会重算旧分。
 
-[![致知 2026 年 12 月逻辑榜，按中位分数降序排列的前 16 行](AI-Benchmarks/toyama-2026-12.png)](https://llm2014.github.io/llm_benchmark/)
+[![致知 2026 年 12 月逻辑榜，按中位分数降序排列的前 16 行](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/toyama-2026-12.png?v=2)](https://llm2014.github.io/llm_benchmark/)
 
 *致知网站 2026 年 12 月逻辑榜，按中位分降序截取。点击查看[完整榜单](https://llm2014.github.io/llm_benchmark/)。*
 
@@ -223,7 +223,7 @@ updated: 2026-12-08
 
 [Terminal-Bench](https://www.tbench.ai/) 让 Agent 在终端完成编译、环境修复、数据处理、系统配置或训练等多步骤任务；2.0／2.1 为 89 题，4.0 为 66 题。在任务容器中执行操作，由隔离的测试脚本检查最终状态与产物。
 
-![Terminal-Bench 的任务输入、容器内执行与测试验收](AI-Benchmarks/terminal-bench-task.png)
+![Terminal-Bench 的任务输入、容器内执行与测试验收](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/terminal-bench-task.png)
 
 *以将 COBOL 程序改写为 Python 为例，展示任务容器、Agent 执行与测试验收。取自 [Terminal-Bench 2.0 论文 Figure 2](https://arxiv.org/html/2601.11868v1#S2.F2)。*
 
@@ -237,7 +237,7 @@ updated: 2026-12-08
 
 [SWE-bench](https://www.swebench.com/) 根据真实 GitHub issue 修复既有仓库。原版 2,294 题，Lite 300 题，Verified 500 题。修复后须通过原先失败的测试，同时保住原先通过的测试，通常统计任务解决率。
 
-![SWE-bench 从 GitHub issue 和代码仓库生成补丁，再通过测试验收的流程](AI-Benchmarks/swe-bench-workflow.png)
+![SWE-bench 从 GitHub issue 和代码仓库生成补丁，再通过测试验收的流程](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/swe-bench-workflow.png)
 
 *输入 issue 与仓库，生成补丁后检查失败测试是否修复、原有测试是否保持通过。图片来自 [SWE-bench 官方仓库](https://github.com/SWE-bench/SWE-bench#overview)。*
 
@@ -253,7 +253,7 @@ updated: 2026-12-08
 
 [SWE-bench Pro](https://github.com/scaleapi/SWE-bench_Pro-os) 由 Scale AI 独立维护，受到 SWE-bench 启发，强调更长程的软件工程修复。V2 公共集包含 11 个仓库的 642 项任务，以测试验收补丁；锁定协议让 Agent 阶段离线，再将最终补丁应用到干净环境中检查，减少残留状态或测试环境改动的影响。
 
-![SWE-bench Pro V2 从离线生成补丁到全新环境复验的流程](AI-Benchmarks/swe-bench-pro-v2-protocol.png)
+![SWE-bench Pro V2 从离线生成补丁到全新环境复验的流程](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/swe-bench-pro-v2-protocol.png)
 
 *Agent 离线产生补丁，再在全新环境中应用补丁并验收。根据 [SWE-bench Pro V2 锁定协议](https://github.com/scaleapi/SWE-bench_Pro-os/tree/main/v2#the-locked-protocol)整理绘制。*
 
@@ -267,7 +267,7 @@ updated: 2026-12-08
 
 [DeepSWE](https://github.com/datacurve-ai/deep-swe) 由 Datacurve 发布，用 91 个仓库中的 113 个原创任务测试长程软件工程，覆盖 TypeScript、Go、Python、JavaScript 和 Rust。任务从需求出发编写，要求跨文件实现功能或修复问题，以行为测试验收。
 
-![DeepSWE 中 Happy DOM 异步读取终止与 wasmi 陷阱转储任务](AI-Benchmarks/deepswe-task-examples.png)
+![DeepSWE 中 Happy DOM 异步读取终止与 wasmi 陷阱转储任务](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/deepswe-task-examples.png)
 
 *两道公开任务的目标行为：左为 [Happy DOM 关闭页面后的异步处理](https://github.com/datacurve-ai/deep-swe/blob/main/tasks/happy-dom-abort-pending-body-reads/instruction.md)，右为 [wasmi 的 Wasm 陷阱转储](https://github.com/datacurve-ai/deep-swe/blob/main/tasks/wasmi-trap-coredumps/instruction.md)。根据题面整理绘制。*
 
@@ -329,6 +329,18 @@ updated: 2026-12-08
 
 任务与运行材料公开。v1.1 修订全部 20 个任务，收紧验收与网络访问规则，旧版结果单独保留。
 
+### Terminal-Bench-Science
+
+*4⭐️ · Agent · 规则评分 · 公开 · 按版本*
+
+[Terminal-Bench-Science](https://www.terminal-bench-science.ai/) 0.1 用 70 个任务测试终端中的科研工作流，例如整理观测数据、运行科学软件和分析结果，由任务检查器验收最终状态与产物。
+
+[任务与运行框架](https://github.com/harbor-framework/terminal-bench-science) 公开，以版本化任务包发布，目前为早期版本。
+
+同一模型、同一套 0.1 任务也有不同的运行结果。GPT-6.2 发布图中的 Fable 5.2 对照值来自 Artificial Analysis 的 mini-swe-agent 运行，Anthropic 自报值来自 Claude Code 的最高推理档位。两项结果分别对应各自的 Agent 框架。[发布页脚注 1](https://openai.com/zh-Hans-CN/index/introducing-gpt-6-2-astra-sol/)
+
+[BLE 对 v0.1.0 全部 70 题的审查](https://benchmarks-last-exam.com/blog/terminal-bench-science-review/)将 **34 题（48.6%）** 标为 Refused、5 题 Doubtful、31 题 Accepted；其[学科覆盖分析](https://benchmarks-last-exam.com/blog/terminal-bench-science-coverage/)另将任务划分为 20 个学科类别，指出其中 8 类仅含一至两题，解读分学科能力时样本量有限。
+
 ### FrontierSWE
 
 *3⭐️ · Agent · 规则评分 · 公开 · 按版本*
@@ -341,19 +353,7 @@ updated: 2026-12-08
 
 [PostTrainBench](https://posttrainbench.com/) 以四个小型基础模型、七个下游评测组成训练任务，每次运行给一张 H100 和十小时，要求 Agent 自行设计后训练流程并提高模型表现。用训练后模型的评测成绩计分，并审查污染、外部 API 使用和模型身份；违规运行按规则回退。
 
-方法、运行轨迹、规则与审查记录公开。v1.1 加强违规检查；v1.2 调整任务组成、修正评分、增加种子，并改变污染裁决方式。[Epoch AI 审查](https://epoch.ai/benchmarks/post-train-bench/review)（2026 年 9 月）将其评为 **Verified**，是目前少数通过其独立质量审核的 Agent 评测之一。
-
-### Terminal-Bench-Science
-
-*3⭐️ · Agent · 规则评分 · 公开 · 按版本*
-
-[Terminal-Bench-Science](https://www.terminal-bench-science.ai/) 0.1 用 70 个任务测试终端中的科研工作流，例如整理观测数据、运行科学软件和分析结果，由任务检查器验收最终状态与产物。
-
-[任务与运行框架](https://github.com/harbor-framework/terminal-bench-science) 公开，以版本化任务包发布，目前为早期版本。
-
-同一模型、同一套 0.1 任务也有不同的运行结果。GPT-6.2 发布图中的 Fable 5.2 对照值来自 Artificial Analysis 的 mini-swe-agent 运行，Anthropic 自报值来自 Claude Code 的最高推理档位。两项结果分别对应各自的 Agent 框架。[发布页脚注 1](https://openai.com/zh-Hans-CN/index/introducing-gpt-6-2-astra-sol/)
-
-[BLE 对 v0.1.0 全部 70 题的审查](https://benchmarks-last-exam.com/blog/terminal-bench-science-review/)将 **34 题（48.6%）** 标为 Refused、5 题 Doubtful、31 题 Accepted；其[学科覆盖分析](https://benchmarks-last-exam.com/blog/terminal-bench-science-coverage/)另将任务划分为 20 个学科类别，指出其中 8 类仅含一至两题，解读分学科能力时样本量有限。
+方法、运行轨迹、规则与审查记录公开。v1.1 加强违规检查；v1.2 调整任务组成、修正评分、增加种子，并改变污染裁决方式；另衍生 12 题缩减子集 `PostTrainBench Lite`，跨报告比较时需与全量 v1.2 区分。[Epoch AI 审查](https://epoch.ai/benchmarks/post-train-bench/review)（2026 年 9 月）将其评为 **Verified**，是目前少数通过其独立质量审核的 Agent 评测之一。
 
 ### PaperBench
 
@@ -376,6 +376,14 @@ updated: 2026-12-08
 *2⭐️ · Agent · 规则评分 · 私有 · 按版本*
 
 [Vibe Code Bench](https://www.vals.ai/benchmarks/vibe-code) 要求从一页以内的产品说明构建完整 Web 应用，每项配约 20—60 个测试，通过模拟用户点击检查核心功能、边界条件和完整流程，再汇总测试得分。公开部分规格、应用产物与评测方法，正式任务总数未在方法页明确披露。v1.1 修订了认证要求、数据和判分流程；它与依赖审美投票的 WebDev Arena 分别观察功能完成和用户偏好。
+
+### Code Migration
+
+*2⭐️ · Agent · 规则评分 · 私有 · 按版本*
+
+[Code Migration](https://www.vals.ai/benchmarks/code-migration-v1-1) 由 Vals AI 维护，测试 Agent 将现有程序忠实重实现到目标语言的能力。v1.1 包含 120 个 CLI 跨语言迁移任务（30 个源仓库分别迁向其余四种现代语言，覆盖 Python、Java、Kotlin、Rust 与 C++）以及 10 个遗留 COBOL→Java 任务，以隐藏行为测试通过率为主指标，并独立评估代码可读性、文档、文件结构与语言惯用法四项质量维度。
+
+方法与分语言汇总公开，正式题集与隐藏测试私有。v1.1 头部模型成绩已超过 90%，在前沿梯队上趋于饱和。
 
 ### BenchCAD
 
@@ -441,7 +449,7 @@ Core 需申请访问；另有接受条款即可获取的 100 题 Public 集和�
 
 [τ-bench](https://github.com/sierra-research/tau-bench) 测业务规则下的多轮工具使用；[τ²-bench](https://github.com/sierra-research/tau2-bench) 加入用户端工具，Agent 与用户需要共同改变环境状态；论文版本含零售 115 题、航空 50 题及电信 114 题，电信任务可由组件组合生成 2,285 个实例，子任务越多，诊断与协调步骤越长。检查数据库或环境目标，常报告单次成功率及 **pass^k**：同题重复 k 次全部成功的可靠性。
 
-![τ²-bench 中用户修改手机设置、Agent 查询和开通漫游服务的协作过程](AI-Benchmarks/tau2-collaboration.png)
+![τ²-bench 中用户修改手机设置、Agent 查询和开通漫游服务的协作过程](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/tau2-collaboration.png)
 
 *左侧用户操作手机，右侧 Agent 操作业务系统；两边状态共同决定移动数据是否恢复。图片取自 [τ²-bench 官方仓库](https://github.com/sierra-research/tau2-bench)。*
 
@@ -467,7 +475,7 @@ Core 需申请访问；另有接受条款即可获取的 100 题 Public 集和�
 
 [AutomationBench](https://github.com/zapier/AutomationBench) 在 CRM、邮箱、日历等模拟 SaaS 环境中测试跨应用业务操作。原版区分部分断言通过与全部通过；[AA 实现](https://artificialanalysis.ai/evaluations/automationbench-aa) 按目标完成比例计分，违反保护条件则整题记零。
 
-![AutomationBench 的工具调用与状态验收流程，以及员工离职任务的政策分支](AI-Benchmarks/automationbench-workflow.png)
+![AutomationBench 的工具调用与状态验收流程，以及员工离职任务的政策分支](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/automationbench-workflow.png)
 
 *左图取自 [AutomationBench 论文 Figure 1](https://arxiv.org/html/2604.18934v1#S0.F1)；右图根据公开的 [HR 离职任务](https://github.com/zapier/AutomationBench/blob/main/automationbench/domains/hr/tasks.py)整理绘制，展示不同条件下的操作与状态更新。*
 
@@ -495,7 +503,7 @@ Core 需申请访问；另有接受条款即可获取的 100 题 Public 集和�
 
 [OSWorld](https://os-world.github.io/) 测办公软件、浏览器和文件系统中的真实操作。原版 369 题；[2.0](https://osworld-v2.xlang.ai/) 扩展为 108 个跨应用长程工作流。初始化环境后，让 Agent 操作，再由脚本检查状态及产物；2.0 同时报任务完成与部分检查项得分。
 
-![OSWorld 2.0 中横跨教程、报销系统、邮件与银行信息的工作流](AI-Benchmarks/osworld-2-workflow.png)
+![OSWorld 2.0 中横跨教程、报销系统、邮件与银行信息的工作流](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/osworld-2-workflow.png)
 
 *一项报销任务里的跨应用工作流：阅读教程、核对凭证、恢复隐藏信息，并处理执行中到达的新消息。图片来自 [OSWorld 2.0 项目页](https://osworld-v2.xlang.ai/)。*
 
@@ -739,6 +747,14 @@ v2 的 927 题包括 27 道公开样例、450 道可许可验证题和 450 道�
 
 **Template** 模式填充工作簿骨架，重算后检查单元格数值；**Scratch** 模式从零构建工作簿，以模型裁判检查数值、公式依赖、格式与引用，允许部分得分。提交统一由真实 Excel 引擎重算，再按七类任务等权汇总。v1.1 更新 Scratch 裁判并修正跨工作表的单元格匹配。
 
+### Julius DeepFinance
+
+*2⭐️ · Agent · 模型裁判 · 私有 · 静态*
+
+[DeepFinance](https://www.juliusresearch.ai/blog/deep-finance) 由 Julius Research 联合私募股权（PE）与投行从业者构建，包含 21 项匿名化的真实交易尽调与建模任务（估值、承销、财务建模与投资分析）。每项任务附约 19 份文件的数据室，对应专业人士 20—30 小时（平均 27.1 小时）的工作量，按平均 84 条细粒度 rubric 评估产出、工作流与核心假设判断，单题取 10 次运行均值。
+
+各模型运行在所属厂商的原生 Agent 框架（如 Codex、Claude Code 等）并开启联网搜索，因此分数反映「模型＋框架」的联合表现。方法说明与榜单公开，正式交易题库私有，官方暂未披露裁判模型细节；单题样本量较少导致头部模型 95% 置信区间宽度约 ±10 个百分点，宜结合多榜交叉解读。
+
 ### DABstep
 
 *1⭐️ · Agent · 规则评分 · 部分公开 · 静态*
@@ -813,7 +829,7 @@ v1.5 的总分为文字识别分、表格 TEDS、公式 CDM 三项均值；v1.6 
 
 [BabyVision](https://github.com/UniPat-AI/BabyVision) 包含四大类、22 个细分类别的 388 道视觉题，Mini 版为 20 题，测追踪、计数、形状与空间关系，要求直接利用图中结构。按任务答案检查正确性。
 
-![BabyVision 的线条追踪与迷宫任务并排展示](AI-Benchmarks/babyvision-examples.png)
+![BabyVision 的线条追踪与迷宫任务并排展示](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/babyvision-examples.png)
 
 *左图需要沿交叉线条追踪物品与容器的对应关系，右图需要辨认迷宫中的连通路径。这些题的难点直接落在视觉结构上。两张样例来自 [BabyVision 官方介绍](https://unipat.ai/blog/BabyVision)，并排拼接。*
 
@@ -1151,7 +1167,7 @@ v1.5 的总分为文字识别分、表格 TEDS、公式 CDM 三项均值；v1.6 
 
 *5⭐️ · 对象：平台 · 裸模型／生成系统 · 人工评审 · 部分公开 · 滚动*
 
-[Arena](https://arena.ai/) 通过匿名成对比较收集用户偏好，Text Arena 同时提供原始偏好与控制回复长度及排版风格的 **Style Control** 口径（[大模型通用能力排名](https://jiangshibiao.github.io/AI-Benchmarks-Ranking/)采用 `Text Arena (Style Control)`）；[WebDev Arena](https://arena.ai/leaderboard/code/webdev) 将同类方法用于生成网页或应用。根据胜负、平局与对手关系估计相对排名，并报告相应不确定性；平台另有基于自动裁判的离线衍生基准 Arena-Hard（见上文）。
+[Arena](https://arena.ai/) 通过匿名成对比较收集用户偏好，Text Arena 同时提供原始偏好与控制回复长度及排版风格的 **Style Control** 口径（[大模型通用能力排名](/AI-Benchmarks-Ranking/)采用 `Text Arena (Style Control)`）；[WebDev Arena](https://arena.ai/leaderboard/code/webdev) 将同类方法用于生成网页或应用。根据胜负、平局与对手关系估计相对排名，并报告相应不确定性；平台另有基于自动裁判的离线衍生基准 Arena-Hard（见上文）。
 
 方法及部分对话、投票数据公开，规模以各榜单的对战数和有效票数计。用户请求、参与模型与投票持续变化，排名反映相应对手池中的人类偏好。
 
@@ -1177,11 +1193,11 @@ Time per Task 由用量和速度推算，Cost per Task 按实际用量计算；�
 
 ### Vals Index
 
-*2⭐️ · 对象：指标 · Agent · 规则评分＋模型裁判 · 部分公开 · 按版本*
+*3⭐️ · 对象：指标 · Agent · 规则评分＋模型裁判 · 部分公开 · 按版本*
 
 [Vals Index](https://www.vals.ai/benchmarks/vals_index) 将金融、编程、法律与税务工作评测组合，按相关行业在美国 GDP 中的占比加权。汇总 Finance Agent、Terminal-Bench、Vibe Code Bench、Harvey LAB，以及 Excel Modeling、Code Migration、Legal Research、Tax Agent 等分项。
 
-v2.2 包含八项评测，其中六项私有、两项公开，方法和组成公开，完整题库不全开放。按其[官方方法页](https://www.vals.ai/methodology)披露，多数自有商业评测拆分为少量公开样例、面向企业付费授权的同分布私有验证集（Private Validation Set），以及不外售的闭源测试集（Private Test Set）；公开榜仅基于后者计分，但商业验证集的同分布特征仍需在跨榜对比时留意。保留移除饱和项、替换题集、改变评分等版本记录。
+v2.3 包含八项评测，其中六项私有、两项公开，方法和组成公开，完整题库不全开放。按其[官方方法页](https://www.vals.ai/methodology)披露，多数自有商业评测拆分为少量公开样例、面向企业付费授权的同分布私有验证集（Private Validation Set），以及不外售的闭源测试集（Private Test Set）；公开榜仅基于后者计分，但商业验证集的同分布特征仍需在跨榜对比时留意。保留移除饱和项、替换题集、改变评分等版本记录。
 
 平台另设 [Finance Index](https://www.vals.ai/benchmarks/finance_index) 与 [Legal Index](https://www.vals.ai/benchmarks/legal_index)：前者组合 Finance Agent、EMB 与 Tax Agent Bench，按对应行业增加值加权；后者组合 Legal Research、Harvey LAB 与 Tax Agent Bench，按法律业务收入构成加权。它们是现有评测的不同组合。
 
@@ -1322,7 +1338,6 @@ v2.2 包含八项评测，其中六项私有、两项公开，方法和组成公
 | [CAIS Risk Index](https://dashboard.safe.ai/) | 安全与网络攻防 | CAIS 安全仪表盘综合风险指数，汇总 VCT 拒答风险、HLE 校准误差、MASK、Machiavelli 与 TextQuests Harm 等多项安全指标。 |
 | [CloudOpsBench](https://cloudopsbench.ai/about) | 云计算与运维 | 45 个 AWS 运维任务，按最终资源状态验收；任务与代码公开，新增 42 题尚未完成参考解法和负对照的端到端验证。 |
 | [CMMLU](https://github.com/haonan-li/CMMLU) | 基础知识与推理 | 覆盖 67 个学科（含中国本土文化与政策）的中文多学科选择题基线，题目与评测代码公开。 |
-| [Code Migration](https://www.vals.ai/benchmarks/code-migration-v1-1) | 编程／迁移 | 120 个 CLI 跨语言迁移和 10 个 COBOL→Java 任务，以隐藏行为测试验收新实现。 |
 | [Code2Video-AA](https://artificialanalysis.ai/evaluations/code2video-aa) | 编程／视觉创作 | 根据需求编写可渲染动画代码，再从多个视觉与内容维度比较生成的视频。 |
 | [CUA-bench（Vals）](https://www.vals.ai/benchmarks/cua_bench) | 游戏与长程决策 | 用键鼠操作六款商业游戏，每款限时三小时，按有序里程碑计分；三款游戏名称保密，正式任务集私有。 |
 | [CursorBench](https://cursor.com/cursorbench) | 编程与工程实践 | 从真实 Cursor 会话构建的私有产品内评测，检查多文件开发、需求理解和代码修改质量。 |

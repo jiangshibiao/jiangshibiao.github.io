@@ -1,6 +1,6 @@
 ---
 categories: Algo
-cover: ../post_images/Datathon2021.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Datathon2021.jpg
 date: 2021-09-09 07:03:03
 description: 记录了我 2021.9 获得数智马拉松一等奖的比赛历程。
 tags: [Log, Competition]
@@ -30,36 +30,36 @@ updated: 2023-07-27
 
 看群里大家周五中午已陆续抵达，在分享风景有多好看、晚宴有多好吃，我却只能干流口水。
 
-![](Datathon2021/photo.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/photo.jpg)
 
 周六早上拿完核酸报告后，我从杭州东站乘高铁到千岛湖，再打车去比赛场地——千岛湖两山高层次人才集聚区。这个地方坐落在千岛湖边，集会议室 & 餐厅 & 客房为一体，风景甚是漂亮。好多选手都说想去外面捕鱼。
 
-![](Datathon2021/destination.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/destination.jpg)
 
 
 周六全天是培训课程，干货满满。旅途匆匆，没赶上心心念念的吴嘉之老师的讲课，可惜了。
 
-![](Datathon2021/class.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/class.jpg)
 
 我从上午的《个推大数据营销》开始听，一直听到最后的《每日治数平台架构与应用实践》，还很积极地在结束后向讲课人提问。听下来最喜欢的是胡东平主人的自动化视觉智能，讲得很接地气很实在。李玺老师正好是我本科时的班主任，他的视觉计算 PPT 像是《实验室最新科研成果报告》，看得我云里雾里。
 
-![](Datathon2021/official.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/official.jpg)
 
 **不得不强调**，比赛的组织者们真的很用心，一日三餐都很丰盛，零食水果不间断供应，晚上还有豪华夜宵。可惜后两天我一门心思都在比赛上，根本没时间静下来吃东西。~~早知道把女朋友带来享受生活了~~。
 
-![](Datathon2021/dinner.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/dinner.jpg)
 
-![](Datathon2021/fruit.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/fruit.jpg)
 
-![](Datathon2021/snack.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/snack.jpg)
 
 我的队友 & 室友叫张皓焜，是浙大舟山校区海洋学院的研究生一年级，~~属于背着导师偷偷来比赛这种~~。我们简单地商量了一下，取了个霸气的队名“只想要赚钱”。中午的时候顺便去外面合了个影~
 
-![](Datathon2021/teammate.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/teammate.jpg)
 
 比赛前一天晚上组织了环岛一周的散步。想到第二天就没这个闲情逸致了，我连忙跟上了大部队。可惜晚上太黑了啥也看不见（而我早上又起不来欣赏美景呜呜呜）。只能放几张白天时候的千岛湖照片充充数~
 
-![](Datathon2021/scene.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/scene.jpg)
 
 ## 复赛比赛记录
 
@@ -186,21 +186,21 @@ $21:30$ 的时候写完第一版代码，提交后获得 $20w+$ 的成绩，暂�
 
 PPT 展示和颁奖就交给队友张皓焜啦。我也在线上观看了 PPT 展示。可惜不能和颁奖的专家合影了。
 
-![](Datathon2021/result.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/result.jpg)
 
 ## 决赛
 
 $2021.10.24$ 的决赛比较肝，时隔两年回来补充一些经过。
 
-![](Datathon2021/final.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/final.jpg)
 
 决赛热身赛题是吴嘉之老师出的计算几何代码性能优化。作为 World Final Team 里唯一指定计算几何手，这题我本势在必得。可惜三小时的时间限制太短，我没法深入理解代码的用意，只能粗略地对一些表层运算做了优化，效果不佳。从最终的排行榜中可以看出，我们（不想上班）虽然比大部分队伍得分高，但被吴老师的基础优化完虐。
 
-![](Datathon2021/geometry.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/geometry.jpg)
 
 决赛正式赛从 $10.21$ 晚上开始选题，一直持续到 $10.24$（上午进行最终答辩）。有多个赛道，大致分为《城市画像描述》、《园区内图像行人识别挑战》、《AI 音乐创作》、《脑电波实时生成音乐》和《开放性 AI 应用》五个题目。每个队伍只能选择其中一个赛道，每个赛道只有第一名能获得现金奖励。
 
-![](Datathon2021/finalproblem.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/finalproblem.jpg)
 
 这其中，水最深的课题是《开放性 AI 应用》，因为部分有“积淀”的参赛队伍可以随手把他们实验室的数据和成果拿过来，无非就是做个 PPT 展示即可。我和张皓焜没啥积累，这个赛题当然最先放弃。最易上手的课题是《AI 音乐创作》，因为赛题组已经给出了网易音乐生成的轮子，随便给几个提示词再微调一下生成的词曲即可。由于参赛门槛太低（势必导致参赛人数较多），而奖金只有一万块，我和张皓焜也放弃了。剩下三个赛题比拼的是硬实力，都有较为客观的评价体系（准确度 or 成品展示），我们没啥选择的偏好，就一咬牙选了最难的《脑电波实时生成音乐》。当最后得知有四支队伍选了这个赛道时（比想象中的多），我其实还是蛮后悔的。
 
@@ -213,12 +213,12 @@ $2021.10.24$ 的决赛比较肝，时隔两年回来补充一些经过。
 
 第三天实在太急了，通宵测试+写映射代码。经过反复的尝试，我们发现当朗诵或歌唱时，**过强和过弱的情绪反应会使脑电波的数值有微小的变化**。我们抓住了这根救命稻草，决定开发一个“伴奏”的思路：通过脑电波检测演唱者当前的情绪状态，并生成对应情绪的伴奏。由于时间不足，我们没办法细化从无到有生成伴奏，只能去搜集了一些诸如钢琴、笛子、架子鼓等现成的片段，嵌在 APP 里。然后 APP 对脑电波数据做一个简单的多分类，再转化成音乐输出。效果差强人意，还是有概率出现“假装很高亢，伴奏很安静”的尴尬局面，所以我们决定预录制视频。我和张皓焜分头录制，我选了《北京欢迎你》和《本草纲目》作为慢和快的代表，而他选了林达浪的《还是会想你》。我们在深夜找了个房间，一遍又一遍尝试和录制，勉强搞出一个成品，清晨再胡乱糊一个 PPT。
 
-![](Datathon2021/video.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/video.jpg)
 
 $10.24$ 上午是 PPT 展示。和预期的差不多，当开始播放视频时，我俩浮夸的演技逗得评委和观众哈哈大笑。
 
-![](Datathon2021/presentation.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/presentation.jpg)
 
 $10.24$ 下午是颁奖典礼，揭晓每个赛道的冠军。到场的嘉宾都比较重量级，除了个推和其他商业公司的领导外，还有很多来自淳安县和杭州市的领导。我们赛道比较特殊，由包括我们在内的两支队伍共同获得大奖——估计是评委从专业性和搞笑性两个维度各选了一支出来。结束后匆匆坐高铁回家，满脑子都是补觉。
 
-![](Datathon2021/award.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Datathon2021/award.jpg)

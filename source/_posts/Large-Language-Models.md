@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/Large-Language-Models.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Large-Language-Models.jpg
 date: 2023-12-02 15:31:36
 description: 大语言模型（Large Language Model）在近年来呈井喷式发展。本文试图针对 LLM 的过去技术和最新进展做一个汇总。
 tags: [Review, Machine Learning, Large Language Model]
@@ -18,7 +18,7 @@ updated: 2025-09-07
 | [GPT](#GPT)   | Decode Only     | 自回归，适合做生成任务                 |
 | T5            | Encoder-Decoder | 综合了上述两点的优势，参数暴涨但潜力大 |
 
-![](Large-Language-Models/tree.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Large-Language-Models/tree.png)
 
 图源：https://github.com/Mooler0410/LLMsPracticalGuide
 
@@ -151,7 +151,7 @@ NVIDIA 集群网络 DGX 通信协议：节点内 NVLink，节点间 InfiniBand�
   + 软提示词（soft prompts）：通过某种方式达到给输入加入提示词的效果，从而适应下游任务。
 + 重新参数化方法（reparameterization-based）：创建原始网络权重的新低秩转换来减少要训练参数。
 
-![](Large-Language-Models/peft.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Large-Language-Models/peft.png)
 
 图源：[Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning](https://arxiv.org/abs/2303.15647)
 

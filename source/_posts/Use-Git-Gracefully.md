@@ -1,6 +1,6 @@
 ---
 categories: Dev
-cover: ../post_images/Use-Git-Gracefully.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Use-Git-Gracefully.jpg
 date: 2021-07-25 20:49:13
 description: 记录了我对 Git 的系统性学习。
 tags: [Digest, Git]

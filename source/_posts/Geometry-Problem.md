@@ -27,7 +27,7 @@ updated: 2020-07-16
 
 +   EMNLP 2015 [论文地址](https://www.aclweb.org/anthology/D15-1171.pdf)
 +   提出了一个 GEOS 系统，把文本和图片变成 **形式语言**（logical expression）再推理。
-    ![](Geometry-Problem/Interpretation.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Geometry-Problem/Interpretation.png)
 +   **logical expression** $\Omega$ 的定义
     +   它是一阶逻辑语言（first-order logic），包含以下四种内容：
         +   constants ：已知的量或实体。例如 `5`。
@@ -58,7 +58,7 @@ updated: 2020-07-16
         +   **Completion**: If $(A \to \gamma \cdot)$ appears, change $(B \to \alpha \cdot A\beta)$ to $(B \to \alpha A \cdot \beta)$.
         +   l=k1k2   k3
     +   An sample
-        ![](Geometry-Problem/Earley_Parser.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Geometry-Problem/Earley_Parser.png)
 +   GENERALIZED EARLEY PARSER
     +   Consider a sequence with length $T$, Generalized Early parser takes an $T \times K$ probability matrix as input, and output sentence $l$ of labels $(l \le |T|)$ that best explains the data according to a grammar G, where each label $k \in \{0, 1, \dots, K-1\}$ corresponds to a segment of  sequence.
     +   **Parsing Probability**
@@ -77,11 +77,11 @@ updated: 2020-07-16
         +   So we can modify the posterior of *Parsing Probability* by: $p\left(l \mid x_{0:}, G\right) \propto y_{t}^{k}\left(p\left(l \mid x_{0: t-1}, G\right)+p\left(k \mid l^{-}, G\right) p\left(l^{-} \mid x_{0: t-1}, G\right)\right)$
         +   And the posterior of *Prefix Probability* is: $p\left(l \ldots \mid x_{0: T}, G\right)=p\left(l \mid x_{0}, G\right)+\sum_{t=1}^{T} p\left(k \mid l^{-}, G\right) y_{t}^{k} p\left(l^{-} \mid x_{0: t-1}, G\right)$
     +   An sample
-        ![](Geometry-Problem/Generalized_Earley_Parser.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Geometry-Problem/Generalized_Earley_Parser.png)
 
 +   Generalized_Earley_Parser_Sample
 
-    ![](Geometry-Problem/Generalized_Earley_Parser_Sample.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Geometry-Problem/Generalized_Earley_Parser_Sample.png)
 
 #### Closed Loop Neural-Symbolic Learning via Integrating Neural Perception, Grammar Parsing, and Symbolic Reasoning
 
@@ -104,7 +104,7 @@ updated: 2020-07-16
             \frac{p\left(\alpha_{A}\right)}{p(A)}, & \text { if } A \in \Sigma \and \alpha_{A} \in \Sigma
             \end{array}\right.$
         
-        ![](Geometry-Problem/1-BS.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Geometry-Problem/1-BS.png)
         
     +   MAXIMUM LIKELIHOOD ESTIMATION
         
@@ -130,7 +130,7 @@ updated: 2020-07-16
 
     +   Algorithm for 1-BS and m-BS
 
-        ![](Geometry-Problem/Back_Search.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Geometry-Problem/Back_Search.png)
 
     +   COMPARISON WITH POLICY GRADIENT
 

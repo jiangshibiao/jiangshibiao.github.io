@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Elementary-Number-Theory.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Elementary-Number-Theory.jpg
 date: 2024-06-23 19:19:01
 description: 记录了我对初等数论的系统性学习。
 tags: [Digest, Number Theory]

@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/Survey-of-Minimal-Cycle-Basis.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Survey-of-Minimal-Cycle-Basis.png
 date: 2023-10-16 21:56:34
 description: 系统性地对图论中的最小环基（Minimal Cycle Basis）做的调研。
 tags: [Review, Graph]

@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/DeepSeek.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/DeepSeek.png
 date: 2025-03-03 23:15:52
 description: 本文将围绕 DeepSeek 分析其 AGI 的相关技术。
 tags: [Review, Machine Learning, Large Language Model]
@@ -80,7 +80,7 @@ $$
 |       $W^{QR}$       |    $[d'c \to d_rn_h]$    | $[1536 \to 64 \times 128]$  |
 |       $W^{O}$        |     $[d_vn_h \to d]$     | $[128 \times 128 \to 7168]$ |
 
-![](Exploring-DeepSeek/mla.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Exploring-DeepSeek/mla.jpg)
 
 
 

@@ -19,7 +19,7 @@ updated: 2020-06-30
     - Index check
     - Auto memory management
     ![](Java-Application-Technology/compiling order.png)
-    ![](Java-Application-Technology/layer.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Application-Technology/layer.png)
 + Unique data type
 	- `char` 是 `Unicode` 存储的，每个占2字节。
 	- `int` 是 4字节。
@@ -184,7 +184,7 @@ btn.addActionListener(event -> System.out.println("OK"));
 ## 类
 
 + 每个类只能继承自一个类。
-	![](Java-Application-Technology/extends.png)
+	![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Application-Technology/extends.png)
 + 初始化顺序
 	- 父类静态块-->子类静态块-->父类非静态块-->父类构造方法-->子类非静态块-->子类构造方法
 	- 前两个部分可以理解为类的装载时完成的，后面是在创建具体对象。**如果类已经装载过**，自然没有前两步。
@@ -257,7 +257,7 @@ btn.addActionListener(event -> System.out.println("OK"));
 
 #### 容器的普遍接口 Collection
 
-![](Java-Application-Technology/Collection.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Application-Technology/collection.png)
 
 + 只能放对象，不能放 `primitive data`
 + 子类的 Collection 不能看做是继承了父类的 Collection（不能赋值）
@@ -349,7 +349,7 @@ btn.addActionListener(event -> System.out.println("OK"));
 
 ## Swing 和容器
 
-![](Java-Application-Technology/swing.gif)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Application-Technology/swing.gif)
 
 ```Java
 import java.awt.*;

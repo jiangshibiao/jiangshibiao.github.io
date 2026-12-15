@@ -69,7 +69,7 @@ updated: 2020-06-30
         + 用差分近似偏导数：Roberts交叉算子，Sobel算子（左边$-1,-2,-1$ 中间全 $0$），Prewitt算子（左边 $-1,-1,-1$，中间全 $0$）
     + 基于二阶导数的边缘检测
         + 拉普拉斯（Laplacian）算子
-            ![](Computer-Vision/laplacian.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/laplacian.png)
         + LoG（Laplacian of Gaussian）边缘检测算法
             + 平滑滤波器是高斯滤波器。
             + 采用拉普拉斯算子计算二阶导数。
@@ -81,7 +81,7 @@ updated: 2020-06-30
     2.  用一阶偏导有限差分计算梯度幅值和方向
         + $|G(x,y)|=\sqrt{G_x[i,j]^2+G_y[i,j]^2},\theta[i,j]=\arctan{\frac{G_y[i,j]}{G_x[i,j]}}$
     3.  对梯度幅值进行非极大值抑制（NMS）
-    	![](Computer-Vision/NMS.png)
+    	![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/NMS.png)
     4.  用双阈值算法检测和连接边缘
         + 高阈值：必然是边缘
         + 低阈值：必须和高阈值连通才算边缘
@@ -89,15 +89,15 @@ updated: 2020-06-30
 #### 局部特征 Local Feature
 
 + **Harris 角点检测**
-    ![](Computer-Vision/corner1.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/corner1.png)
     + Denote $E(u,v)=\sum \limits_{x,y} w(x,y)[I(x+u,y+u)-I(x,y)]^2$. The corner has bigger $E(u,v)$.
     + Using bilinear approximation, we can derive that:
         $E(u,v)\approx[u,v]M[u,v]^\mathrm{T}$
-        - ![](Computer-Vision/corner2.png)
+        - ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/corner2.png)
         - $\lambda1 \sim \lambda2$: Corner
         - $\lambda1 \gg \lambda2$: Edge
     + Corner Response $\rm R=det(M)-k \cdot Trace(M)$, use $R$ to judge corners ($k \in [0.04,0.06]$).
-        ![](Computer-Vision/corner3.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/corner3.png)
     + Algorithm
         + Find points with large corner response function R (R > threshold) .
         + Take the points of local maxima of R
@@ -112,11 +112,11 @@ updated: 2020-06-30
     + Solution: search for maxima of suitable functions in scale and in space (over the image).
 
 + Harris-Laplace: DoG: $D(x, y, \sigma) =(G(x, y, k \sigma)-G(x, y, \sigma)) \ast I(x, y) =L(x, y, k \sigma)-L(x, y, \sigma)$
-    ![](Computer-Vision/DoG.png)
-    ![](Computer-Vision/DoG_pic.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/DoG.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/DoG_pic.png)
 
 + **SIFT描述子的计算**
-  ![](Computer-Vision/SIFT.png)
+  ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/SIFT.png)
     + Full Version
         + Divide the 16x16 window into a 4x4 grid of cells.
         + Compute an orientation histogram for each cell
@@ -140,7 +140,7 @@ updated: 2020-06-30
 + 链码用相邻边缘点组成的方向序列来表示边缘
     + 4-连通对应四方向链码
     + 8-连通对应八方向链码
-    ![](Computer-Vision/chain_order.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/chain_order.png)
 + 分线段 (多边形) 拟合：Douglas-Peucker算法 [Douglas73]
     + 对每一条离散曲线的首末点虚连一条直线，求所有点与直线的距离，并找出最大距离值 $dmax$，用 $dmax$ 与阈值 $D$ 相比：
     1. 若 $dmax＜D$，这条曲线上中间点全部舍去；
@@ -252,35 +252,35 @@ updated: 2020-06-30
     + FOV depends of Focal Length $\phi=\tan^{-1}{\frac{d}{2f}}$
 + **Pinhole camera**
     - Because the point is not exactly at the center, we should add shift parameters $c_x$ and $c_y$. So that $x'=f_xx+c_x, y'=f_yy+c_y$.
-	    ![](Computer-Vision/camera1.png)
+	    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera1.png)
 	- Why the **aperture**（孔径，光圈） cannot be too small?
 	    - Less light passes through
 	    + Diffraction effect
 + Lenses
     + For thin lense:
-    ![](Computer-Vision/camera0.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera0.png)
 - **intrinsic parameters**
     + From Pinhole Camera Model, totally $4$ parameters. Use the trick of **Homogeneous Coordinates**, finally:
-        ![](Computer-Vision/camera3.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera3.png)
 - **extrinsic parameters**
     + rotation and translation
-    ![](Computer-Vision/camera10.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera10.png)
     + $6$ parameters: $(\theta, \phi, \psi, c_x, c_y, c_z)$
 - **distortion parameters**
     + Radial distortion
         + caused by the geometry of the lens and aperture position.
-    	![](Computer-Vision/camera4.png)
-    	![](Computer-Vision/camera5.png)
+    	![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera4.png)
+    	![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera5.png)
     + Tangential distortion
         + caused by the decentering of the optical component (assembly process)
-            ![](Computer-Vision/camera6.png)
-            ![](Computer-Vision/camera7.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera6.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera7.png)
         + $5$ parameters: $(k1,k2,k3,p1,p2)$
 - Total Transformation
     + Without distortion, the transform matrices are as follows:
-        ![](Computer-Vision/camera8.png)  
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera8.png)  
     + Steps
-        ![](Computer-Vision/camera_steps.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/camera_steps.png)
 - Camera Calibration
     - Compute relation between pixels and rays in space.
     1. Self-Calibration
@@ -306,7 +306,7 @@ updated: 2020-06-30
 #### Stereo Vision 立体视觉
 
 +   **Triangulation**
-    ![](Computer-Vision/Triangulation.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/Triangulation.png)
 +   四个基本步骤
     1. Undistortion: remove distortions -> undistorted images.
     2. Rectification: adjust cameras -> the two images row-aligned
@@ -328,7 +328,7 @@ updated: 2020-06-30
         +   Images in the same cluster may have the same labels.
 +   **K-means algorithm**
     + Steps
-        ![](Computer-Vision/K-means.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Vision/K-means.png)
     + Pros: Simple and fast; Easy to implement
     + Cons: Need to choose K; Sensitive to outliers
 +   **Mean Shift**

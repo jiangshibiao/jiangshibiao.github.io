@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Application-of-Linear-Programming.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Application-of-Linear-Programming.png
 date: 2020-04-19 23:23:19
 description: 我在大三春夏学期上了张国川老师的《应用运筹学基础》这门课。张国川老师坚持板书讲解，课上干货满满，这篇文章是三分之一的课程笔记。
 tags: [Course, Linear Programming]
@@ -10,8 +10,8 @@ updated: 2023-07-27
 
 原计划基于 [TSR 学长的博客](https://www.cnblogs.com/tsreaper) 补充知识点的，由于《应用运筹学基础》将“上课笔记整理”也作为了考核方式之一，于是我把 TSR 学长的部分内容也结合进来了。这篇文章是系列之二，还有两个系列分别是：
 
-+   [线性规划理论](https://jiangshibiao.github.io/Linear-Programming-Theory)
-+   [近似算法选讲](https://jiangshibiao.github.io/Selection-of-Approximation-Algorithm)
++   [线性规划理论](/Linear-Programming-Theory/)
++   [近似算法选讲](/Selection-of-Approximation-Algorithm/)
 
 ## 原始对偶方法
 
@@ -20,7 +20,7 @@ updated: 2023-07-27
 - 给出一组对偶的解，强行去满足互补松弛条件。每次观察 $x$ 是否满足原问题的约束，若不满足就不断地修正 $y$。
 
 **原始对偶算法** 流程
-![](Application-of-Linear-Programming/dual2.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Application-of-Linear-Programming/dual2.png)
 
 1. 我们先列出原问题（**P**）的对偶问题（**DP**），并找到 $y$ 的一组可行解。
    + 如果 $c \ge 0$，直接取 $y=\pmb{0}$ 即可。
@@ -34,13 +34,13 @@ updated: 2023-07-27
 7. 将 $y$ 调整为 $\hat{y}$ 之后，进入下一轮迭代调整，直到 **DRP** 的最优解让目标函数值为 0
 
 经典例子：最短路问题
-![](Application-of-Linear-Programming/dij.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Application-of-Linear-Programming/dij.png)
 
 1. 我们用图的点 - 弧关联矩阵表示 $s$ 到 $t$ 的线性规划问题。因为矩阵 $A$ 是全幺模矩阵，解出的实数最优解必然是整数解。下面我们尝试用原始对偶方法解这个线性规划。
 2.  $A$ 矩阵显然是线性相关的（把 $A$ 的每一行加起来得到零向量）不妨从 $A$ 中去掉代表终点 $t$ 的那一行，得到新矩阵 $\bar A$。即新的线性规划是原问题（**P**）。
 3. 我们写出对偶问题（**DP**）（它其实就是差分约束系统）和带限制的对偶问题（**DRP**）。
 4. 这个 **DRP** 非常得清晰。如果想要让 $\pi_s$ 取成 $0$，必须保证 $t$ 也在和 $s$ 相关的连通块（右$\pi_i-\pi_j=w_e$ 的 $e$ 组成的连通块）里。所以我们不断更新 $\pi$ ，每次把 $J$ 里的点的 $\pi_i$ 集体提升到尽可能的大。每次提升 $J$ 里的元素单调增加，复杂度为 $O(NM)$。
-   ![](Application-of-Linear-Programming/dij_sample.png)
+   ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Application-of-Linear-Programming/dij_sample.png)
 
 对偶问题 **DP** 优化的函数值就是最短路的直接证明（作业题）
 1. 找到 $s$ 到 $t$ 的任意一条最短路。向量 $\pmb{f}$ 满足：$\pmb{f}_i$ 是这条最短路从 $s$ 到 $i$ 经过的边的权值和，同时记 $F=\pmb{f}_t$.
@@ -149,7 +149,7 @@ TSP 问题
     3. 设 $x_i=1$，将 $i$ 放入顶点覆盖集，并把与 $i$ 相关的边都标记。
     4. 重复以上两步直到所有边都被标记。
 - 引用 MCL 大佬的图
-    ![](Application-of-Linear-Programming/vertex_cover.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Application-of-Linear-Programming/vertex_cover.png)
 
 Unrelated Parallel Machine Scheduling 问题
 - [tsr 的 UPMS问题讲解](https://www.cnblogs.com/tsreaper/p/aop8.html)

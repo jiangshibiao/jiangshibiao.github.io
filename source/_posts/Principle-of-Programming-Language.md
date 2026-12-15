@@ -72,7 +72,7 @@ $2019.9 \sim 2020.1$ 上了永平奖获得者翁恺老师《程序设计方法�
 +   **Imperative languages** are abstractions of **von Neumann architecture**.
     +   Variables $\leftrightarrow$ memory cells
     +   Expressions $\leftrightarrow$ CPU executions
-    ![](Principle-of-Programming-Language/memory.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Principle-of-Programming-Language/memory.png)
 +   Variable Attributes
     +   Name
     +   Value
@@ -156,7 +156,7 @@ $2019.9 \sim 2020.1$ 上了永平奖获得者翁恺老师《程序设计方法�
 
 +   分布式：并行的计算在不同的计算机上进行
 
-    ![](Principle-of-Programming-Language/computation_graph.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Principle-of-Programming-Language/computation_graph.png)
 
 #### lambda表达式和流
 
@@ -166,7 +166,7 @@ $2019.9 \sim 2020.1$ 上了永平奖获得者翁恺老师《程序设计方法�
     -   `Consumer：void accept(T t)；` 输入类型T，消费掉，无返回。
     -   `Predicate：boolean test(T t)；` 输入类型T，并进行条件判断，返回true 或 false。
     -   `Supplier：T get()；` 无输入，产生一个T类型的返回值。
-+   ![](Principle-of-Programming-Language/stream.jpg)
++   ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Principle-of-Programming-Language/stream.jpg)
 
 #### Expression
 

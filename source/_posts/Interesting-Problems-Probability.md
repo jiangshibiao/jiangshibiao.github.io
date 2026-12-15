@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Interesting-Problems-Probability.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Interesting-Problems-Probability.jpg
 date: 2020-06-10 16:41:36
 description: 记录了数学和计算机领域，与概率和期望相关的趣题。
 tags: [Collection, Probability]
@@ -12,10 +12,10 @@ updated: 2023-11-29
 
 | 文章内容                                                     | 简介                                                     |
 | ------------------------------------------------------------ | -------------------------------------------------------- |
-| [奇思妙想](https://jiangshibiao.github.io/Interesting-Problems-Fancy-Idea/) | 数学和计算机领域，通过小小思考后能豁然开朗的趣题。       |
-| [概率和期望](https://jiangshibiao.github.io/Interesting-Problems-Probability/) | 数学和计算机领域，与概率和期望相关的趣题。               |
-| [算法题精选-1](https://jiangshibiao.github.io/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，去其琐碎、留其精髓，望博君一笑。     |
-| [算法题精选-2](https://jiangshibiao.github.io/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，相比上一期题意更简洁，出处往往不可考 |
+| [奇思妙想](/Interesting-Problems-Fancy-Idea/) | 数学和计算机领域，通过小小思考后能豁然开朗的趣题。       |
+| [概率和期望](/Interesting-Problems-Probability/) | 数学和计算机领域，与概率和期望相关的趣题。               |
+| [算法题精选-1](/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，去其琐碎、留其精髓，望博君一笑。     |
+| [算法题精选-2](/Selected-Problems-from-ACM-ICPC-2/) | OI/ICPC 向的算法题，相比上一期题意更简洁，出处往往不可考 |
 
 ## 简单游走问题
 

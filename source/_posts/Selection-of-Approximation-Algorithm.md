@@ -1,6 +1,6 @@
 ---
 categories: Algo
-cover: ../post_images/Selection-of-Approximation-Algorithm.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Selection-of-Approximation-Algorithm.jpg
 date: 2020-04-19 23:23:20
 description: 我在大三春夏学期上了张国川老师的《应用运筹学基础》这门课。张国川老师坚持板书讲解，课上干货满满，这篇文章是三分之一的课程笔记。
 tags: [Course, Computer Theory]
@@ -10,8 +10,8 @@ updated: 2023-07-27
 
 原计划基于 [TSR 学长的博客](https://www.cnblogs.com/tsreaper) 补充知识点的，由于《应用运筹学基础》将“上课笔记整理”也作为了考核方式之一，于是我把 TSR 学长的部分内容也结合进来了。这篇文章是系列之二，还有两个系列分别是：
 
-+   [线性规划理论](https://jiangshibiao.github.io/Linear-Programming-Theory)
-+   [线性规划应用](https://jiangshibiao.github.io/Application-of-Linear-Programming)
++   [线性规划理论](/Linear-Programming-Theory/)
++   [线性规划应用](/Application-of-Linear-Programming/)
 
 ## 稳定婚姻问题（stable marriage problem）
 
@@ -116,7 +116,7 @@ $$\begin{matrix} c(G_n) & = & \sum\limits_{j=1}^n(|G_j| - |G_{j-1}|)c(e_j) \\ & 
   - 引理：如果两个 bin $B_1$ 和 $B_2$ 满足 $B_1$ 在 $B_2$ 前面、$w(B_1), w(B_2) < 1$、$c(B_1) \ge \frac{2}{3}$ 以及 $B_2$ 有至少两个物品，则 $\frac{6}{5}c(B_1) + v(B_2) \ge 1$。
   - 假设 **FF** 得到的方案中，权重之和小于 $1$ 的 bin 按先后顺序为 $B_1, B_2, \dots, B_k$，那么 $\sum w(B_i) =  v(B_1) + (\frac{6}{5}c(B_1) + v(B_2)) + \dots + (\frac{6}{5}c(B_{k-1}) + \frac{6}{5}c(B_k)) + v(B_k)$ . 这个值显然是  $\ge (k-2) + \frac{6}{5}$的，命题得证。
 - **Step2 ：证明对于任意解 O ，满足 $w(O_i) \le 1.7$**
-  ![](Selection-of-Approximation-Algorithm/bin.png)
+  ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Selection-of-Approximation-Algorithm/bin.png)
 
 事实上 $0.8$ 的尾巴可以拿掉（即 $\mathrm{FF(I) \le 1.7OPT(I)}$），且 $1.7$ 是最优近似比。
 
@@ -215,7 +215,7 @@ Best Fit 算法
 4. 称 `M` 剩下的部分为 `M'`。
 5. 按 `C，B，A` 的顺序选这三块蛋糕。有个要求是：如果 `C` 没有选走 `M'`，`B` 须被迫选走它。
 6. `B` 和 `C` 中没拿 `M'` 的那位，把 `R` 分成三份，让拿了 `M'` 的那位先挑一份，然后 A 选一份，最后一份留给自己。
-    ![](Selection-of-Approximation-Algorithm/三人离散分蛋糕.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Selection-of-Approximation-Algorithm/%E4%B8%89%E4%BA%BA%E7%A6%BB%E6%95%A3%E5%88%86%E8%9B%8B%E7%B3%95.png)
 - 分析：
     1. 先来证明 `C` 的无怨。第一轮选择的时候他有最优先权：如果他认为 `B1`（即算法里的 `M'`） 最优，那么它在第一轮能先选走自己认为最大的，而且可以在第二轮均分蛋糕，使得第二轮自己也能拿 `R` 中至少 `1/3`，肯定是无怨的；如果他认为 `B2` 或者 `B3` 最优，它将在两轮选蛋糕里都最先选走自己认为的最大的，显然无怨。
     2. 再来证明 `B` 的无怨。经过削蛋糕操作后， 他眼中 `B1=B2>B3`——所以如果 `C` 选走了 `B1` 或 `B2` 中的任意一个，`B` 将选走它们中的另一个（`C` 选走 `B3` 的话，`B` 被迫选走 `B1` 也不亏）。而且在第二轮里，`B` 拥有切或者先选的权力，分析同上，也是无怨的。

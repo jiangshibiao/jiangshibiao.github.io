@@ -1,6 +1,6 @@
 ---
 categories: Life
-cover: ../post_images/Life-is-a-Moment-Primary-School.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Life-is-a-Moment-Primary-School.png
 date: 2020-03-31 22:05:15
 description: 记录了幼儿园和小学的校园生活的记忆片段。
 tags: [Log, Memories]
@@ -48,12 +48,12 @@ updated: 2021-10-10
 +   参与拍了一个与鲁迅有关的电影。我演的是他童年时候的同学，头发被理成近代的样子，跟着老师念三字经。那时候完全不知道含义，他念一句，我就照着声音重复一遍。
 +   去排练了一个舞蹈节目，在绍兴市春节联欢晚会上表演。要拿着一个酒桶搬来搬去，还要拿着一根竹子不断地捅地面。有一句朗诵是“闯山的哥们来喝酒……”。那时候的照片我还留着：
 
-![](Life-is-a-Moment-Primary-School/picture.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Primary-School/picture.png)
 
 
 ## 上虞阳光学校
 
-![](Life-is-a-Moment-Primary-School/school.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Primary-School/school.png)
 
 阴差阳错地进了上虞阳光学校，从此开始了我纯真烂漫的六年。
 

@@ -9,3 +9,8 @@ node_modules/
 # 系统/编辑器
 Thumbs.db
 .DS_Store
+
+# 本地敏感凭证（如 Cloudflare R2 API Key，严禁提交到仓库）
+.env
+.env.r2
+.env*.local

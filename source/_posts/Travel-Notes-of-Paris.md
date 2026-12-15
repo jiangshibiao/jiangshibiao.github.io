@@ -1,6 +1,6 @@
 ---
 categories: Life
-cover: ../post_images/Travel-Notes-of-Paris.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Paris.jpg
 date: 2026-05-06 20:34:07
 description: 记录了 2025.4.9-4.11 婚假在法国巴黎的旅行。
 tags: [Log, Journeys]
@@ -20,13 +20,13 @@ updated: 2026-05-06
 
 励颖的兴致很高，我们就没有遵循 $6$ 号线坐两站去铁塔附近的标准交通攻略，而是一路沿着地铁线步行，感受巴黎市区普通街道的风土人情。沿街有很多小的咖啡店和饭店，老老少少一边坐着晒太阳一边有说有笑，或许这就是巴黎的 **松弛感** 吧。面包店也很多，励颖很激动地买了个 $2.8$€ 的面包，咬了一口觉得太甜就丢给我了。找了个超市，发现饮料和水果价格很高。我买了一盒四杯共  $0.89$€ 的酸奶酪，结账时才发现不提供免费的塑料勺。
 
-![](Travel-Notes-of-Paris/巴黎超市.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%B7%B4%E9%BB%8E%E8%B6%85%E5%B8%82.jpg)
 
 顺着比尔哈凯姆桥（*Pont de Bir-Hakeim*）跨过塞纳河，埃菲尔铁塔正好在桥的一侧：**塞纳河比想象中的窄，铁塔比想象中的小**。接着我们步行至夏乐宫（*Palais de Chaillot*）门口的特罗卡德罗广场（*Place du Trocadéro*），广场高处适合远眺埃菲尔铁塔。阳光很毒辣，但广场上饮料车的价格更毒辣——罐装可乐高达 $5$€ 一瓶。
 
-![](Travel-Notes-of-Paris/铁塔路上.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E9%93%81%E5%A1%94%E8%B7%AF%E4%B8%8A.jpg)
 
-![](Travel-Notes-of-Paris/夏乐宫.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A4%8F%E4%B9%90%E5%AE%AB.jpg)
 
 我们在特罗卡德罗广场的两个不同的位置（此后在欧洲见到不下五次）见识到了同一个街头魔术 **Find the Ball**：有个操盘手把一个球塞进三个杯子中的一个并不断交换位置，问观众球在哪里并赌钱。我俩旁观了一阵子，有些观众在”在预期内“猜对了球的位置从而赢得表演者的欧元现金，也有些观众”犯了很蠢的错误“猜错了球的位置从而输了现金——很明显这些旁观的壮汉都是托，等一个自以为是的老实观众上钩。我当时不知操盘手如何耍手段，查阅 [小红书](http://xhslink.com/o/2C8YUweyPEu) 可知这是中国玩剩下的街头魔术，本质是球一直在操盘手的手中，掀开时靠手法将球塞进某个杯子里。
 
@@ -34,23 +34,23 @@ updated: 2026-05-06
 
 回酒店 check-in 并休整了一段时间后，我们坐地铁前往凯旋门（*Arc de Triomphe*）。我们想在日落时分再登顶，就沿着香榭丽舍大街（*Av. des Champs-Élysées*）散步。有家麦当劳提供神奇的甜品“爆米花冰激凌”，必须花 $6$€ 尝一尝了！顺便吐槽一下麦当劳点餐机里的中文语言，要不没有翻译，要不是机翻（“没有汉堡”）。
 
-![](Travel-Notes-of-Paris/麦当劳爆米花冰激凌.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E9%BA%A6%E5%BD%93%E5%8A%B3%E7%88%86%E7%B1%B3%E8%8A%B1%E5%86%B0%E6%BF%80%E5%87%8C.jpg)
 
 晚餐选在励颖做过攻略的 *Paris Follie's*。点了鹅肝火腿沙拉，油封鸭，蜗牛和菠萝汁，共计 $40.4$€。励颖觉得油封鸭腿味道不错，我则觉得鹅肝味道不错。口味不能说惊艳，而是带有一种独特的质感，大概这就是法餐风格吧。
 
-![](Travel-Notes-of-Paris/parisfollie.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/parisfollie.jpg)
 
 凯旋门登顶票有点小贵，一人 $22$€，小红书上只建议持巴黎博物馆通票前往。此前该景点我未和励颖沟通确认，最后硬着头皮刷卡买票。阶梯呈螺旋形，走多了容易晕。内部有卖纪念币和纪念钞的，我没忍住各花了 $3$€ 买了一份。顶层风很大景色非常好，正好可以 $360°$ 观看整个放射状的道路，车辆以凯旋门为中心旋转着。可惜当天云太多了看不到日落。时不时有呼啸而过的警车（？）路过，尖锐的叫声有点煞风景。
 
-![](Travel-Notes-of-Paris/凯旋门外观.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%87%AF%E6%97%8B%E9%97%A8%E5%A4%96%E8%A7%82.jpg)
 
-![](Travel-Notes-of-Paris/登顶凯旋门.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E7%99%BB%E9%A1%B6%E5%87%AF%E6%97%8B%E9%97%A8.jpg)
 
-![](Travel-Notes-of-Paris/凯旋门顶.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%87%AF%E6%97%8B%E9%97%A8%E9%A1%B6.jpg)
 
 凯旋门登顶结束后，我们坐公交车返回埃菲尔铁塔脚下，乘坐经典的塞纳河 Bateaux Parisiens 观光游船。我俩担心船上没有卫生间（实际是有的），不得不走到耶拿桥另一侧的桥底下花 $1$€ 上卫生间。单条船的吞吐量很大，很遗憾我们是靠后上船的那一批，没有抢到第二排的座位。荡漾在塞纳河的波浪里，我们相继睡了会。
 
-![](Travel-Notes-of-Paris/夜游铁塔.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A4%9C%E6%B8%B8%E9%93%81%E5%A1%94.jpg)
 
 两个人 $3$€ 一趟的地铁着实有点坑，游玩后我们依然是步行两站路回酒店。吸取今日口渴但饮料昂贵的经验，我们找了家超市买了一瓶 $0.43$€ 的大水和半打 $5.89$€ 的可乐，此后背着带出去。
 
@@ -58,23 +58,23 @@ updated: 2026-05-06
 
 第二天的重头戏是卢浮宫，这是我巴黎之旅最期待的环节。我预约了卢浮宫最早的 $9:00$ 班次，掐好闹钟早早地带励颖地铁前往。当天官网显示狮门（*Porte des Lions*）开放，我就导航到了这个冷门的入口。坏消息是在门口吹风了二十多分钟，直到 $9:15$ 时才有工作人员放我们这帮人进去安检和验票。
 
-![](Travel-Notes-of-Paris/卢浮宫外观.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%8D%A2%E6%B5%AE%E5%AE%AB%E5%A4%96%E8%A7%82.jpg)
 
 卢浮宫里游客还很少，我俩很顺利地沿着小红书 [卢浮宫狮门进军蒙娜丽莎路线](http://xhslink.com/o/63AfiuR8Xdy) 进入文艺复兴画廊的众神厅 （*Salle des États*，即蒙娜丽莎厅），很轻松地轮到第一排拍照。可惜《蒙娜丽莎》这幅画实在太小了，隔着几米的围栏根本望不清楚细节。对面是卢浮宫里最大的画作《加纳的婚礼》（*Les Noces de Cana*）。卢浮宫很大，欣赏完这幅世界顶级的画作后我俩就乱了浏览的阵脚，于是找了个有信号的地方缓存了 B 站顾爷的大作[《卢浮宫全攻略》](https://b23.tv/eshFQuT)（卢浮宫规模很大，一拐到某个地下室可能就没有信号了），准备沿着着他给出的攻略路径去打卡。
 
-![](Travel-Notes-of-Paris/蒙娜丽莎和对面.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E8%92%99%E5%A8%9C%E4%B8%BD%E8%8E%8E%E5%92%8C%E5%AF%B9%E9%9D%A2.jpg)
 
 卢浮宫总共分为德农馆（*Aile Denon*）、黎塞留馆（*Aile Richelieu*）和叙利馆（*Aile Sully*）。我们先逆转回入口处叙利馆的大狮身人面像（*Great Sphinx of Tanis*），然后进入人气最高的德农馆，品鉴了米洛的维纳斯（*Venus de Milo*） 和萨莫色雷斯的胜利女神 （*Victoire de Samothrace*） ——这两个雕塑都是珍贵的古希腊原件。
 
-![](Travel-Notes-of-Paris/卢浮宫雕像.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%8D%A2%E6%B5%AE%E5%AE%AB%E9%9B%95%E5%83%8F.jpg)
 
 顾爷诙谐地把用来支撑的“女像柱”称之为“人棍”，我俩后来就牢牢记住了这个用于调侃的词汇。
 
-![](Travel-Notes-of-Paris/人棍.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E4%BA%BA%E6%A3%8D.jpg)
 
 卢浮宫非常大，即使是顾爷精心设计的路线也避免不了走回头路。雕塑通常都在底层，我们印象比较深的是《丘比特与普赛克》 （*Psyche Revived by Cupid's Kiss*）。爱与美之神维纳斯嫉妒极其美丽的公主普赛克，命令她的儿子丘比特（*Cupid*）去惩罚普赛克（让他朝着世界上最丑陋的男人射箭），但丘比特不小心被箭划伤并爱上了公主。
 
-![](Travel-Notes-of-Paris/卢浮宫内部.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%8D%A2%E6%B5%AE%E5%AE%AB%E5%86%85%E9%83%A8.jpg)
 
 最令人震撼的建筑莫过于德农馆里的大画廊（*Grande Galerie*），这条长长的画廊里汇聚了意大利文艺复兴鼎盛时期的旷世画作：从乔托开启透视法的萌芽，一直到拉斐尔和达·芬奇的巅峰之作。我们只能像无头苍蝇般寻找视频里的作品，其他作品根本欣赏不过来。其中我们找了很久的红厅（*Salles Rouges*），询问工作人员后才发现它们就潜藏在蒙娜丽莎画作背后。这里的墙面被刷成了深红色，专门陈列法国大尺寸油画，视觉冲击力极强。
 
@@ -82,63 +82,63 @@ updated: 2026-05-06
 + 法国浪漫主义代表作《自由引导人民》，描绘了 1830 年七月革命，自由女神高举三色旗领导民众。
 + 新古典主义名画《马拉之死》，表现了法国大革命时期激进派领袖马拉在浴缸中被刺杀后的圣洁化形象。
 
-![](Travel-Notes-of-Paris/法国馆1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%B3%95%E5%9B%BD%E9%A6%861.jpg)
 
-![](Travel-Notes-of-Paris/法国馆2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%B3%95%E5%9B%BD%E9%A6%862.jpg)
 
 我们没有看过瘾，跟随顾爷的[《卢浮宫全攻略（隐藏版）》](https://www.bilibili.com/video/BV1iQx5eREjT/)移步至黎塞留馆。《斯巴达克斯》（*Spartacus*）是法国国王查理十世出钱造的，描述了古罗马奴隶斯巴达克斯的反抗斗争，讽刺的是这个雕塑没完工国王就被推翻了，难道说群众从中受到了启发。黎塞留馆还珍藏了《汉谟拉比法典》真迹，居然是一块不起眼的黑色石柱。
 
-![](Travel-Notes-of-Paris/黎塞留馆.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E9%BB%8E%E5%A1%9E%E7%95%99%E9%A6%86.jpg)
 
 纪念品店价格高昂，特别是书籍、雨伞等国内寻常之物。我们买了 $5$€ 的《蒙娜丽莎》冰箱贴意思一下。励颖原计划在卢浮宫出口处（大金字塔底部）吃一家连锁面包店 *Paul*，可惜定位太飘没找到。走着走着来到一片很大的餐饮区域，如刘姥姥进大观园，挑来挑去买了 $4$€ 欧的巧克力华夫饼和 $2.7$€ 的肉桂卷，前者味道非常不错。
 
 出卢浮宫行至杜乐丽花园，沙地差评，池塘和绿椅子好评。意外看到有工作人员在给雕塑涂漆。
 
-![](Travel-Notes-of-Paris/杜乐丽花园.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%9D%9C%E4%B9%90%E4%B8%BD%E8%8A%B1%E5%9B%AD.jpg)
 
 橘园美术馆（*Musée de l'Orangerie*）就在杜乐丽花园（*Jardin des Tuileries*）的一侧，据说是为了在冬季保护杜乐丽花园里的橘子树而得名。由于提前购入了橘园和奥德的年卡，我俩享受了一波 SVIP 的待遇——穿过长长的闷热的现场购票队伍，在右侧的特殊通道等了五分钟就进去了。橘园以收藏莫奈（*Claude Monet*）的巨幅《睡莲》而闻名于世，据说这两个圆形的房间是莫奈生前亲自设计的，八组巨幅画作整齐地排列在墙上，利用自然天光照射。两个圆形对应 $\infty$ 的符号，给人一种无边无际之感，让游客置身于池塘、睡莲的光影流转之中。
 
-![](Travel-Notes-of-Paris/睡莲.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E7%9D%A1%E8%8E%B2.jpg)
 
-![](Travel-Notes-of-Paris/橘园内部.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%A9%98%E5%9B%AD%E5%86%85%E9%83%A8.jpg)
 
 参观橘园时我才意识到 **可以通过拍照上传来让大模型讲解** 画作的历史背景和艺术价值。可惜橘园大量印象派画作藏于负一楼，手机没有信号，只能硬着头皮欣赏了。我很喜欢一幅黑白壁画，其用黑白像素点复刻了一张历史照片，记录了橘园美术馆核心馆藏——约 $140$ 件的“让·瓦尔特与保罗·纪尧姆收藏”（*Jean Walter and Paul Guillaume Collection*）——最初在收藏家私人公寓里的陈列样貌。壁画里 cue 了塞尚（*Paul Cézanne*）、雷诺阿（*Auguste Renoir*）、毕加索（*Pablo Picasso*）、马蒂斯（*Henri Matisse*）等作品，很多实物就在身后的展厅里。
 
-![](Travel-Notes-of-Paris/黑白壁画.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E9%BB%91%E7%99%BD%E5%A3%81%E7%94%BB.jpg)
 
 年卡在纪念品店有九折优惠，除了经典必买的睡莲冰箱贴外，我选购了一本英法对照的橘园美术馆作品讲解。
 
 橘园美术馆隔壁是协和广场（*Place de la Concorde*），广场中心矗立了一座埃及方尖碑——卢克索方尖碑（*Luxor Obelisk*）。这座方尖碑原本是一对，如今只剩下另一座守卫在埃及卢克索神庙（*Luxor Temple*）的入口。事后查阅资料，这是 19 世纪时埃及总督穆罕默德·阿里作为礼物送给法国国王路易-菲利普一世的。广场对面看起来有一座很大的 LV 商场，事后发现是海军府（*Hôtel de la Marine*）在修缮时贴的 LV 巨幅广告。
 
-![](Travel-Notes-of-Paris/协和广场.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%8D%8F%E5%92%8C%E5%B9%BF%E5%9C%BA.jpg)
 
 下一个地点是加尼叶歌剧院（*Palais Garnier*），这是巴黎歌剧院里最经典的一座，《歌剧魅影》故事的发生地。路上看到一个很像希腊神庙的宏伟建筑，事后查阅是马德莱娜教堂（*Église de la Madeleine*）。途经超市时我们进去选购鲜奶，冷柜前信号很差没法拍照给大模型。盲选了一瓶蓝色鲜奶，结果是很淡的脱脂奶。
 
-![](Travel-Notes-of-Paris/教堂和歌剧院.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%95%99%E5%A0%82%E5%92%8C%E6%AD%8C%E5%89%A7%E9%99%A2.jpg)
 
 我们此前已调研清楚，当晚 $19:30$ 加尼叶歌剧院会演出《真理力量》（*Satyagraha*），正常票价格高昂且早就被订购一空，演出前两小时会出售视野被遮挡的 $10$€ 特价票。我们抵达时刚过 $16:30$，头几个进去排队。
 
 买完票后时间很充裕，正好逛一逛附近的老佛爷百货旗舰店（*Galeries Lafayette Haussmann*）。主馆有一座高达 $43$ 米的巨型彩色玻璃穹顶，每一层内圈都驻扎了一批奢侈品商家。我俩厚不起脸皮进去拍照，一层一层向上爬，终于在人群簇拥的地方找到了免费拍照点。有一座玻璃栈道探出头去，听说需要预约才能上去拍照。顶层一整层都是纪念品店（*L'Espace Souvenirs*），抱着退税的念头地逛了逛，发现同类物品的价格显著高于先前看过的店。爬上老佛爷天台后可以俯视巴黎市区，不过我俩已经在凯旋门吃过细糠了，老佛爷的顶层风光聊胜于无吧。
 
-![](Travel-Notes-of-Paris/老佛爷.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E8%80%81%E4%BD%9B%E7%88%B7.jpg)
 
 根据励颖的攻略，我们战略性放弃了老佛爷的家居美食分馆，转战附近的河马餐厅（*Hippopotamus*）。这是一家著名的牛排连锁店。我们买了份 $21.9$€ 的套餐，包括一份带绿豌豆的牛排、一份饮料和一份甜点。
 
-![](Travel-Notes-of-Paris/河马餐厅.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%B2%B3%E9%A9%AC%E9%A4%90%E5%8E%85.jpg)
 
 饭后我让励颖导航带路，一不小心带错了方向，等我拨乱反正带她到门口时已接近 $19:30$。门口的工作人员看完我们的票指了指上楼的方向，嘴里念了一句 Run!，当时我们还没有意识到事情的严重性。在歌剧院里绕了很久，最后二楼场馆门口的工作人员告诉我们，由于我们抵达超时，无法进入二楼原来的房间，必须临时去顶层（四楼）找个位置。《真理力量》总共分为三幕，每一幕用时约 $50$ 分钟，我们需要等第一幕结束后才可下来。就这样，我们在前两幕分别体验了两处位置：四楼后排位置视野遮挡严重，探出头去又容易恐高，加之梵语歌唱完全听不懂，我大部分时间都在睡觉；二楼被安排在高高的凳子上，视野好了很多，我的清醒时间有了质的飞跃= =。
 
-![](Travel-Notes-of-Paris/歌剧院换位置.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%AD%8C%E5%89%A7%E9%99%A2%E6%8D%A2%E4%BD%8D%E7%BD%AE.jpg)
 
-![](Travel-Notes-of-Paris/歌剧院里面.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%AD%8C%E5%89%A7%E9%99%A2%E9%87%8C%E9%9D%A2.jpg)
 
 第三幕前励颖终于撑不住她的高雅伪装了，我俩逛了逛内部富丽堂皇的大厅后扬长而去。
 
-![](Travel-Notes-of-Paris/歌剧院大厅.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%AD%8C%E5%89%A7%E9%99%A2%E5%A4%A7%E5%8E%85.jpg)
 
 晚上途经家乐福超市进行深入调研。我们挑了些薯片和拉面试吃，口味都一般。水果价格都很贵，奶就实惠很多。励颖吸取教训买了一瓶红色全脂奶（和白天的蓝色相对），我买到了最后一小杯 $1.9$€ 的鲜榨橙汁。
 
-![](Travel-Notes-of-Paris/解锁家乐福.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E8%A7%A3%E9%94%81%E5%AE%B6%E4%B9%90%E7%A6%8F.jpg)
 
 ### 第三天-塞纳河左岸
 
@@ -146,50 +146,50 @@ updated: 2026-05-06
 
 奥赛博物馆（*Musée d'Orsay*）坐落在塞纳河左岸，与卢浮宫、橘园美术馆隔河相望。我们进门后急着去找名画，咨询工作人员得知要先沿着长廊走到底才能上楼。中轴大厅里有一尊《自由照耀世界》（*La Liberté éclairant le monde*），也就是举世闻名的自由女神像的缩小青铜复刻版。长廊末端上楼的时候偶遇了罗丹（*Auguste Rodin*）的最著名的两件杰作：《思考者》（*Le Penseur*）和《地狱之门》（*La Porte de l'Enfer*）。
 
-![](Travel-Notes-of-Paris/奥赛2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A5%A5%E8%B5%9B2.jpg)
 
-![](Travel-Notes-of-Paris/奥赛1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A5%A5%E8%B5%9B1.jpg)
 
 转进五楼，可以看到标志性的巨大透明钟表盘。奥赛博物馆的前身是奥赛火车站（*Gare d'Orsay*），所以博物馆内保留了火车站时期巨大的镀金时钟。透过时钟表盘可以俯瞰塞纳河对岸的卢浮宫和蒙马特高地。
 
 馆藏的画作大大超出了我的预期，配合 Gemini 食用更佳。这里有延续印象派的画作，如《弹钢琴的少女》、《舞蹈课》、《蓝衣舞者》，以及莫奈其中一幅《撑阳伞的女人》。我特别注意到有一块新立的指示牌，牌上说 $2026$ 年是莫奈逝世 $100$ 周年，世界多地都有纪念活动。很遗憾的是，$2026.2.7 \sim 2026.5.24$ 期间，日本石桥美术馆（*Artizon Museum*）向奥赛博物馆借走了高达 $41/76$ 幅莫奈的画作用于举办莫奈大型特展，包括另外一幅《撑阳伞的女人》（总共有三幅传世，还有一幅在华盛顿国家美术馆）、多幅《睡莲》系列作品。
 
-![](Travel-Notes-of-Paris/奥赛名画1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A5%A5%E8%B5%9B%E5%90%8D%E7%94%BB1.jpg)
 
 写实作品有《刨地板的工人》和《巴蒂尼奥勒画室》，后印象派作品有梵高（*Van Gogh*）《正午休憩》和《奥维尔教堂》。据说《奥维尔教堂》是梵高生命最后阶段的作品，建筑的线条开始扭曲、甚至像是在律动。
 
-![](Travel-Notes-of-Paris/奥赛名画2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A5%A5%E8%B5%9B%E5%90%8D%E7%94%BB2.jpg)
 
 《罗纳河上的星夜》（*La Nuit étoilée, Arles*）是梵高的星空代表作之一，另一幅更著名的《星月夜》（*The Starry Night*）收藏于纽约现代艺术博物馆（*The Museum of Modern Art*）。《自画像》（*Portrait de l'artiste*）是梵高最著名的自画像之一，背景布满了像漩涡一样的波浪纹路，仿佛他脑海中不安的思绪在奔涌。
 
-![](Travel-Notes-of-Paris/星空和自画像.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E6%98%9F%E7%A9%BA%E5%92%8C%E8%87%AA%E7%94%BB%E5%83%8F.jpg)
 
 莫奈画的三幅《鲁昂大教堂》也很让人震撼。他在同一位置、不同时间观察同一座教堂，据说以下三幅分别代表：清晨，弥漫着蓝紫色雾气，光线还没散开；阴天，灰蒙蒙的，光线均匀洒下；正午，太阳直射，满眼金灿灿的。
 
-![](Travel-Notes-of-Paris/奥赛名画3.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A5%A5%E8%B5%9B%E5%90%8D%E7%94%BB3.jpg)
 
 午餐是励颖精选的 *Les Cocottes* 店。店内全是高脚座位，吧台背后全是葡萄酒，无不营造出一种高级感。价格果然有点小贵，我们点了 $37$€ 的牛排和 $29$€ 的墨鱼面。墨鱼面还是很有特色的，我俩吃得嘴唇发黑。
 
-![](Travel-Notes-of-Paris/铸铁锅午饭.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E9%93%B8%E9%93%81%E9%94%85%E5%8D%88%E9%A5%AD.jpg)
 
 饭后去巴黎圣母院（*Cathédrale Notre-Dame de Paris*）的路上，**我们经历了交通奇遇**。按照 Google Map 的指示去阿尔玛桥站（*Pont de l'Alma*）乘坐 RER C 线，预计三站抵达圣米歇尔-圣母院站（*Saint-Michel Notre-Dame*）。火车是双层的看着很高级，结果行至下一站荣军院站（*Invalides*）时突然停住了。我和励颖稍坐片刻后就下车了，一同下来的还有零星几个乘客。大家都不知道发生了什么，用蹩脚的英语相互交流着。眼看一个大叔和一个老太太重新上车，我俩也跟着上去了，结果大叔赶在关门前又下去了。当列车启动时我俩傻眼了，它竟然沿着**原来的轨道**（而不是对面的轨道）逆向行驶起来！坐回阿尔玛桥站后我们火速下车，接着针对是否要去对面站台乘车讨论了很久。硬着头皮逮了个乘客问了问，得知确实要去对面的方向乘车，我俩只能灰溜溜地再进出了一趟闸机。我们离得近坐地铁本来就不划算（巴黎地铁是固定票价 $1.5$€），励颖吐槽说这一来一去早就走到了。
 
 巴黎圣母院很难约，我们只在外围的广场上拍照打了卡。巴黎圣母院坐落在塞纳河上的西岱岛（*Île de la Cité*），由于这个岛占据了大半个塞纳河的宽度，上下岛的桥就十分不引人注意——来源于我昨晚游船看地图的经验。
 
-![](Travel-Notes-of-Paris/巴黎圣母院.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%B7%B4%E9%BB%8E%E5%9C%A3%E6%AF%8D%E9%99%A2.jpg)
 
 隔壁就是莎士比亚书店（*Shakespeare and Company*）。入口有点不起眼，要不是门口有队伍完全不会注意。这个名字有点误导性，我以为莎士比亚曾经在这里工作或阅读过，查阅资料后得知这里只是致敬莎士比亚，因为旧店和新店的开业时间分别是 $1919$ 年和 $1951$ 年，完全沾不上莎士比亚生活的 $16 \sim 17$ 世纪，真正经常来光顾的是海明威（旧店）和金斯堡（新店）。沿着队伍进店，店内非常拥挤，完全无暇细看书架上的书籍。书架从地板一直延伸到天花板，塞满了各种英文书籍。踩着吱呀作响的木质楼梯上二楼，可以看到各种读者的留言纸条。窗边放着一架旧钢琴，有个人在弹琴。寥寥的座位上都有人在看书，我们绕了一圈后就下楼离开了，走前带了张明信片。
 
-![](Travel-Notes-of-Paris/莎士比亚书店.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E8%8E%8E%E5%A3%AB%E6%AF%94%E4%BA%9A%E4%B9%A6%E5%BA%97.jpg)
 
 原计划下午去蒙马特高地，结合风大、时间紧等原因，改为留在莎士比亚书店旁边的拉丁区（*Quartier Latin*）。我们去品尝了网红的可丽饼店 *La Crème de Paris*，事实证明门口排了一段时间的队伍是值得的。我们选择了甜味可丽饼（*Sweet Crêpe*），具体是 $13$€ 的 *Light Cream, Red Fruits*。可丽饼用料很扎实，味道很甜（但不是此前品尝的巴黎面包的那种单纯甜腻）很好吃。还点了一杯 $6.5$€ 的肉桂味拿铁，咖啡鉴赏家励颖无特殊评价。
 
-![](Travel-Notes-of-Paris/可丽饼.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%8F%AF%E4%B8%BD%E9%A5%BC.jpg)
 
 整个拉丁区全是小吃店和纪念品店，非常好逛，可惜天有些下雨。励颖抠抠搜搜的，我念叨了半天、货比三家后，才肯拨款 $4$€ 给我，买了一个包含埃菲尔铁塔、凯旋门和巴黎圣母院的微型模型（结果箱子里运输的过程中把铁塔的顶部折断了）。我控好了时间提前量，六点前动身返回酒店提取行李，再坐机场地铁线去奥利机场。
 
 奥利机场（*Aéroport de Paris-Orly*）给我留下了非常好的印象：空间大，人少，效率高。作为巴黎第二大机场，它主要运营法国国内以及欧洲区内的航线。安检前意外发现了连锁店 Paul，算是圆了在卢浮宫没找到的执念。和杭州机场一样，安检工作人员再度检查了励颖的修眉刀，我开玩笑说我们可以去代言这个修眉刀了，能过全球的安检！特殊的是，未开封的瓶装可乐竟然能通过安检。安检前后各有一家 Relay，里面有售料理鼠王的迪士尼玩偶，巴黎限定就必须拿下了（虽然比市区卖得贵）。安检后也很舒服，有很多座位可以选坐，到处都设有插座，WIFI 很稳定正好用来同步上传近期的照片。我们的目的地是冰岛雷克雅未克，励颖担心抵达冰岛后气温有点低，我们就打开箱子武装了一番（把羽绒内胆和冲锋衣裤都从箱子里掏进包里待命），事实证明这个决策很对。
 
-![](Travel-Notes-of-Paris/奥利机场2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A5%A5%E5%88%A9%E6%9C%BA%E5%9C%BA2.jpg)
 
-![](Travel-Notes-of-Paris/奥利机场1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Paris/%E5%A5%A5%E5%88%A9%E6%9C%BA%E5%9C%BA1.jpg)

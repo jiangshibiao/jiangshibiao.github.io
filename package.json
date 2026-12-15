@@ -6,7 +6,10 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "r2:status": "node tools/r2.mjs status",
+    "r2:test": "node tools/r2.mjs test",
+    "r2:upload": "node tools/r2.mjs upload"
   },
   "hexo": {
     "version": "8.1.2"

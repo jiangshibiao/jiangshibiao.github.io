@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Probability-and-Statistics.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Probability-and-Statistics.jpg
 date: 2023-09-03 23:46:36
 description: 记录了我对概率论和数理统计的系统性学习。
 tags: [Digest, Probability]
@@ -10,7 +10,7 @@ updated: 2023-09-04
 
 本文将对概率论和数理统计的经典知识点做一个简要的总结和归纳。
 
-相关传送门：[线性代数复习](https://jiangshibiao.github.io/categories/Knowledge-Learning/)，[趣题摘记-概率和期望](https://jiangshibiao.github.io/Interesting-Problems-Probability/)。
+相关传送门：[线性代数复习](/Review-of-Linear-Algebra/)，[趣题摘记-概率和期望](/Interesting-Problems-Probability/)。
 
 ## 概率相关的定义
 

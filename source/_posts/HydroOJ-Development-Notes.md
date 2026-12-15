@@ -1,6 +1,6 @@
 ---
 categories: Dev
-cover: ../post_images/HydroOJ-Development-Notes.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/HydroOJ-Development-Notes.png
 date: 2025-09-16 00:18:39
 description: 记录了本前端小白艰苦的 HydroOJ 二次开发之路。
 tags: [Tutorial, Web]
@@ -603,9 +603,9 @@ document.getElementById('llm-assist-btn')?.addEventListener('click', async () =>
 
 效果图如下：
 
-![](HydroOJ-Development-Notes/ai助手-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/HydroOJ-Development-Notes/ai%E5%8A%A9%E6%89%8B-1.jpg)
 
-![](HydroOJ-Development-Notes/ai助手-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/HydroOJ-Development-Notes/ai%E5%8A%A9%E6%89%8B-2.jpg)
 
 ## AI 查错功能
 
@@ -702,6 +702,6 @@ document.getElementById('llm-debug-btn')?.addEventListener('click', async () => 
 
 效果图如下：
 
-![](HydroOJ-Development-Notes/ai查错-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/HydroOJ-Development-Notes/ai%E6%9F%A5%E9%94%99-1.jpg)
 
-![](HydroOJ-Development-Notes/ai查错-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/HydroOJ-Development-Notes/ai%E6%9F%A5%E9%94%99-2.jpg)

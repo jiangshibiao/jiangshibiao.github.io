@@ -55,7 +55,7 @@ MIPS指令
 ## 多周期
 
 多周期的步数
-![](Computer-Organization/3.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Organization/3.png)
 
 ALU 译码表
 
@@ -81,10 +81,10 @@ ALU 译码表
 | PCSource | 新 PC 被什么写 | PC+4 | branch | Jump       |               |
 
 多周期数据通路
-![](Computer-Organization/4.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Organization/4.png)
 
 多周期状态机控制信号表
-![](Computer-Organization/5.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Organization/5.png)
 
 ## 存储
 
@@ -122,6 +122,6 @@ Cache
     + 由 `valid bit` 和 `page number` 两部分组成。
     + 位宽是 `physical page number` 的位宽加一（注意要向上填充）
     + 如果 `valid bit = 0`，会产生 `page fault`。`
-  ![](Computer-Organization/1.png)
+  ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Organization/1.png)
   - TLB (Translation-lookaside Buffer)：
-    ![](Computer-Organization/2.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Organization/2.png)

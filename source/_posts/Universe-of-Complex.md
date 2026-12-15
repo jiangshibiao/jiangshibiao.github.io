@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/Universe-of-Complex.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Universe-of-Complex.jpg
 date: 2026-02-19 12:05:44
 description: 本文将围绕复数和复平面，介绍一些经典数学工具和算法。
 tags: [Review, Complex, Algorithm]
@@ -57,7 +57,7 @@ $$
 x(t)=c_1e^{i \omega t}+c_2e^{-i\omega t}, \omega=\sqrt{k/m} \quad (t \in \mathbb{R},x(t) \in \mathbb C)
 $$
 
-![](Universe-of-Complex/cos.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Universe-of-Complex/cos.jpg)
 
 从纯数学来说，常数 $(c_1,c_2)$ 可以取任意复数，即 $x(t)$ 可以带有虚部；但从物理世界出发，$x(t)$ 只在实数上有意义。有一个操作叫做取实部（记为 $\text{Re}\{x(t)\}$），即 $x(t)$ 复数值的实部投影能完全对应物理世界的位移。
 
@@ -98,7 +98,7 @@ s=\frac{-\mu \pm \sqrt{\mu^2-4mk}}{2m}
 $$
 考察 $s$ 落在复平面的位置。$\mu=0$ 时只落在实部为 $0$ 的虚轴上；当 $\mu$ 不断增大时，两个共轭的 $s$ 慢慢接近实轴。由于实部始终 $<0$，$e^{st}$ 会呈现出螺旋向内的运动，其实部会震荡趋向于 $0$，这被称为欠阻尼。
 
-![](Universe-of-Complex/addu.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Universe-of-Complex/addu.jpg)
 
 当 $\mu^2$ 增大到 $4mk$ 时达到临界阻尼状态，此时 $s_1=s_2$ 有重根。为了找到另一个线性无关的基底，运用参数变易法（*Variation of Parameters*）增设一个参数函数 $u(t)$，把 $x=u \cdot e^{st}$ 代入原方程得 $u(t)=c_1+c_2t$。
 
@@ -161,7 +161,7 @@ $$
 \end{aligned}
 $$
 
-![](Universe-of-Complex/splane.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Universe-of-Complex/splane.jpg)
 
 ### 拉普拉斯变换的重要性质
 
@@ -216,7 +216,7 @@ $$
 + **暂态响应**（*Transient State*）：极点 $(s_1, s_2)$ 是系统自身的固有根。因为存在阻尼（$\mu > 0$），这两个根的实部必然为负。随着时间 $t \to \infty$，$e^{s_1t}$ 和 $e^{s_2t}$ 都会指数级衰减至零。
 + **稳态响应**（*Steady State*）：极点 $(s_3, s_4) = \pm i\omega$ 是纯虚数根，它们对应于与外力节奏相匹配的、不衰减的余弦震荡。当暂态响应消失后，系统完全被外力“接管”，以频率 $\omega$ 进行持续的受迫振动。
 
-![](Universe-of-Complex/fcos.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Universe-of-Complex/fcos.jpg)
 
 如果系统处于几乎无阻尼（$\mu \to 0$）的理想状态，稳态的解析解可化简为：
 $$

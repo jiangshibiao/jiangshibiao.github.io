@@ -1,6 +1,6 @@
 ---
 categories: Algo
-cover: ../post_images/Algorithm-Designs-and-Analysis.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Algorithm-Designs-and-Analysis.jpg
 date: 2020-04-26 10:16:48
 description: 记录了我 2020.4-2020.6 在浙江大学上的《算法设计与分析》这门课的知识点。我会挑一些新奇有趣的、以前没见过的主题进行分享，可以把这篇文章和趣题摘记系列结合起来看。
 tags: [Course, Theory]
@@ -18,7 +18,7 @@ updated: 2023-07-27
 
 下面介绍一下 Post Correspondence Problem。给出一个 dominos 集合，每一个 domino 的上下部分各印有一个字符串，且可以翻转。现在要找一个有限的 domino 序列（每一种 domino 可以重复选），使得上下部分各自连成的字符串完全相同。左图展示了 $4$ 种 domino，右图是一个可行排列。
 
-![](Algorithm-Designs-and-Analysis/PCP.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Algorithm-Designs-and-Analysis/PCP.png)
 
 那么是否存在一种算法能判定一个 PCP 实例的解的存在性？答案是否定的。当字符集 $\ge 2$ 时，PCP 是一个 Undecidable Problem。PCP 甚至可以模拟图灵机的计算过程。
 
@@ -42,7 +42,7 @@ updated: 2023-07-27
 
 1.   首先将数字分成 $\lfloor N/2 \rfloor$ 个组两两比较。如果是奇数那就多出一个数字。设比较完的序列是 $b_i<a_i(i \in 1..N)$ ，以及可能存在单个 $b_{N/2+1}$
 2.   对于 $a$ 这 $N/2$ 个数调用一次小规模的 Merge-Insertion-Sort 使其有序。
-    ![](Algorithm-Designs-and-Analysis/Insertion-Merge-Sort.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Algorithm-Designs-and-Analysis/Insertion-Merge-Sort.png)
 3.   依次把 $b$ 序列插入到主链上。具体地，首先分别花 $2$ 步把 $b_3,b_2$ （通过二分）插入到 $(b_1,a_1,a_2)$ 的链上；然后花 $3$ 步把 $b_5,b_4$ 插入到链上；然后花 $4$ 步把 $b_{11}\sim b_6$ 插入到链上……
 
 现在我们来分析一下 Merge-Insertion-Sort 的具体步数。
@@ -118,7 +118,7 @@ Adversary 提供这样一种策略：使每次询问得到的结果尽量都是 
 
 定义四种状态 $\mathrm{(N,Win,Loss,Both)}$。其中所有数字都会经过 $\mathrm{N}$ 到 $\mathrm{W/L}$ 的转变，还有 $N-2$ 个数字会经过从 $\mathrm{W/L}$ 到 $\mathrm{B}$ 的转变，总信息量是 $2N-2$。我们希望询问者知道的信息量尽量得少，具体决策如图：
 
-![](Algorithm-Designs-and-Analysis/Find-max-and-min.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Algorithm-Designs-and-Analysis/Find-max-and-min.png)
 
 +   如果比较 $\mathrm{(N,N)}$，被迫让其获得 $2$ 信息量变成变成 $\mathrm{(W,L)}$
 +   如果比较 $\mathrm{(N,W)}$，持续让 $\mathrm{W}$ 赢，获得 $1$ 信息量变成 $\mathrm{(L,W)}$
@@ -232,7 +232,7 @@ $$
 
 **Ford-Fulkerson** 算法是最朴素的最大流算法：每次任意找一条增广路进行增广。值得注意的是，该算法可能永远也不会停止，下图就是一个例子。$r^2 = 1 - r, r=\frac{\sqrt 5 – 1}{2}\simeq 0.618$。更糟糕的是，该算法甚至没有收敛到最大流，因为 $1 + 2(r^1 + r^2+ r^3 + …)=3+2r<5$ 
 
-![](Algorithm-Designs-and-Analysis/Ford-Fulkerson.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Algorithm-Designs-and-Analysis/Ford-Fulkerson.png)
 
 **Edmonds-Karp Algorithm** 算法改进了上述过程。它先用 BFS 对点进行标号，每次选择最短的增广路。一条增广路上至少存在一条边 $e=(u,v)$ 满足它的流量等于本次新增的流量，我们称之为 critical edge（其实就是增广路上残余流量最少的那些边）。critical edge 会使边完全反向（不存在原方向的流量了），当它下一次又成为 critical edge 时，增广路的长度至少增加 $1$。每条边最多只会成为 critical edge $N$ 次，一共有 $M$ 条边，每次增广复杂度是 $O(M)$，所以总复杂度是 $O(NM^2)$
 
@@ -275,7 +275,7 @@ V 图是分析和处理平面图的一个有力的工具，而且他的定义也
 
 所谓 **V图**，就是把平面（无限或者有限）分割成若干个部分。初始时有 $N$ 个互不相同的点 $s_k$，每一个区域 $C_k$ 就是由所有到 $s_k$ 最近的点构成。这个定义比较拗口，我们来看个直观的例子。
 
-![](Algorithm-Designs-and-Analysis/V-Diagram.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Algorithm-Designs-and-Analysis/V-Diagram.png)
 
 结合左图的例子我们还能发现，每一段区域的边界都是一组 $(s_i,s_j)$ 的垂直平分线。如果我们在这些 $s$ 之间连上线，就可以得到右图这个形状。没错，它就是外围 $s_k$ 构成的凸包的三角剖分！
 
@@ -303,6 +303,6 @@ V 图是分析和处理平面图的一个有力的工具，而且他的定义也
 
 现在我们再来证明一个更紧的上界。如果把多边形（任意一个）三角形剖分后的边也连上去，我们可以用对偶证明，新图的顶点是可以三染色的。更厉害的是，如果我们在三染色的任意一种颜色处放置守卫，均能覆盖整个多边形！那么挑一种出现次数最少的颜色，我们可以得到 Art Gallery Problems 的上界：$\lfloor \frac{N}{3} \rfloor$。
 
-![](Algorithm-Designs-and-Analysis/art_museum.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Algorithm-Designs-and-Analysis/art_museum.png)
 
 事实上我们还能构造出达到这一上界的多边形，见右图。

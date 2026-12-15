@@ -1,6 +1,6 @@
 ---
 categories: CS
-cover: ../post_images/Guide-to-System-Architect.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Guide-to-System-Architect.jpg
 date: 2025-07-06 22:35:47
 description: 侥幸通过了全国计算机技术与软件专业技术资格考试（软考）的系统，这是我考前对综合知识和案例分析进行的知识整理（已经熟练的内容不做记录）。
 tags: [System, Database, Web, Review]
@@ -10,7 +10,7 @@ updated: 2025-07-06
 
 侥幸通过了全国计算机技术与软件专业技术资格考试（软考）的系统，这是我考前对综合知识和案例分析进行的知识整理（已经熟练的内容不做记录）。
 
-![](Guide-to-System-Architect/通过软考.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Guide-to-System-Architect/%E9%80%9A%E8%BF%87%E8%BD%AF%E8%80%83.jpg)
 
 ## 案例核心背诵点
 

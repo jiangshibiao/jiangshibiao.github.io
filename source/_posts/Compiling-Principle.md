@@ -1,6 +1,6 @@
 ---
 categories: CS
-cover: ../post_images/Compiling-Principle.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Compiling-Principle.png
 date: 2020-04-06 10:39:45
 description: 记录了我 2020.3-2020.6 在浙江大学上的《编译原理》这门课的知识点。
 tags: [Course, Compiling]
@@ -52,10 +52,10 @@ updated: 2021-09-05
 +   **Parse Tree** = concrete syntax trees 语法树
 +   Abstract Syntax Tree **AST** 抽象语法树
     +   用 leftmost-child right-sibling 优化存储 
-    ![](Compiling-Principle/Parse-Tree.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/Parse-Tree.png)
 +   **ambiguous grammar**: generates a string with two distinct parse trees.
     +   左上是 ambiguous grammar，对应下面两种 parse，右上是改进。
-    ![](Compiling-Principle/Ambiguity.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/Ambiguity.png)
 +   The dangling else problem 解决方法
     1.  添加一个非终结符（变成 *matched-stmt* 和 *unmatched-stmt*），会使 else 尽量早地匹配。
     2.  C 中要求加大括号。
@@ -102,11 +102,11 @@ updated: 2021-09-05
 +   $\mathrm{LR(0)}$ 的分析引擎
     +    一个 **状态** 包含所有可能的（解析当下输入的）产生式，产生式右边用圆点（`.`）表示解析到的位置。
     +    定义两个基本操作 **Closure(I)** 和 **Goto(I,X)**：
-        ![](Compiling-Principle/LR.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/LR.png)
     +    我们试图对所有可能的 **状态** 建立 DFA，边即为字符集（包含终结符和非终结符）。
     +    我们实时维护了一个**栈**，记录了从头解析到现在曾到过那些状态。每次转移时要不是读入一个 **终结字符** 跳到一个新状态（将这些信息压入栈），要不进行规约弹栈得到一个 **非终结字符**，同时依据这个非终结字符在 DFA 上跳到新的状态并压栈。
     +    根据 DFA 可以得到一张 $\mathrm{LR(0)}$ 的分析表。
-         ![](Compiling-Principle/LR0.png)
+         ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/LR0.png)
     +   如果一个状态某个时刻既可以移进当前字符、又可以规约（存在已经结束的产生式），就产生了 **冲突**。我们称这样的文法不是 $\mathrm{LR(0)}$ 文法。
 +   $\mathrm{SLR}$ 的分析引擎（Simple LR）
     +   为了解决上述的冲突问题，我们引入范围更大的 $\mathrm{SLR}$。它提出了一个简单而有效的方案。 
@@ -115,19 +115,19 @@ updated: 2021-09-05
     +   $\alpha \in Follow(A)$ 只是一个必要条件而非充分条件，$\mathrm{LR(1)}$ 试图找到更紧的规约条件。
     +   定义项目 $(A \to \alpha \cdot \beta,x)$ （$\alpha,\beta$ 是序列，$x$ 是终结符，称为搜索符）：目前序列 $\alpha$ 在栈顶，且输入序列的开头可以解析成 $\beta x$。**和 Follow 集合的思路类似**，但是非终结符不再共享同一个集合。
     +   一个状态依然对应了若干个项目，但闭包求法也变复杂了：
-        ![](Compiling-Principle/LR1.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/LR1.png)
     +   DFA 的构建、分析表的构建和 $\mathrm{LR(0)}$ 类似，但是移进字符等于产生式对应的搜索符才能规约。
-        ![](Compiling-Principle/LR1DFA.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/LR1DFA.png)
 +   $\mathrm{LALR(1)}$ 的分析引擎
     +   $\mathrm{LALR(1)}$ 的意思是超前查看（Look  Ahead）的 $\mathrm{LR(1)}$
     +   $\mathrm{LR(1)}$ 的表太大了不方便，$\mathrm{LALR(1)}$ 会把产生式和圆点完全一样的状态 **合并** 成同一个，对应的搜索符合并。这样状态减少很多，可能会导致冲突。
     +   以下是上面那个文法对应的 $\mathrm{LR(1)}$ 分析表和 $\mathrm{LALR(1)}$ 分析表的比较。
-        ![](Compiling-Principle/LALR1.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/LALR1.png)
     +   所有合理的程序设计语言都有一个 $\mathrm{LALR(1)}$ 文法。
 
 #### LL 和 LR 的关系总结
 
-![](Compiling-Principle/LL_LR.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/LL_LR.png)
 
 ## 语义分析 Semantic Analysis
 
@@ -208,7 +208,7 @@ updated: 2021-09-05
 +   注意有些函数可能会接受不同长度的参数。
     +   C 语言的策略是：将参数逆序放入 AR。这样我们总能用固定的 fp + offset 去访问每个参数。
 
-![](Compiling-Principle/AR.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/AR.png)
 
 +   在允许函数嵌套的语言（比如 Pascal）中
     +   增设 **Access(static) Link**：the defining environment of the procedure.
@@ -239,7 +239,7 @@ updated: 2021-09-05
 +   pass by value-result：传值进去，函数结束后再绑定回参数。
 +   pass by name：直接把参数的表达式传进去。
 
-![](Compiling-Principle/Parameter.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Compiling-Principle/Parameter.png)
 
 ## Code Generation 
 +   **Intermediate Representation**A data structure that represents the source program during translation. Intermediate code can be very high level.

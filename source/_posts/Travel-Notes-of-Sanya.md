@@ -1,6 +1,6 @@
 ---
 categories: Life
-cover: ../post_images/Travel-Notes-of-Sanya.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Sanya.jpg
 date: 2021-05-18 17:33:31
 description: 记录了 2021 五月初在三亚的旅程，算是毕业旅行吧！
 tags: [Log, Journeys]
@@ -12,7 +12,7 @@ updated: 2021-09-02
 
 我们都是第一次去海南，我就采用了 **景点为主、酒店为辅** 的旅游策略。自己 DIY 路线虽然累，却比无脑报旅游团有趣多了。在休息天和机票价格的限制下，我们把时间定在了 $5.8-5.14$，其中头尾两天主要是赶路。
 
-![](Travel-Notes-of-Sanya/plan.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/plan.png)
 
 酒店选择对三亚来说格外重要。经过搜索，三亚主要有四个湾区：三亚湾、大东海、亚龙湾、海棠湾。开发时间按顺序递增，消费水平按顺序递增；前三项的水质递增，而海棠湾主要是高端酒店群。因为海棠湾是给躺酒店的人准备的（~~因为海棠湾贵~~ ），我们决定在亚龙湾和三亚湾住宿。前者的高水质用来下海，后者可以感受热闹的气氛。
 
@@ -24,7 +24,7 @@ updated: 2021-09-02
 
 在各种 APP 里搜索后，归纳三亚的主要景点：**蜈支洲岛**、**南山度假区**、**分界洲岛**、**呀诺达热带雨林**、**三亚湾**（椰梦长廊、天涯海角）、**鹿回头风景区**、**南湾猴岛**、**热带天堂森林公园**、**大东海**（海月广场）、**亚龙湾**（水世界，玫瑰谷）、**西岛**。南山的风评很高，可惜全是佛教相关的经典，我们就跳过了；蜈支洲岛、西岛、分界洲岛都是岛屿，岛上活动相似，于是我们决定只玩距离适中、名气最响的蜈支洲；呀诺达的距离有点远，就用热带森林公园代替；网红景点椰梦长廊和天涯海角似乎没什么实际内容，就跳过了；鹿回头景区感觉不错，还可以看日出。
 
-![](Travel-Notes-of-Sanya/place.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/place.png)
 
 三亚的美食我们没太关注，到了再研究嘛。第一海鲜市场和奥特莱斯壹号小镇这两个地方比较火。
 
@@ -44,13 +44,13 @@ updated: 2021-09-02
 
 我们先从机场赶去亚龙湾的喜来登酒店。$1100+$ 的房间果然高级，宽敞的床，面料好的浴袍，大大的浴缸。阳台上就能看到海，不过我们这个价位也只能远远地眺望到。~~其实也没花多少时间看海，这海景房真亏~~。
 
-![](Travel-Notes-of-Sanya/sea-house.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/sea-house.jpg)
 
 游泳前的准备工作真令人头疼：换泳装、披浴袍、吹泳圈，还要被抓着涂防晒霜、涂喷雾。我们楼下是个儿童泳池，本想让励颖先去熟悉下水性，但这丫头就是逞强不肯去。在喜来登的“树林”里绕了好大一圈才找到成人泳池。
 
 偌大的游泳池没什么人，立即开始给励颖的游泳特训。经过一番折腾，我发现励颖的腿似乎不太能主动拍出水面，还是只能趴在泳圈上漂浮着。耳边响起我妈的话“只要多喝几口水就能学会游泳了”，我却舍不得凶起来。
 
-![](Travel-Notes-of-Sanya/swimming-pool.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/swimming-pool.jpg)
 
 脖子和腿上防晒没涂到位，很快就起了色差。自我安慰：要是来三亚没变黑就白来了。
 
@@ -72,15 +72,15 @@ updated: 2021-09-02
 
 由于没玩额外的项目，我们很快逛完了整个森林公园，并在一个开阔的地方拍了很多照片。
 
-![](Travel-Notes-of-Sanya/forest.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/forest.jpg)
 
-![](Travel-Notes-of-Sanya/touch.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/touch.jpg)
 
 现在回想起来，还是蛮想去玻璃栈道上挑战一下自我，顺便打卡一下网红的拍照地点。
 
 晚上来到传说中的奥特莱斯壹号小镇的林姐海鲜。这里是当中一个海鲜市场，周围一圈加工店。海鲜种类多，贵也特别贵。选了两只不大的青蟹 $200+$，选了四只很大的（其实已经是市场里比较小的品种了）皮皮虾 $200+$，加上扇贝、椰子饭和加工费总共 $617$ ，太可怕了！有一说一椒盐皮皮虾是真的好吃，比以前吃过的肉多多了。
 
-![](Travel-Notes-of-Sanya/food.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/food.jpg)
 
 ## 蜈支洲岛 5.11
 
@@ -90,9 +90,9 @@ updated: 2021-09-02
 
 蜈支洲岛的海水真是清澈，所谓“一望见底”。环境好是真的，阳光猛也是真的。在暴晒的日光下干什么事都没精打采的。上岛后，我们找游玩项目找得气急败坏，后来甚至在一片树林里躺倒以躲避炎热的太阳。
 
-![](Travel-Notes-of-Sanya/island.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/island.jpg)
 
-![](Travel-Notes-of-Sanya/sea.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/sea.jpg)
 
 蜈支洲岛的水上项目特别贵。最火的摩托艇 $200$，大小飞鱼 $210$，彩虹拖伞 $350$……这完全不在我的消费水平内。水上活动的套餐一共有两个：一个是“海上动感套餐”，$640$，包括动感飞艇、摩托艇、彩虹拖伞、飞鱼、香蕉船和平台海钓，这也是绝大部分人会选择的游玩套餐；还有一个是“海岛休闲套餐”，$330$，包括半潜观光船、欢乐海滩、平台海钓和帆船。对前者蠢蠢欲动，但是一想到我连海盗船都受不了，很担心浪费钱；励颖也不愿意一个人玩动感套餐，最后还是迁就我，玩了两个休闲套餐。哎，到底谁是男孩子谁是女孩子呢！
 
@@ -100,19 +100,19 @@ updated: 2021-09-02
 
 半潜观光船能看到很多很多鱼，不过常见的鱼儿只有三个品种，其他鱼需要极好的眼力和耐心去寻找。
 
-![](Travel-Notes-of-Sanya/fish.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/fish.jpg)
 
 欢乐海滩的水域里有三种交通工具（双人电动船、双人水上自行车、皮划艇），我们轮流玩了个遍。电动船有两个前中后的按钮表示左右轮的驱动，比如左前右后表示大幅左转。有些水域会比较浅，所以我开着开着就会在一块石板上搁浅，动不了还挺慌的；期间还撞过围栏，生怕撞坏了船被索赔。自行车的驱动原理类似，每个人代表左右的驱动，可以向前踏、不动和向后踏。皮划艇比较累，让我想起来小时候去外婆家划的船。励颖坐在船头划得很积极，我就在船尾学她的姿势装样子。一个侧翻水就会漫进来。sigh，果然只有这种休闲活动才适合我吗？
 
-![](Travel-Notes-of-Sanya/beach.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/beach.jpg)
 
 帆船还蛮神奇的。看着就这么一张帆，顺风的时候划得挺快的。就是靠岸时需要人力拉，很容易搁浅。
 
-![](Travel-Notes-of-Sanya/ship.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/ship.jpg)
 
 我们没有买环岛游览的车票，玩了几个项目就迟了。没有环岛和住岛感觉有点遗憾，以后要冬天来。
 
-![](Travel-Notes-of-Sanya/water.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/water.jpg)
 
 从蜈支洲离岛是傍晚，去附近的三亚国际免税城（中免）逛了逛。励颖：小菠萝真好吃，一口一个。
 
@@ -146,13 +146,13 @@ updated: 2021-09-02
 
 励颖的感受也十分不错，那么我郑重宣布：**恭喜她在学会游泳之前先学会了潜水**！
 
-![](Travel-Notes-of-Sanya/dive.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/dive.jpg)
 
 没带泳衣和毛巾真是失策，脱下潜水服后得湿漉漉地穿着原来的外衣= =。简单地吃了个午饭，进行了复杂的防晒准备，然后去体验摩托艇和香蕉船。强行安慰自己：来都来了总要体验一下刺激的项目，大不了晕吐。
 
 摩托艇的后座上会坐一个教练。我：师傅我胆很小，等会还是你帮我开吧，开得稳一点；教练：没问题。刚开艇就来了个浪头，我没准备好瞬间喝了一大灌水，眼睛也咸的睁不开……不过真正在水面上滑翔的时候我一点都不晕，甚至还来了兴奋感。教练大概是发现了我的感受，在远海处就让我自己来开。我每次先是动力拉满，感觉前方有岛或者船时急停，太爽了！回程时教练继续掌舵，给我整了几个刺激的漂移。
 
-![](Travel-Notes-of-Sanya/drive.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/drive.jpg)
 
 听说励颖没能自己开摩托艇，可惜了。香蕉船的玩法更可怕，拖在一个摩托艇后面漂浮，颠簸和漂移都会更剧烈。我们和一对情侣搭档，事实证明坐在后面反而更安全，因为激起的水花基本都被前面的女孩子们挡住啦哈哈。
 
@@ -164,15 +164,15 @@ updated: 2021-09-02
 
 早上悠悠醒转，继续励颖的游泳特训。说来也怪，明明已经可以潜在水里往前游了，可自由泳时身子就是浮不起来（主要是腿浮不起来）。忙活了一上午她还是没搞懂，我不禁喟然长叹：小笨蛋三亚学不会游泳嘞。
 
-![](Travel-Notes-of-Sanya/swim.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/swim.png)
 
 下午在床上瘫了会，然后动身去大东海的鹿回头景区。一路上我还担心赶不上日落，没想到三亚的白昼到晚上七点才结束。坐电瓶车上山，我们在一个平台上挤出了一个位置，拍了半小时的日落~
 
-![](Travel-Notes-of-Sanya/full-screen.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/full-screen.jpg)
 
-![](Travel-Notes-of-Sanya/sunset.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/sunset.jpg)
 
-![](Travel-Notes-of-Sanya/pinch.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/pinch.jpg)
 
 攻略说有野猴出没，励颖可谓心痒难搔；我想拉着她在里面的树林里散步她却一点也不敢：是叶公本人了哈哈。
 
@@ -180,7 +180,7 @@ updated: 2021-09-02
 
 晚上赶到大名鼎鼎的第一市场。在一条街上全是海鲜店，每家店都有独立的海鲜池。上次已经吃过 **林姐** 了，这次就选了同样有名的 **小胡子**。直接在美团上整了个 $386$ 的龙虾套餐（加了龙虾就要贵一百多，临走前整个大的），包括一只大龙虾、三只香辣蟹、基围虾、芒果螺、黑口螺、扇贝、生蚝、蔬菜和椰子饭。店员随机打捞池子，海鲜品质看起来都还不错。小插曲：发现椰子饭里有一只小虫子，换了一份。菜的分量很足，最后还打包了三个菜。
 
-![](Travel-Notes-of-Sanya/dinner.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/dinner.jpg)
 
 吃饱喝足后，在特产店买了一堆芒果干和椰子粉。CoCo 的雨后青提真好喝！
 
@@ -188,6 +188,6 @@ updated: 2021-09-02
 
 上午进行了最后一波游泳。意料之中，励颖还是死抱着泳圈不肯学自由泳。不知道这个夏天还有机会不= =。
 
-![](Travel-Notes-of-Sanya/road.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Travel-Notes-of-Sanya/road.jpg)
 
 该死的航班又延误嘞！十二点起飞的飞机拖到了三点。三亚再见~

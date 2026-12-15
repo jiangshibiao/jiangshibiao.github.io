@@ -1,0 +1,348 @@
+# 旅行足迹地图配置文件（精确到 国家名 · 城市名，修改后刷新本地预览自动生效）
+# 新增城市只需按格式追加一项即可，地图光点与下方城市卡片会自动同步生成。
+
+places:
+  - country: "捷克"
+    city: "布拉格"
+    region: europe
+    date: "2026.10"
+    photos: 44
+    lat: 50.0755
+    lng: 14.4378
+    url: "/Travel-Notes-of-Prague/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-01.jpg
+    desc: "伏尔塔瓦河畔的红顶之城，查理大桥夜色与圣维特大教堂。"
+  - country: "克罗地亚"
+    city: "斯普利特"
+    region: europe
+    date: "2026.10"
+    photos: 54
+    lat: 43.5081
+    lng: 16.4402
+    url: "/Travel-Notes-of-Split/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-02.jpg
+    desc: "戴克里先宫千年石墙、里瓦棕榈长廊与出海跳岛探访比舍沃蓝洞、赫瓦尔岛。"
+  - country: "克罗地亚"
+    city: "杜布罗夫尼克"
+    region: europe
+    date: "2026.09"
+    photos: 41
+    lat: 42.6507
+    lng: 18.0944
+    url: "/Travel-Notes-of-Dubrovnik/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-04.jpg
+    desc: "亚得里亚海明珠，《权力的游戏》君临城海岸古城墙。"
+  - country: "奥地利"
+    city: "维也纳"
+    region: europe
+    date: "2026.09"
+    photos: 39
+    lat: 48.2082
+    lng: 16.3738
+    url: "/Travel-Notes-of-Vienna/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-05.jpg
+    desc: "圣斯蒂芬大教堂、奥地利国家图书馆、艺术史博物馆与美景宫。"
+  - country: "意大利"
+    city: "威尼斯"
+    region: europe
+    date: "2026.04"
+    photos: 13
+    lat: 45.4408
+    lng: 12.3155
+    url: "/Travel-Notes-of-Italy/#威尼斯"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-06.jpg
+    desc: "圣马可广场、叹息桥、沉船书店与贡多拉摇曳的水城运河。"
+  - country: "意大利"
+    city: "佛罗伦萨"
+    region: europe
+    date: "2026.04"
+    photos: 38
+    lat: 43.7696
+    lng: 11.2558
+    url: "/Travel-Notes-of-Italy/#佛罗伦萨-第一天"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-07.jpg
+    desc: "圣母百花大教堂、乌菲兹美术馆、大卫雕塑与米开朗基罗广场日落。"
+  - country: "意大利"
+    city: "罗马"
+    region: europe
+    date: "2026.04"
+    photos: 35
+    lat: 41.9028
+    lng: 12.4964
+    url: "/Travel-Notes-of-Italy/#罗马第一天"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-08.jpg
+    desc: "罗马斗兽场、古罗马广场、万神殿、特雷维喷泉与圣天使堡暮色。"
+  - country: "梵蒂冈"
+    city: "梵蒂冈城"
+    region: europe
+    date: "2026.04"
+    photos: 24
+    lat: 41.904
+    lng: 12.445
+    url: "/Travel-Notes-of-Italy/#罗马第三天"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-09.jpg
+    desc: "登顶圣彼得大教堂穹顶，沉浸梵蒂冈博物馆与西斯廷《创世纪》。"
+  - country: "冰岛"
+    city: "雷克雅未克"
+    region: europe
+    date: "2025.04"
+    photos: 24
+    lat: 64.1466
+    lng: -21.9426
+    url: "/Travel-Notes-of-Iceland/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-10.jpg
+    desc: "世界最北首都，彩虹街、大教堂、蓝湖地热温泉与璀璨极光。"
+  - country: "冰岛"
+    city: "维克镇 · 南岸"
+    region: europe
+    date: "2025.04"
+    photos: 36
+    lat: 63.4186
+    lng: -19.006
+    url: "/Travel-Notes-of-Iceland/#4-13-4-14-南岸两日团"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-11.jpg
+    desc: "斯科加瀑布、维克黑沙滩、瓦特纳蓝冰洞与钻石沙滩浮冰。"
+  - country: "冰岛"
+    city: "斯奈山半岛"
+    region: europe
+    date: "2025.04"
+    photos: 22
+    lat: 64.8667
+    lng: -23.7
+    url: "/Travel-Notes-of-Iceland/#4-16-斯奈山半岛"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-12.jpg
+    desc: "冰岛缩影斯奈山，布迪尔黑教堂、海蚀拱桥与大西洋狂风海岸。"
+  - country: "法国"
+    city: "巴黎"
+    region: europe
+    date: "2025.04"
+    photos: 41
+    lat: 48.8566
+    lng: 2.3522
+    url: "/Travel-Notes-of-Paris/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-13.jpg
+    desc: "埃菲尔铁塔夜景、卢浮宫、奥赛与橘园《睡莲》艺术盛宴。"
+  - country: "马尔代夫"
+    city: "马累 · 莉莉岛"
+    region: asia
+    date: "2024.09"
+    photos: 56
+    lat: 3.65
+    lng: 72.95
+    url: "/Travel-Notes-of-Maldives/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-14.jpg
+    desc: "水上飞机俯瞰环礁、蒂芙尼蓝海上水屋、浮潜与日落海钓。"
+  - country: "日本"
+    city: "东京"
+    region: asia
+    date: "2024.05"
+    photos: 28
+    lat: 35.6762
+    lng: 139.6503
+    url: "/Travel-Notes-of-Japan/#Day1"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-15.jpg
+    desc: "涩谷街头、浅草寺雷门、秋叶原二次元圣地与桌游探店。"
+  - country: "日本"
+    city: "河口湖 · 富士山"
+    region: asia
+    date: "2024.05"
+    photos: 12
+    lat: 35.5171
+    lng: 138.7518
+    url: "/Travel-Notes-of-Japan/#Day3"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-16.jpg
+    desc: "环河口湖骑行、大石公园与富士山倒影绝美同框。"
+  - country: "日本"
+    city: "京都"
+    region: asia
+    date: "2024.05"
+    photos: 16
+    lat: 35.0116
+    lng: 135.7681
+    url: "/Travel-Notes-of-Japan/#day4"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-17.jpg
+    desc: "伏见稻荷千本鸟居、清水寺、二三年坂与鸭川花见小路。"
+  - country: "日本"
+    city: "大阪"
+    region: asia
+    date: "2024.05"
+    photos: 12
+    lat: 34.6937
+    lng: 135.5023
+    url: "/Travel-Notes-of-Japan/#Day5"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-18.jpg
+    desc: "道顿堀美食霓虹、心斋桥与宝可梦/任天堂旗舰店打卡。"
+  - country: "中国"
+    city: "广州"
+    province: "广东"
+    region: china
+    date: "2026.06"
+    photos: 46
+    lat: 23.1291
+    lng: 113.2644
+    url: "/Travel-Notes-of-Guangzhou/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-19.jpg
+    desc: "陈家祠岭南砖雕、北京路骑楼、早茶与长隆野生动物园。"
+  - country: "中国"
+    city: "成都"
+    province: "四川"
+    region: china
+    date: "2025.10"
+    photos: 19
+    lat: 30.5728
+    lng: 104.0668
+    url: "/Travel-Notes-of-Chengdu/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-20.jpg
+    desc: "宽窄巷子、春熙路夜景、大熊猫基地与震撼的三星堆青铜文明。"
+  - country: "中国"
+    city: "扬州"
+    province: "江苏"
+    region: china
+    date: "2025.09"
+    photos: 19
+    lat: 32.3942
+    lng: 119.4129
+    url: "/Travel-Notes-of-Yangzhou/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-21.jpg
+    desc: "中国大运河博物馆、东关古街、瘦西湖园林与淮扬早茶。"
+  - country: "中国"
+    city: "景德镇"
+    province: "江西"
+    region: china
+    date: "2025.08"
+    photos: 14
+    lat: 29.2688
+    lng: 117.1784
+    url: "/Travel-Notes-of-Jingdezhen/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-22.jpg
+    desc: "中国陶瓷博物馆、陶溪川夜景与雕塑瓷厂手作淘宝。"
+  - country: "中国"
+    city: "长沙"
+    province: "湖南"
+    region: china
+    date: "2025.06"
+    photos: 19
+    lat: 28.2282
+    lng: 112.9388
+    url: "/Travel-Notes-of-Changsha/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-23.jpg
+    desc: "湖南博物院、杜甫江阁、橘子洲头与千年岳麓书院。"
+  - country: "中国"
+    city: "威海"
+    province: "山东"
+    region: china
+    date: "2025.05"
+    photos: 13
+    lat: 37.5131
+    lng: 122.1204
+    url: "/Travel-Notes-of-Yantai/#5-4-抵达威海"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-24.jpg
+    desc: "火炬八街通海坡道、刘公岛出海海钓与错峰赶海。"
+  - country: "中国"
+    city: "烟台"
+    province: "山东"
+    region: china
+    date: "2025.05"
+    photos: 14
+    lat: 37.4638
+    lng: 121.4479
+    url: "/Travel-Notes-of-Yantai/#5-5-养马岛"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-25.jpg
+    desc: "养马岛果冻玻璃海、欧式渔人码头与朝阳街历史街区。"
+  - country: "中国"
+    city: "黄山"
+    province: "安徽"
+    region: china
+    date: "2025.04"
+    photos: 29
+    lat: 30.1375
+    lng: 118.1667
+    url: "/Travel-Notes-of-Huangshan/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-26.jpg
+    desc: "玉屏索道、奇松怪石迎客松、光明顶云海与水墨徽州宏村南湖画桥。"
+  - country: "中国"
+    city: "厦门"
+    province: "福建"
+    region: china
+    date: "2025.03"
+    photos: 33
+    lat: 24.4798
+    lng: 118.0894
+    url: "/Travel-Notes-of-Xiamen/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-28.jpg
+    desc: "鼓浪屿日光岩全景、沙坡尾夜景、双子塔与海上地铁一号线。"
+  - country: "中国"
+    city: "大理"
+    province: "云南"
+    region: china
+    date: "2024.12"
+    photos: 16
+    lat: 25.6065
+    lng: 100.2676
+    url: "/Travel-Notes-of-Yunnan/#大理·环洱海"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-29.jpg
+    desc: "环洱海生态廊道骑行、喜洲古镇麦田与苍山脚下大理古城。"
+  - country: "中国"
+    city: "丽江"
+    province: "云南"
+    region: china
+    date: "2024.12"
+    photos: 28
+    lat: 26.8721
+    lng: 100.2299
+    url: "/Travel-Notes-of-Yunnan/#丽江·玉龙雪山"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-30.jpg
+    desc: "玉龙雪山日照金山、云杉坪、蓝月谷瀑布与白沙古镇。"
+  - country: "中国"
+    city: "上海"
+    region: china
+    date: "2024.03"
+    photos: 27
+    lat: 31.2304
+    lng: 121.4737
+    url: "/Travel-Notes-of-Shanghai/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-31.jpg
+    desc: "外滩万国建筑与陆家嘴天际线夜色，初次打卡上海迪士尼。"
+  - country: "中国"
+    city: "香港"
+    region: china
+    date: "2024.01"
+    photos: 33
+    lat: 22.3193
+    lng: 114.1694
+    url: "/Travel-Notes-of-Hong-Kong/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-32.jpg
+    desc: "太平山顶俯瞰维多利亚港、中环叮叮车与尖沙咀烟火茶餐厅。"
+  - country: "中国"
+    city: "武汉"
+    province: "湖北"
+    region: china
+    date: "2023.08"
+    photos: 22
+    lat: 30.5928
+    lng: 114.3055
+    url: "/Travel-Notes-of-Wuhan/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-33.jpg
+    desc: "长江轮渡、江汉路夜景、湖北省博越王勾践剑与地道过早。"
+  - country: "中国"
+    city: "横店"
+    province: "浙江"
+    region: china
+    date: "2021.09"
+    photos: 18
+    lat: 29.1525
+    lng: 120.3081
+    url: "/Travel-Notes-of-Hengdian/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-34.jpg
+    desc: "明清宫苑、秦王宫与清明上河图的影视穿越之旅。"
+  - country: "中国"
+    city: "三亚"
+    province: "海南"
+    region: china
+    date: "2021.05"
+    photos: 21
+    lat: 18.2528
+    lng: 109.5119
+    url: "/Travel-Notes-of-Sanya/"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-35.jpg
+    desc: "亚龙湾潜水、蜈支洲岛玻璃海与热带椰风毕业旅行。"

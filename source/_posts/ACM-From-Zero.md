@@ -1,6 +1,6 @@
 ---
 categories: Algo
-cover: ../post_images/Selected-Problems-from-ACM-ICPC.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Selected-Problems-from-ACM-ICPC.png
 date: 2021-09-17 22:54:21
 description: OI/ICPC 知识图和难度分级。
 tags: [Digest, OI/ICPC, Competition]
@@ -18,4 +18,4 @@ updated: 2021-10-10
 
 **希望每一个有梦想的人都能有前进的方向**。
 
-![](ACM-From-Zero/acm.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/ACM-From-Zero/acm.png)

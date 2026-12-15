@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Multi-Party-ECDSA-Threshold-Signatures.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Multi-Party-ECDSA-Threshold-Signatures.png
 date: 2025-07-14 23:53:32
 description: 本篇文章试图入坑多方计算，缓更。
 tags: [Digest, Cryptography]
@@ -97,7 +97,7 @@ VSS 协议中不依赖 Dealer 的密钥分享算法被称为分布式密钥生�
 
 目标：乘法到加法的转换协议。假设 Alice 和 Bob 各自有个秘密值 $a \in \mathbb{Z}_q,b \in \mathbb{Z}_q$，MtA 能在不泄露各自秘密的情况下，让他们各自得到 $\alpha \in \mathbb{Z}_q,\beta \in \mathbb{Z}_q$ 使得 $ab=\alpha+\beta \mod q$。
 
-MtA 通常使用 Paillier 工具，其具有同态加的特性，详见 [《密码学导论》](https://jiangshibiao.github.io/Introduction-to-Cryptography/)。
+MtA 通常使用 Paillier 工具，其具有同态加的特性，详见 [《密码学导论》](/Introduction-to-Cryptography/)。
 
 ## ECDSA 多方签名原理
 
@@ -206,7 +206,7 @@ log：$(\mathbb{G}_q, g, N_0, C, X)$，证明 $\exist x \in \pm 2^l$ 使得 $C=P
 
 这篇论文的形成有一段佳话：Rosario Gennaro 和 Steven Goldfeder 在 CCS 2020 提出了 GG20，而 Ran Canetti、Nikolaos Makriyannis、Udi Peled 同样在 CCS2020 提出了 CMP20；双方在 2021 年合作提出了 CGCMP，里面提供了具有 trade-off 的两个签名方法；双方在 2024 年更新了 CGCMP，统一了签名方法。
 
-![](Multi-Party-ECDSA-Threshold-Signatures/cmp.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Multi-Party-ECDSA-Threshold-Signatures/cmp.jpg)
 
 | 标题                                                         | 备注                 |
 | ------------------------------------------------------------ | -------------------- |

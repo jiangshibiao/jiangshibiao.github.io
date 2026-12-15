@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/DNN-Driven-Streaming.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/DNN-Driven-Streaming.png
 description: 记录了我 2020.7-2020.8 在芝加哥大学暑研时，对 Server-Driven Video Streaming for Deep Learning Inference 的论文解读。
 date: 2020-07-23 15:41:30
 tags: [Review, Video, Machine Learning]
@@ -19,7 +19,7 @@ This is the reading notes for ***Server-Driven Video Streaming for Deep Learning
 
 Note:  By deriving feedback directly from the server-side DNN, it sends high-quality content only in the **minimal** set of relevant regions **necessary** for high inference accuracy.
 
-![](DNN-Driven-Streaming/Comparison.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/DNN-Driven-Streaming/Comparison.png)
 
 #### Performance metrics
 

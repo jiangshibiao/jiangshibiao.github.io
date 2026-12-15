@@ -14,15 +14,13 @@ nav:
   logo:
   display_title: true
   # Whether to fix navigation bar
-  fixed: false
+  fixed: true
 
 menu:
   Home: / || fas fa-home
-  Archives: /archives/ || fas fa-archive
-  Tags: /tags/ || fas fa-tags
-  Categories: /categories/ || fas fa-folder-open
-  Link: /friendlink/ || fas fa-link
-  About: /about/ || fas fa-heart
+  Explore: /explore/ || fas fa-compass
+  Footprint: /footprint/ || fas fa-globe-asia
+  About: /about/ || fas fa-user
 
 # --------------------------------------
 # Code Blocks Settings
@@ -30,10 +28,10 @@ menu:
 
 code_blocks:
   # Code block theme: darker / pale night / light / ocean / false
-  theme: light
-  macStyle: false
+  theme: pale night
+  macStyle: true
   # Code block height limit (unit: px)
-  height_limit: false
+  height_limit: 420
   word_wrap: false
 
   # Toolbar
@@ -41,7 +39,7 @@ code_blocks:
   language: true
   # true: shrink the code blocks | false: expand the code blocks | none: expand code blocks and hide the button
   shrink: false
-  fullpage: false
+  fullpage: true
 
 # Social media links
 # Formal:
@@ -55,20 +53,20 @@ social:
 # Image Settings
 # --------------------------------------
 
-favicon: /images/mylogo.jpg
+favicon: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/mylogo.jpg
 
 avatar:
-  img: /images/avatar.jpg
+  img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/avatar.jpg
   effect: false
 
 # Disable all banner images
 disable_top_img: false
 
 # If the banner of page not setting, it will show the default_top_img
-default_top_img: /images/home.jpg
+default_top_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home.jpg
 
 # The banner image of index page
-index_img: /images/home.jpg
+index_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home.jpg
 
 # The banner image of archive page
 archive_img:
@@ -102,7 +100,7 @@ cover:
   aside_enable: true
   archives_enable: true
   # When cover is not set, the default cover is displayed
-  default_cover: /images/cover.jpg
+  default_cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
 
 # Replace Broken Images
 error_img:
@@ -164,8 +162,10 @@ subtitle:
   # 3 - jinrishici.com
   source: false
   # If you close the typewriter effect, the subtitle will only show the first line of sub
-  sub: 
-    - "use my blog to describe the world"
+  sub:
+    - "Use my blog to describe the world."
+    - "代码、算法、旅途与桌游的长期主义记录"
+    - "Code deeply, travel widely, play thoughtfully."
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -211,10 +211,10 @@ post_copyright:
 reward:
   enable: true
   QR_code:
-     - img: /images/wechatpay.png
+     - img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/wechatpay.png
     #   link:
        text: wechat
-     - img: /images/alipay.png
+     - img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/alipay.png
     #   link:
        text: alipay
 
@@ -348,7 +348,7 @@ aside:
     # Time difference between publish date and now
     # Formal: Month/Day/Year Time or Year/Month/Day Time
     # Leave it empty if you don't enable this feature
-    runtime_date:
+    runtime_date: 2019/01/01
 
 # --------------------------------------
 # Bottom right button
@@ -389,7 +389,7 @@ darkmode:
   end:
 
 # Show scroll percent in scroll-to-top button
-rightside_scroll_percent: false
+rightside_scroll_percent: true
 
 # Don't modify the following settings unless you know how they work
 # Choose: readmode,translate,darkmode,hideAside,toc,chat,comment
@@ -409,9 +409,9 @@ anchor:
   # When you scroll, the URL will update according to header id.
   auto_update: false
   # Click the headline to scroll and update the anchor
-  click_to_scroll: false
+  click_to_scroll: true
 
-photofigcaption: false
+photofigcaption: true
 
 copy:
   enable: true
@@ -468,7 +468,7 @@ search:
   # Choose: algolia_search / local_search / docsearch
   # leave it empty if you don't need search
   use: local_search
-  placeholder: 没找到任何数据
+  placeholder: 搜索博文、游记、桌游...
 
   # Algolia Search
   algolia_search:
@@ -898,7 +898,7 @@ lightbox: fancybox
 
 # Series
 series:
-  enable: false
+  enable: true
   # Order by title or date
   orderBy: 'title'
   # Sort of order. 1, asc for ascending; -1, desc for descending
@@ -914,9 +914,9 @@ abcjs:
 # Mermaid
 # https://github.com/mermaid-js/mermaid
 mermaid:
-  enable: false
+  enable: true
   # Write Mermaid diagrams using code blocks
-  code_write: false
+  code_write: true
   # built-in themes: default / forest / dark / neutral
   theme:
     light: default
@@ -925,7 +925,7 @@ mermaid:
 # chartjs
 # see https://www.chartjs.org/docs/latest/
 chartjs:
-  enable: false
+  enable: true
   # Do not modify unless you understand how they work.
   # The default settings are only used when the MD syntax is not specified.
   # General font color for the chart
@@ -983,14 +983,14 @@ snackbar:
 
 # Instant.page
 # https://instant.page/
-instantpage: false
+instantpage: true
 
 # Lazyload
 # https://github.com/verlok/vanilla-lazyload
 lazyload:
-  enable: false
+  enable: true
   # Specify the field to use lazyload (site or post)
-  field: site
+  field: post
   placeholder:
   blur: false
 
@@ -1029,9 +1029,9 @@ css_prefix: true
 # Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
 inject:
   head:
-    # - <link rel="stylesheet" href="/xxx.css">
+    - <link rel="stylesheet" href="/css/custom.css">
   bottom:
-    # - <script src="xxxx"></script>
+    - <script defer src="/js/custom.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

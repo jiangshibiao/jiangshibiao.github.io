@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/Coding-Agent-Handbook.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Coding-Agent-Handbook.jpg
 date: 2026-08-07 00:40:46
 description: 本文将围绕 Claude Code、Codex、Kimi Code 三家产品进行功能对比。
 tags: [Review, Coding，LLM]
@@ -67,7 +67,7 @@ Agent 权限管理包含审批（*Approval/Permission*）和沙箱（*OS Sandbox
 
 **Claude Code** 把成熟度都投在了审批侧：权限模式与交互整合最细密，沙箱则是可选的附加层。
 
-- 审批：六档 *permission modes*——`default/manual`（逐个确认）、`acceptEdits`（自动接受文件编辑）、`plan`（只读规划）、`auto`（独立安全分类器自动把关，[分析文见此](https://jiangshibiao.github.io/Claude-Product-Insights)）、`dontAsk`、`bypassPermissions`（跳过检查）。会话内 `Shift+Tab` 循环，或用 `/permissions` 管理 allow/ask/deny 规则。
+- 审批：六档 *permission modes*——`default/manual`（逐个确认）、`acceptEdits`（自动接受文件编辑）、`plan`（只读规划）、`auto`（独立安全分类器自动把关，[分析文见此](/Claude-Product-Insights/)）、`dontAsk`、`bypassPermissions`（跳过检查）。会话内 `Shift+Tab` 循环，或用 `/permissions` 管理 allow/ask/deny 规则。
 - 沙箱：没有档位，是一个开关。`/sandbox` 或 settings 启用后，Bash 子进程被限制在当前目录和 session 临时目录，可配置网络 allowlist、代理与凭据保护；注意它只罩 Bash，Read/Edit 等文件工具仍归 permission system 管。实现为 macOS Seatbelt、Linux/WSL2 bubblewrap+socat（原生 Windows 不支持）。
 
 **Codex** 是三家中唯一把两个旋钮都做成明确档位的，默认姿态也最保守（workspace-write + 通常禁网）。

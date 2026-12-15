@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Interesting-Problems-Fancy-Idea.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Interesting-Problems-Fancy-Idea.jpg
 date: 2020-06-07 16:41:36
 description: 记录了数学和计算机领域，通过小小思考后能豁然开朗的趣题。
 tags: [Collection, Insights]
@@ -12,10 +12,10 @@ updated: 2023-07-27
 
 | 文章内容                                                     | 简介                                                     |
 | ------------------------------------------------------------ | -------------------------------------------------------- |
-| [奇思妙想](https://jiangshibiao.github.io/Interesting-Problems-Fancy-Idea/) | 数学和计算机领域，通过小小思考后能豁然开朗的趣题。       |
-| [概率和期望](https://jiangshibiao.github.io/Interesting-Problems-Probability/) | 数学和计算机领域，与概率和期望相关的趣题。               |
-| [算法题精选-1](https://jiangshibiao.github.io/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，去其琐碎、留其精髓，望博君一笑。     |
-| [算法题精选-2](https://jiangshibiao.github.io/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，相比上一期题意更简洁，出处往往不可考 |
+| [奇思妙想](/Interesting-Problems-Fancy-Idea/) | 数学和计算机领域，通过小小思考后能豁然开朗的趣题。       |
+| [概率和期望](/Interesting-Problems-Probability/) | 数学和计算机领域，与概率和期望相关的趣题。               |
+| [算法题精选-1](/Selected-Problems-from-ACM-ICPC-1/) | OI/ICPC 向的算法题，去其琐碎、留其精髓，望博君一笑。     |
+| [算法题精选-2](/Selected-Problems-from-ACM-ICPC-2/) | OI/ICPC 向的算法题，相比上一期题意更简洁，出处往往不可考 |
 
 <!-- more -->
 
@@ -209,7 +209,7 @@ $$
 ## 一道初中几何题
 
 **题意**：求左图图问号的度数。
-![](Interesting-Problems-Fancy-Idea/geometry.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Interesting-Problems-Fancy-Idea/geometry.jpg)
 
 **背景：塞瓦定理**：若 $AD,CF,BE$ 交于 $O$，则 $\frac{BD}{DC} \times \frac{CE}{EA} \times \frac{AF}{FB}=1$（面积法证明）
 
@@ -227,7 +227,7 @@ $$
 题目和题解均来源于 [知乎](https://www.zhihu.com/question/20615717/answer/15646804)，目前公平分配已解决，多人的无怨分配依旧是开放问题。
 
 **三人无怨的连续解**：需要一个裁判，从左向右走刀，三人拿着刀站在裁判右边，保持在（按各自标准）平分右边蛋糕的位置。任何时刻一旦三人中有一个喊「切」，此人获得裁判左边的蛋糕。然后三人中位于中间位置的那位（`B`）把刀切下。没蛋糕的两位中，离裁判近的那位获得中间那块，远的那位获得右边那块。
-![](Interesting-Problems-Fancy-Idea/三人连续分蛋糕.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Interesting-Problems-Fancy-Idea/%E4%B8%89%E4%BA%BA%E8%BF%9E%E7%BB%AD%E5%88%86%E8%9B%8B%E7%B3%95.jpg)
 
 **三人无怨的离散解法**：
 
@@ -237,7 +237,7 @@ $$
 4. 称 `M` 剩下的部分为 `M'`。
 5. 按 `C，B，A` 的顺序选这三块蛋糕，但有个要求是，如果 `C` 没有选走 `M'`，`B` 须被迫选走它。
 6. `B` 和 `C` 中没拿 `M'` 的那位，把 `R` 分成三份，让拿了 `M'` 的那位先挑一份，然后 A 选一份，最后一份留给自己。
-    ![](Interesting-Problems-Fancy-Idea/三人离散分蛋糕.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Interesting-Problems-Fancy-Idea/%E4%B8%89%E4%BA%BA%E7%A6%BB%E6%95%A3%E5%88%86%E8%9B%8B%E7%B3%95.png)
 
 **上述做法的分析**：
 

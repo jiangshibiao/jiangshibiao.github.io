@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Linear-Programming-Theory.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Linear-Programming-Theory.png
 date: 2020-04-19 23:23:20
 description: 我在大三春夏学期上了张国川老师的《应用运筹学基础》这门课。张国川老师坚持板书讲解，课上干货满满，这篇文章是三分之一的课程笔记。
 tags: [Course, Linear Programming]
@@ -10,8 +10,8 @@ updated: 2023-07-27
 
 原计划基于 [TSR 学长的博客](https://www.cnblogs.com/tsreaper) 补充知识点的，由于《应用运筹学基础》将“上课笔记整理”也作为了考核方式之一，于是我把 TSR 学长的部分内容也结合进来了。这篇文章是系列之二，还有两个系列分别是：
 
-+   [线性规划理论](https://jiangshibiao.github.io/Linear-Programming-Theory)
-+   [近似算法选讲](https://jiangshibiao.github.io/Selection-of-Approximation-Algorithm)
++   [线性规划应用](/Application-of-Linear-Programming/)
++   [近似算法选讲](/Selection-of-Approximation-Algorithm/)
 
 ## 凸集、凸函数、凸优化
 
@@ -44,7 +44,7 @@ updated: 2023-07-27
 
 线性规划定义：
 
-![](Linear-Programming-Theory/LP.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Linear-Programming-Theory/LP.png)
 
 + 左边形式的问题被称为**线性规划（Linear Programming）**
 + 由于仿射函数既是凸函数又是凹函数，所以优化问题是 min 还是 max 问题不大；常数 $d$ 对优化问题的解没有影响，一般也可以去掉。这就变成了中间的这个优化函数。
@@ -79,7 +79,7 @@ updated: 2023-07-27
 - 变量分成基变量和非基变量：设 $c^T = \begin{bmatrix} c_B^T & c_N^T \end{bmatrix}$， $A = \begin{bmatrix} A_B & A_N \end{bmatrix}$，$x = \begin{bmatrix} x_B^T & x_N^T \end{bmatrix}^T$
 - 显然我们有 $A_Bx_B + A_Nx_N = b$ 且 $z = c_B^Tx_B + c_N^Tx_N$
 - 通过简单的线性变换有：
-    ![](Linear-Programming-Theory/Tabuleau.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Linear-Programming-Theory/Tabuleau.png)
 - 这其实就是单纯形法的形式化迭代过程
 
 评价
@@ -123,8 +123,8 @@ updated: 2023-07-27
 ## 对偶定理与对偶单纯形法
 
 线性规划的对偶  
-![](Linear-Programming-Theory/dual.png)
-![](Linear-Programming-Theory/dual_properties.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Linear-Programming-Theory/dual.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Linear-Programming-Theory/dual_properties.png)
 
 对偶定理
 - **弱对偶定理 (Weak Duality)：设 $x$ 和 $y$ 分别是原问题和对偶问题的可行解，则 $c^{\rm T}x \le b^{\rm T}y$**。证明：由 $y$ 的可行性我们有 $A^{\rm T}y \ge c$，即 $y^{\rm T}A \ge c^{\rm T}$，两边同乘以 $x$ 有 $y^{\rm T}Ax \ge c^{\rm T}x$；由 $x$ 的可行性还有 $Ax \le b$，那么 $y^{\rm T}Ax \le y^{\rm T}b$，合起来就是 $c^{\rm T}x \le b^{\rm T}y$。

@@ -1,6 +1,6 @@
 ---
 categories: CS
-cover: ../post_images/CoSQL.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/CoSQL.png
 date: 2020-04-27 21:02:41
 description: 记录了我 2020.3-2020.6 在浙江大学上的《机器学习》这门课的知识点。
 tags: [Course, Machine Learning, Competition]
@@ -20,14 +20,14 @@ updated: 2023-07-27
     +   系统生成 SQL 语句并得到查询结果后，要用自然语言反馈给用户。
     +   用户与系统的多轮对话之间，可能需要 clarify ambiguous questions（如下图 $Q3$ 和 $R3$）。
 
-![](CoSQL\CoSQL.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/CoSQL/CoSQL.png)
 
 +   CoSQL 包含到 3k+ 组对话（$2164$ Train，$292$ Dev，$551$ Test），共计 10k+ 标注过的 SQL 询问。值得注意的是，CoSQL 的内容横跨 $200$ 个数据库，而且不同组数据所用到的数据库 **没有交集**（$140$ Train，$20$ Dev，$40$ Test），以考察模型的鲁棒性。
 +   CoSQL 一共有三个任务：
     1.   **SQL-grounded dialogue state tracking**：给出 interaction history，转化成对应的 SQL 语句。可能会包含表述模糊的问题，此时会同时给出确认信息。以上图为例，给出 $(Q_1,Q_2,Q_3,Q_4,R_3)$ 求 $S_4$。
     2.   **natural language response generation**：以 SQL 语句和返回结果为基础，生成自然语言回答。
     3.   **user dialogue act prediction**：对每一个用户的提问，判断属于以下哪个 DB user 标签。
-         ![](CoSQL\DAT.png)
+         ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/CoSQL/DAT.png)
 +   **我们组重点关注 DST 任务**。原因如下：
     +   第一个 **DST** 任务对标传统的 Text2SQL 数据集的任务，并在难度上做了拔高，适合我们挑战。
         +   **Spider** $\to$ **CoSQL** $\to$ **DST** 的难度递增。Spider 在以往的数据集的基础上，提出了 Cross-Domain 的要求。而 SparC 和 DST 进一步要求解决多轮对话的场景。
@@ -48,7 +48,7 @@ updated: 2023-07-27
 +   SKETCH-BASED QUERY SYNTHESIS
     +   传统的 Seq2Seq 对顺序敏感，但是在 NL2Seq 问题中，Where 语句后并列的条件顺序无关。
     +   所以 SQLNet 提前规划好了 Sketch（模板），针对 sketch 里的每个 slot 进行预测和填充。
-        ![](CoSQL/SQLNet.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/CoSQL/SQLNet.png)
 +   SEQUENCE-TO-SET PREDICTION USING COLUMN ATTENTION
     +   **Sequence-to-set**：根据上述思想，把 Where 语句模板化后，我们转而预测是否要选择每一列，即求 $P_{\text {wherecol }}(col | Q)=\sigma\left(u_{c}^{T} E_{c o l}+u_{q}^{T} E_{Q}\right)$，其中 $u$ 是我们要训练的参数，$E$ 是 embedding（用 LSTM 生成，两个 $E$ 不共享权重）。
     +   **Column attention**：上述做法存在一个问题：不同的列对于问题 $Q$ 里不同的地方敏感程度不同。
@@ -69,14 +69,14 @@ updated: 2023-07-27
 +   [SyntaxSQLNet](https://arxiv.org/pdf/1810.05237) 是第一个专门针对 Spider 数据集的算法，Exact Matching 的准确率 为19.7%，进行数据增强后准确率为27.2%。[开源代码](https://github.com/taoyds/syntaxSQL)。
 +   SyntaxSQLNet 也是 SParC 数据集的 baseline 之一。虽然准确率不高，这种动态 Schema 的思想十分重要。**而且作者提出了数据增强的方法，也提示我们后期可以从这个角度进行调优**。
 +   Tree-based SQL generation
-    ![](CoSQL/SyntaxSQL1.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/CoSQL/SyntaxSQL1.png)
     +   因为 Spider 数据集包含复杂的嵌套结构，不能用 SQLNet 里固定的 sketch 了，要用动态的 Schema。
     +   所以 SyntaxSQL 用树形结构是预测 SQL 语句，定义以下几个概念：
         +   **Current Token**：描述了当前要填充的 token 种类。
         +   **Module to call**：下一个要调用的函数是什么。
         +   **Stack**：故弄玄虚，其实就是个递归的人工栈啦！
         +   **History**：根据 SQL 的 Grammar，会对后来判断造成影响的 token 历史。
-            ![](CoSQL/SyntaxSQL2.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/CoSQL/SyntaxSQL2.png)
     +   模型输入有 Question，Table Schema，SQL History 三个部分。
         +   对于 **Table Schema**，SyntaxSQLNet 把Table Name，Column Name，Column Type 一起作为输入，然后通过Bi-LSTM把Table和Column的信息都在一个 encoding 里来表示。
         +   对于 **SQL History**，根据不同的情况定义不同的编码方式。注意训练阶段和预测阶段的处理有所区别：training的时候，会直接使用标注数据中提供的 gold query（类似地跑一个递归树结构）来作为 SQL History；而在 test数据上，会使用前序预测出来的SQL语句来替代。
@@ -141,12 +141,12 @@ updated: 2023-07-27
 +   [EditSQL](https://arxiv.org/abs/1909.00786) 是耶鲁大学在 EMNLP2019 提出的多轮对话的 Text2SQL 解决方案。
 +   EditSQL 最开始是针对 SParC 的任务进行设计的（CoSQL 也是刚发表在 EMNLP2019 上的，所以论文并没有测在 CoSQL 上的正确率）。目前它是 SParC 和 CoSQL 的 SOTA，在两个数据集的 Question Match 上均达到了 $40+\%$ 的成绩。**本次实验我们主要基于 EditSQL 进行一些修改和调优**。
 +   EditSQL 并没有提出 fancy 的 backbone，而是多次利用基于Attention 的 LSTM 搭模型。
-    ![](CoSQL/EditSQL.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/CoSQL/editSQL.png)
 +   Utterance-Table Encoder and  Interaction Encoder
     +   注意查询可能会涉及多个表，所有的 column header 均用 `<table_name>.<column_name>` 表示。
     +   对于 Utterance Encoder 的处理比较常（bao）规（li）。先用 bi-LSTM 把用户的每个 token 都连起来，再用 hidden state 对所有 column header 做一遍 Attention。最后，把每个 token 的 hidden state 和对应的 Attention Vector 连接起来，再套一层 bi-LSTM。记最终的状态为 $\mathbf{h}^E$。
     +   注意在 turn $t$ 时不仅要用到 $h^E_t$ 的信息，可能还会用到 $h^E_{i(i<t)}$ 的信息。作者提到了一个 **Turn Attention** 机制。训一个 $W_{turn-att}$，把当前的 $h^E_t$ 和和之前的 $h^E_{i(i<t)}$ 都做一遍点乘并 $\mathrm{softmax}$ 一下。最终的 $\mathbf{h}^{E'}_i$ 是由前几个 Utterance Encoder 复合而成，即 $\mathbf{h}^{E'}_t=\mathbf{h}^E_t+\sum \limits_{i=1}^{t-1}\alpha_i\mathbf{h}^E_i$。
-        ![](CoSQL/Encoder.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/CoSQL/Encoder.png)
     +   对于 Table Encoder 的处理略复杂一些。注意到 column header 彼此可能会产生关系（**foreign-key**），所以先对 Columns 做一个 Self-Attention，再对 Utterance 做一个 Attention。记为 $\mathbf{h}^C$。
     +   Utterance 和 Table 在代入前可以先用 **BERT** 处理一下。
 +   Table-aware Decoder

@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Cryptography-in-Engineering.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Cryptography-in-Engineering.png
 date: 2024-02-14 17:52:53
 description: 本篇密码学导论主要有以下几个特征：概括性（用统一的风格，列举密码学里经典的概念、定理和算法）、准确性（总体风格不拘小节，每个细节力求准确无误）、应用性（重点关注应用）和持续性（想到哪就写到哪，持续修正和扩展）。
 tags: [Digest, Cryptography]

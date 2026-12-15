@@ -1,6 +1,6 @@
 ---
 categories: Fun
-cover: ../post_images/Board-Game-Heavy-Strategy.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Heavy-Strategy.jpg
 date: 2024-01-03 21:30:31
 description: 本文会为我玩过的重度桌游进行排序和打分，并给予详细评价。
 tags: [Collection, Board Game]
@@ -590,7 +590,7 @@ updated: 2026-12-09
 
 ## 重塑火星 Terraforming Mars
 
-![](Board-Game-Heavy-Strategy/terraforming-mars-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/terraforming-mars-1.jpg)
 
 《重塑火星》是 BGG 前十的桌游，代入感很强。玩家们各自扮演一个公司，以卡牌构筑的方式不断改造火星并获取相应的分数，最终让火星的温度、氧气浓度和水分三个全球参数都达到宜居的要求，从而结束游戏。
 
@@ -609,17 +609,17 @@ updated: 2026-12-09
 
 在实际游玩时，可以考虑加入金星扩里提出的新机制，每个时代由先手玩家强制推动一格全球参数。
 
-![](Board-Game-Heavy-Strategy/terraforming-mars-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/terraforming-mars-2.jpg)
 
 《重塑火星》是 [BGA 热门桌游](https://boardgamearena.com/gamepanel?game=terraformingmars)，我有段时间沉迷于在上面玩单人火星。线上单人模式完全解决了以上两个缺点，无论是移动端还是 PC 端，想玩就玩想停就停，一把半小时左右。单人模式的规则有变化，要求在固定的 $14$ 回合内提满全球参数，如果使用序幕扩展则需提前到 $12$ 回合。从多人模式切换到单人模式的时候会很不适应，原来那些终局计分的强卡已经没用了，反而是产水行动卡、电产氧气卡、太空事件卡等成了热门卡。玩久了我能很稳地在 $12$ 回合提满全球参数（要是天崩开局那就刷新吧），如果开局或中期顺的话能控制在 $10$ 回合以内。本以为这是单人模式的极限，直到我某天深夜刷出了 $9$ 回合！绿化公司、标准科技卡、产水行动卡，可遇而不可求。
 
-![](Board-Game-Heavy-Strategy/terraforming-mars-3.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/terraforming-mars-3.jpg)
 
 除了 BGA 外，《重塑火星》还有 steam 版和 [网页版](https://terraforming-mars.herokuapp.com/)。网页版上扩展更新即时，很多玩家反映比 BGA 上体验好。
 
 ## 盖亚计划·失落的舰队 Gaia Project: The Lost Fleet
 
-![](Board-Game-Heavy-Strategy/the-lost-feet-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/the-lost-feet-1.jpg)
 
 我之所以把《失落的舰队》扩展单独拿出来讲，**因为我觉得它相比基础版的《盖亚计划》更上一层楼**。
 
@@ -637,11 +637,11 @@ updated: 2026-12-09
 
 引入《失落的舰队》扩展后，分数超过 $200$ 不是奢望。目前 BGA 的《盖亚计划》中也已经引入了该扩展。
 
-![](Board-Game-Heavy-Strategy/the-lost-feet-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/the-lost-feet-2.jpg)
 
 ## 工业革命·伯明翰 Brass Birmingham
 
-![](Board-Game-Heavy-Strategy/birmingham-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/birmingham-1.jpg)
 
 《伯明翰》是**当前 BGG 总榜第一**的桌游。虽然是标准的德式重策，行动清晰、收纳容易，大大提高了重开性。
 
@@ -659,11 +659,11 @@ updated: 2026-12-09
 6. 开局第一回合趋于固定，四号位相对弱势。**铁路时代会造不连通市场的煤场**，紧接着修路。
 7. 铁酒流统治天下，运河时代建钢铁厂快的胜率很高，棉花流式微（即使只有一个人玩也非常难赢）。
 
-![](Board-Game-Heavy-Strategy/birmingham-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/birmingham-2.jpg)
 
 ## 葡萄酒庄园·精华版 Viticulture Essential Edition
 
-![](Board-Game-Heavy-Strategy/viticulture.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/viticulture.jpg)
 
 《葡萄酒庄园》在本文显得格格不入——它是非常休闲的德式中策，玩家要扮演葡萄酒大户，一条龙地体验播种葡萄、收获葡萄、酿酒、卖酒全过程。这种身临其境的代入感和带来神秘性的各类卡牌，让我爱不释手。
 
@@ -673,7 +673,7 @@ updated: 2026-12-09
 
 ## 看板·电动汽车 Kanban-EV
 
-![](Board-Game-Heavy-Strategy/kanban-ev.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/kanban-ev.jpg)
 
 《看板·电动汽车》是拉塞达设计的标准德式重策。玩家扮演汽车厂的轮岗实习生，在设计、物流、装配、研发等部门之间流转：先从设计部拿到图纸，再去物流部寻找对应的零件，把零件送进装配线造出汽车，最后将车开上测试赛道、用图纸完成升级。单独看每个部门都只是一次普通的工放，串起来却真的像一条汽车生产线，主题和资源转换贴合得相当漂亮。**我认为最有趣的设定是主管 Sandra**：她会按照固定路线巡视工厂、开会并考核员工，倒数第一名的玩家会获得高额惩罚。所以玩家既要完成培训目标，也要下意识地观察自己是不是落在了全场最后。
 
@@ -685,7 +685,7 @@ updated: 2026-12-09
 
 **主要特征**：多人竞争（支持两队各三人的组队模式）；卡牌构筑，工放；冲突激烈，适合高端局。
 
-![](Board-Game-Heavy-Strategy/dune-imperium-uprising-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/dune-imperium-uprising-1.jpg)
 
 《沙丘帝国·起义》虽然名字像扩展，实际上是一盒可以独立游玩的续作，并支持原版扩展《伊克斯崛起》、《不朽之躯》。它保留了基础版卡牌构筑/工人放置/冲突竞标特色，并引入了更灵活的机制：
 
@@ -697,13 +697,13 @@ updated: 2026-12-09
 
 我还很喜欢游戏提供的 3V3 对抗模式（使其能出现在六人局），规模和气氛都很符合《沙丘》的阵营战争。
 
-![](Board-Game-Heavy-Strategy/dune-imperium-uprising-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/dune-imperium-uprising-2.jpg)
 
 ## 沙丘帝国 Dune Imperium
 
 **主要特征**：多人竞争；卡牌构筑，工放；规则顺滑，推新较友好。
 
-![](Board-Game-Heavy-Strategy/dune-imperium-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/dune-imperium-1.jpg)
 
 《沙丘帝国》是标准的卡牌构筑+工人放置类桌游。无论是版图、种族、卡牌还是资源设计，都能让《沙丘》爱好者身临其境地体验这场浪漫的宇宙战争。打出的每张牌既提供特使图标、决定你的特使能落在版图哪个工位，又在结算阶段展示时提供说服力用于买牌、提供武力值参与本轮冲突——一张牌两种用途，取舍贯穿始终。香料、水、索拉里（金钱）三种资源环环相扣，而四大家族能提供强力的工位和爬轨后稳定的分数来源。
 
@@ -713,13 +713,13 @@ updated: 2026-12-09
 - 阴谋牌强弱差距非常大，有些对于当前局面可能根本没用，有些完成任务后能给终局多加一分或是两分；
 - 战斗本身相对枯燥，就是一味地堆兵力，关键战役前的关键工位（如宇航工会的远航机）非常卡。
 
-![](Board-Game-Heavy-Strategy/dune-imperium-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/dune-imperium-2.jpg)
 
 ## 方舟动物园 Ark Nova
 
 **主要特征**：多人竞争；资源运营，拼图，卡牌打出；推新门槛高，重开性高。
 
-![](Board-Game-Heavy-Strategy/ark-nova-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/ark-nova-1.jpg)
 
 《方舟动物园》是近几年最成功的重策之一，我觉得它迷人的地方是拥有以下机制：
 
@@ -732,13 +732,13 @@ updated: 2026-12-09
 
 《方舟动物园》已经成为了 BGA 上的常青树，因为后者帮忙处理了繁琐结算，也让查牌和复盘方便很多。
 
-![](Board-Game-Heavy-Strategy/ark-nova-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/ark-nova-2.jpg)
 
 ## SETI: 地外文明 SETI: Search for Extraterrestrial Intelligence
 
 **主要特征**：多人竞争；资源运营，卡牌打出；代入感拉满，一局时间较长。
 
-![](Board-Game-Heavy-Strategy/seti-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/seti-1.jpg)
 
 《地外文明》是继《方舟动物园》/《伯明翰》/《重塑火星》/《盖亚计划》后，这两年里唯一的高热度、高重开性的桌游。SETI 是“搜寻地外文明计划”的缩写。玩家不是建立一个横跨银河的帝国，而是经营当代的科研机构：发射探测器探索太阳系、用射电望远镜扫描遥远星空、分析数据，最终尝试从海量噪声里找出外星生命存在的证据。
 
@@ -751,15 +751,15 @@ updated: 2026-12-09
 
 我总共只开过一把，因此没法形成客观的评价。体感上后半局用时会明显变长：公共目标和扫描区控虽然提供互动，大部分引擎仍然是各自运转；卡牌连锁多起来以后，每个人都要在自己的回合计算很久，四人局尤甚。
 
-![](Board-Game-Heavy-Strategy/seti-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/seti-2.jpg)
 
 除了线下开桌，目前也可以在中文网页版开源项目 [聆星计划（STELLAR ECHO）](https://bg.ender-wiggin.com:8443/) 中在线游玩《SETI》（支持基础版与《太空机构》扩展，提供自动规则结算、单人 AI 与多人联机；如需注册激活码也可参考 [桌游在线 BoardOL](https://boardol.com/games/seti/) 的入口说明）。
 
-![](Board-Game-Heavy-Strategy/seti-3.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/seti-3.jpg)
 
 ## 灵迹岛 Spirit Island
 
-![](Board-Game-Heavy-Strategy/spirit-island-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/spirit-island-1.jpg)
 
 灵迹岛是一款披着美式背景的偏德式合作游戏。每个人会扮演一个具有专属技能和成长性的精灵，在灵迹岛中的土著——达昂人的协助下，对抗从海边漂流而来、尝试在岛上建出村庄和城镇的探索者。
 
@@ -767,7 +767,7 @@ updated: 2026-12-09
 
 曾经的我只喜欢快速法术，例如火鸟这种猛猛推、猛猛给 buff 的角色；在接触了大量新精灵、新技能后，慢慢适应了慢速法术的节奏（大部分精灵的伤害型天赋法术都是慢速法术），学会了动态应对下一阶段入侵者。
 
-![](Board-Game-Heavy-Strategy/spirit-island-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/spirit-island-2.jpg)
 
 如果你正在找寻强度高的或好玩的精灵，可以参考贴吧老哥搬运自 Red 大神的 [千把见解](https://tiebac.baidu.com/p/8941449004)。
 
@@ -775,11 +775,11 @@ updated: 2026-12-09
 
 灵迹岛的电子版包括手机版（安卓/IOS）和 steam 版。我目前沉迷于后者的 solo，完美解决上述两个问题。
 
-![](Board-Game-Heavy-Strategy/spirit-island-3.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/spirit-island-3.jpg)
 
 ## 盖亚计划 Gaia Project
 
-![](Board-Game-Heavy-Strategy/gaia-project-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/gaia-project-1.jpg)
 
 《盖亚计划》是神秘大地系列桌游，保留了经典的转魔力机制和地形改造度，把主题拓展为宇宙旅行和星球改造。作为重度 $>4$ 的桌游，《盖亚计划》没有卡牌，没有任何随机性（当然多人局存在操作的混沌性），强调资源的高效转换——因此新手入门时会非常非常卡，而玩熟练后前期就能把资源转得非常爽。
 
@@ -787,13 +787,13 @@ updated: 2026-12-09
 
 由于本游戏对精算的要求很高，普通人和高手之间的差距会被拉大，只推荐势均力敌的搭子之间游玩。目前 BGA 上提供 [基础版本的《盖亚计划》](https://boardgamearena.com/gamepanel?game=gaiaproject)，但体验上不如《方舟动物园》那么丝滑（无法进行完整一个行动的撤回）。
 
-![](Board-Game-Heavy-Strategy/gaia-project-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/gaia-project-2.jpg)
 
 ## 工业革命·兰开夏 Brass: Lancashire
 
 **主要特征**：多人竞争；资源运营，路铁网络；经济更紧绷，适合老手局。
 
-![](Board-Game-Heavy-Strategy/brass-lancashire-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/brass-lancashire-1.jpg)
 
 《兰开夏》是《工业革命·伯明翰》的原版前身，运河与铁路两个时代的骨架完全一致。玩家通过城市牌或产业牌建造煤矿、铁厂、棉纺厂、港口和造船厂，其中港口和酒桶类似可以提供货物卖出，同时兼有市场的功能。海外市场卖出收益是严格递减的，每次卖出行为还会有带随机性的抽签（一次不走运的翻片甚至会提前关门出售失败），这里面的博弈别有一番味道。而造船厂位置少、研发成本高，却能给出非常夸张的分数。
 
@@ -805,25 +805,25 @@ updated: 2026-12-09
 
 毫无疑问续作《伯明翰》综合来说更具可玩性，我们有段时间常常和《伯明翰》间隔着玩来换换花样。
 
-![](Board-Game-Heavy-Strategy/brass-lancashire-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/brass-lancashire-2.jpg)
 
 ## 勃艮第城堡 The Castles of Burgundy
 
 **主要特征**：多人竞争；骰子，拼图；规则轻快，推新友好。
 
-![](Board-Game-Heavy-Strategy/castles-of-burgundy-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/castles-of-burgundy-1.jpg)
 
 《勃艮第城堡》是罕见的用骰子驱动的中策。玩家每轮掷两颗骰子并驱动一切行动：可以从同点数仓库拿走六边形板块、把板块放进庄园里同点数的空格、出售一组对应点数的货物。两颗骰子而非一颗，和《重塑火星》、《伯明翰》一样带来更强的联动策略性。骰子点数的随机性太大？引入了工人这种资源，闲置的骰子可以换取两名工人，而每花费一名工人就能把骰点上下调整一位。游戏本质玩法和《方舟动物园》很像：每个人拼自己的庄园，解锁建筑带来的不同的功能和 combo；大家的互动就是抢公共区的建筑和货物，即互动性一直存在但相对温和。
 
 《勃艮第城堡》存在很多地图扩展，其中就有 2V2 的变体，双人连续顺位的联动带来了另一种可能性。
 
-![](Board-Game-Heavy-Strategy/castles-of-burgundy-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/castles-of-burgundy-2.jpg)
 
 ## 大西部之路：新西兰 Great Western Trail: New Zealand
 
 **主要特征**：多人竞争；卡牌管理，环线运输；大西部三部曲最重、流派最丰富的一作。
 
-![](Board-Game-Heavy-Strategy/gwt-new-zealand.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/gwt-new-zealand.jpg)
 
 《大西部之路：新西兰》是 Alexander Pfister 设计的“大西部三部曲”收官之作（$2023$ 年）。游戏延续了原版“沿环线推进、管理牌组、终点出货”的核心循环，但将舞台迁至 $19$ 世纪的新西兰牧羊业，并加入了大量拓展机制：原本单一的卖牛被拆分为 **羊群手牌管理 + 剪羊毛（直接按牌面羊毛值套现而不弃牌）** 双轨收益，新增 **剪毛工** 作为第四类员工；铁路系统升级为 **双轨海运航线**，船只可驶往远洋港口甚至开辟外海岛屿航道；此外还引入了功能丰富的 **奖励牌库构筑**、先驱板块以及更立体的金币/分数转化。
 
@@ -833,7 +833,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；卡牌管理，环线运输；路线流派多，一局时间较长。
 
-![](Board-Game-Heavy-Strategy/great-western-trail-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/great-western-trail-1.jpg)
 
 《大西部之路》需要玩家各自赶着牛群沿路线前进，沿途选择不同建筑进行修建、买牛、招募员工等行动，抵达堪萨斯城后会根据牛群的总价值（手牌）决定本次卖价，并根据卖价选择把货物送到远处的城市。结算完以后从起点重新出发运牛，路线也已经因为大家新建的建筑而发生变化。
 
@@ -847,25 +847,25 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 在 BGG 社区讨论中，《大西部之路》公认 **$3$ 人局体验最均衡**：两人时环线略空，四人局则容易因连续占位改路拉长等待时间；玩熟后三大员工路线的轮廓会趋于明晰，开局招聘市场与建筑配置也会对局势走向产生较大影响。不过整套“赶牛循环”的辨识度与阶段性验收感在重策中独树一帜，BGA 线上版也能省去大量补充市场和移动火车的繁琐杂务。
 
-![](Board-Game-Heavy-Strategy/great-western-trail-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/great-western-trail-2.jpg)
 
 ## 奋进号：深海 Endeavor: Deep Sea
 
 **主要特征**：多人竞争（支持合作与单人）；区控，轻量工放；场景模块化，推新友好。
 
-![](Board-Game-Heavy-Strategy/endeavor-deep-sea-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/endeavor-deep-sea-1.jpg)
 
 《奋进号：深海》是经典作品《奋进号》的海洋科考改版，并一举拿下 $2025$ 年德国年度专家级桌游大奖（Kennerspiel des Jahres）。玩家各自率领科考队，从浅海一路向深渊翻开模块化的海洋板块，同时推进声望、团队、声呐、科研四条个人属性轨——属性提升既解锁更强力的队员和潜艇能力，也决定了每轮能够取回并执行的行动圆片数量，形成干净利落的成长引擎。
 
 游戏最大的特色在于内置了 $10$ 个机制与目标各异的场景剧本，而且同一套骨架同时支持竞争、合作与单人三种模式。社区对它的普遍评价非常正面：规则清脆顺滑、set up 轻快、海洋环保题材美术极佳，对中策新手十分友好；相对地，相比重度 $>3.5$ 的硬核德策，它的策略纵深和后期算分爆发感略浅一些，更偏向节奏明快的进阶中策定位。
 
-![](Board-Game-Heavy-Strategy/endeavor-deep-sea-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/endeavor-deep-sea-2.jpg)
 
 ## 大五月花号 Keyflower
 
 **主要特征**：多人竞争；拍卖，工放；互动直接，人数弹性大。
 
-![](Board-Game-Heavy-Strategy/keyflower.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/keyflower.jpg)
 
 《大五月花号》是 Richard Breese 的代表作，最核心的巧思在于把 **工人放置** 与 **暗标/公开竞拍** 完全绑在同一批资源上：玩家手中的红、黄、蓝（以及稀有的绿）四色米宝既可以派去激活自己或对手村庄里的板块产出资源，也可以推到桌面中央竞拍新的村庄板块。关键约束在于**颜色锁定**——一旦某块板块被放入某种颜色的米宝，本轮后续所有的竞价或使用都必须匹配同一颜色且数量严格递增，使得“卡颜色”成了极具张力的无声攻防。
 
@@ -875,19 +875,19 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；种族选择，资源运营；组合海量，推新门槛高。
 
-![](Board-Game-Heavy-Strategy/age-of-innovation-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/age-of-innovation-1.jpg)
 
 《大创造时代》是《神秘大地》正统设计师 Helge Ostertag 于 $2023$ 年推出的集大成续作。地形改造、邻居建房蹭魔力、三碗转魔力豆循环与六轮推进等灵魂机制一脉相承，玩过《盖亚计划》的玩家上手毫无违和感。本作最大的突破在于将原本绑死的种族彻底拆解模块化：每局由玩家轮抽组合“地形面板 + 阵营特性 + 宫殿能力”，再配合新增的“书籍”资源与“创新板块”，带来了极高自由度的构筑组合。
 
 在 BGG 和神秘大地玩家社区中，《大创造时代》口碑极高，公认在种族平衡性与局间重开变化上都优于旧版《神秘大地》及无扩《盖亚计划》，且目前已在 BGA 上线。它的门槛同样继承了家族基因：几乎零随机性的硬核精算让水平差距被成倍放大，开局轮抽极其吃熟练度，且实体版的 set up 与信息量比《盖亚计划》更重一筹。
 
-![](Board-Game-Heavy-Strategy/age-of-innovation-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/age-of-innovation-2.jpg)
 
 ## 电力公司 Power Grid
 
 **主要特征**：多人竞争；拍卖，资源运营；经典精算，一局时间较长。
 
-![](Board-Game-Heavy-Strategy/power-grid.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/power-grid.jpg)
 
 《电力公司》是 Friedemann Friese 于 $2004$ 年推出的经典经济桌游，整套游戏由三大环环相扣的经济系统驱动：
 
@@ -901,19 +901,19 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；路网构建，引擎构筑；规则凝练，强交互零随机。
 
-![](Board-Game-Heavy-Strategy/hansa-teutonica-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/hansa-teutonica-1.jpg)
 
 《汉萨同盟》是 Andreas Steding 于 $2009$ 年设计的纯正老派德策名作（$2020$ 年的《大盒版》整合了《不列颠》与《东方》等全部扩展地图，也是目前最常见的版本）。整款游戏没有任何卡牌与骰子，配件精简到几乎只剩木质方块和圆片：玩家轮流在中世纪德意志的城邦商路上放置或移动商人，占满整条商路即可在两端的城市建立商站（争夺城市控制与路网连线得分），或者选择升级个人面板上的五大能力轨——每回合行动数、补货袋容量、钥匙路网倍率、特权颜色与移动书本，构成极度丝滑的行动成长引擎。
 
 本作最封神的设计在于 **正向“顶人”机制**：你可以花费额外代价把对手的木块顶出商路，但被顶走的玩家不仅不会亏，反而能免费获得额外木块并直接落子到相邻商路。这种巧妙的反直觉激励让所有人争先恐后去“挡别人的路”来白嫖行动与资源，全场交互密度拉满却毫无负反馈撕逼感。桌游圈公认它是“用最简规则做出最高交互深度”的教科书级德策，单局控制在 $60 \sim 90$ 分钟且 **$5$ 人局体验封神**；唯一广为流传的槽点便是朴素到近乎枯燥的土黄色中世纪版图美术，以及对偏爱闷头单机发育的玩家不太友好。
 
-![](Board-Game-Heavy-Strategy/hansa-teutonica-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/hansa-teutonica-2.jpg)
 
 ## 波多黎各 Puerto Rico
 
 **主要特征**：多人竞争；角色轮选，行动跟随，资源运营；德式经典里程碑，强顺位博弈。
 
-![](Board-Game-Heavy-Strategy/puerto-rico.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/puerto-rico.jpg)
 
 《波多黎各》是 Andreas Seyfarth 于 $2002$ 年推出的德式桌游里程碑，曾长期雄踞 BGG 总榜第一。它的核心机制优雅而极具辨识度——**角色轮选与全场跟随**：每轮玩家轮流从公共区挑选一张尚未被选过的角色卡（拓荒者、市长、建筑师、工匠、商人、船长、淘金者），选卡者不仅能触发全场所有人依次执行的对应阶段，还能独享该角色的特权加值；未被选中的角色卡则会在回合末叠加一枚金币，吸引下一轮有人出手。玩家借此在个人版图上开垦种植园、兴建功能建筑、生产五种作物，并通过市场卖钱或装船运往旧大陆刷取胜利点（近年来 Awaken Realms 也推出了配图右侧所示的豪华特别版）。
 
@@ -923,7 +923,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；卡牌管理，文明构建；重度极高，一局时间很长。
 
-![](Board-Game-Heavy-Strategy/through-the-ages.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/through-the-ages.jpg)
 
 《历史巨轮》是 Vlaada Chvátil 打造的纯卡牌文明史诗（注：$2015$ 年修订版 *A New Story of Civilization* 对卡牌平衡与军事系统做了大幅优化，目前多指该版本）。整款游戏没有实体地图，科技、政体、奇迹、领袖、殖民地与军事单位全部浓缩在一条滑动的公共牌列中——牌列越靠左拿取所需内政点数越少，逼迫玩家在“高价抢核心卡”与“等它滑落捡漏”之间反复拉扯。内政端需要精密平衡粮食、矿产、科技、笑脸与产能闲置带来的腐败；军事端则像一把悬在头顶的达摩克利斯之剑，防线过弱随时会遭到侵略与战争牌的毁灭性打击。
 
@@ -933,7 +933,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；骰子工放，引擎构筑；节奏紧凑，适合高端局。
 
-![](Board-Game-Heavy-Strategy/lorenzo-il-magnifico.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/lorenzo-il-magnifico.jpg)
 
 《卓越的洛伦佐》是意大利德策流派的代表作，以文艺复兴时期的佛罗伦萨为背景。每轮公共掷出黑、白、橙三颗骰子，决定所有玩家对应三名家族成员本轮的行动强度（另有免受点数影响的中立工人），随后将其派往四座高塔拿取领地、建筑、人物、事业四类发展卡，或启动生产与收获引擎。每两个回合还会迎来一次教廷审查，信仰轨不达标的玩家将吃下伴随整局的逐出教会惩罚。
 
@@ -943,19 +943,19 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；拼图，资源运营；短小精悍，适合中场换脑。
 
-![](Board-Game-Heavy-Strategy/heaven-and-ale-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/heaven-and-ale-1.jpg)
 
 《天堂与美酒》是 Michael Kiesling 与 Andreas Schmidt 联合设计的修道院酿酒中策。游戏最核心的驱动是一条 **不可回头的单向圆形轨道**：每轮玩家可以向前移动任意步数，停在哪格就购买哪格的资源板块或僧侣，但跳过的位置本轮再也无法回头，如何在“慢慢捡便宜”与“大跨步抢关键位”之间拿捏极富纠结感。买到的板块需拼入自家园圃的向阳面（花双倍钱但能产酿酒原料）或背阴面（便宜但只产金币），并在路过圆盘时结算对应资源，同步推高酿酒师等级。
 
 社区对《天堂与美酒》的普遍印象是“小体量、大紧绷”：一局只需 $60 \sim 90$ 分钟，却有着极其苛刻的金钱经济和乘法型终局计分公式——酿酒师等级决定了原料能转化的上限，两者短板效应极强，新手第一局非常容易因为缺钱或算错比例而崩盘，因此口碑呈现“越熟越有味”的典型德策曲线。
 
-![](Board-Game-Heavy-Strategy/heaven-and-ale-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/heaven-and-ale-2.jpg)
 
 ## 时空乱序 Anachrony
 
 **主要特征**：多人竞争；工放，资源运营；重度偏高，适合高端局。
 
-![](Board-Game-Heavy-Strategy/anachrony.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/anachrony.jpg)
 
 《时空乱序》是 Mindclash Games 的成名重策，由 Dávid Turczi 主导设计。游戏以末世时间旅行为主题，底子是非常扎实的工人放置与资源置换——工人需要穿着消耗能量的动力外骨骼才能进入危险的首都工位，且四类工种（科学家、工程师、管理员、天才）在不同岗位上各有专精。最具辨识度的机制是 **时空借贷**：玩家可以在时代初直接向“未来的自己”借取资源或外骨骼救急，但后续必须修建时间机器把债务还清，否则不断累积的时空悖论会招来占据建筑槽的异象扣分。游戏中期还会触发小行星撞击事件，直接改变首都版图结构并开启撤离倒计时。
 
@@ -966,9 +966,9 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；卡牌构筑，工放；推新友好，探险代入感强。
 
-![](Board-Game-Heavy-Strategy/lost_ruins_of_arnak.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/lost_ruins_of_arnak.jpg)
 
-![](Board-Game-Heavy-Strategy/twisted_paths.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/twisted_paths.jpg)
 
 《阿纳克遗迹》是 $2020$ 年的现象级中重策，也是近年来最常与《沙丘帝国》被拿来横向对比的作品。它同样融合了卡牌构筑与工人放置，但重心更偏向纯粹的资源转换与探险解谜：玩家初始只有薄薄 $6$ 张牌，每张牌既可以打出触发效果，也可以直接当作飞机/轮船/吉普车路费，送考古学家深入丛林开辟新遗址、驱逐守护者；购入的道具卡和神器卡会在短短 $5$ 轮内不断强化手牌，同时所有资源产出最终都要汇入攀爬神庙研究轨的竞赛中。
 
@@ -978,7 +978,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；骰子工放，引擎构筑；短平快，意犹未尽。
 
-![](Board-Game-Heavy-Strategy/the-white-castle.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/the-white-castle.jpg)
 
 《姬路城》由西班牙夫妻档设计师 Shei & Isra 打造，是近两年“小盒高密度德策”的代表作。整局游戏只有 $3$ 轮、每轮每人仅执行 $3$ 动——**全剧终一共只有 $9$ 个主行动**。每轮三座拱桥上会掷出红、白、黑三色骰子，玩家只能从桥两端取骰，取低点数往往需要补钱，取高点数则可能赚差价，再把骰子放进城堡、井口或个人领地，同步推进园丁、武士、家臣三条得分线。
 
@@ -988,7 +988,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；科技树，工放；重开性好，一局时间较长。
 
-![](Board-Game-Heavy-Strategy/beyond_the_sun.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/beyond_the_sun.jpg)
 
 《太阳之外》是 Dennis K. Chan 设计的科幻德策，最大的创意就是把 **科技树直接做成了共享的工放版图**。开局时版图上只有寥寥几个基础行动格，每当有玩家研发出一项新科技，才会从牌库翻开对应的科技卡填入科技树，从而为全场创造出全新的工位——首研者拿到独占收益与先机，其他玩家后续也能爬上对应科技层级来“蹭”这个新工位。版图另一侧则连接着一套高度精炼的太空殖民与星系区控，玩家在人口、矿石与飞船之间灵活转化，围绕公共成就冲刺终局。
 
@@ -998,7 +998,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；拼图，资源运营；轻量家族向，推新友好。
 
-![](Board-Game-Heavy-Strategy/sanctuary.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/sanctuary.jpg)
 
 《方舟保护区》是《方舟动物园》设计师 Matthias Wigge 在 $2025$ 年推出的姊妹新作，定位为更轻快、聚焦拼图体验的家族进阶版。游戏保留了《方舟动物园》最标志性的“行动卡强度槽位循环”（用完回最左、其余右移变强）以及动物园生态、标签联动与保育项目的核心风味，但将原本庞大的手牌体系彻底改造成了 $135$ 块各不相同的六边形动物、建筑与项目板块，让玩家直接通过板块轮抽与网格拼图来经营园区。
 
@@ -1009,19 +1009,19 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人合作（半合作）；身份隐藏，赌狗；set up 繁琐，一局时间较长。
 
-![](Board-Game-Heavy-Strategy/nemesis-lockdown-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/nemesis-lockdown-1.jpg)
 
 《复仇女神号·全面封锁》是 Awaken Realms 出品的硬核科幻生存美策，也是原版《复仇女神号》的独立续作。故事从失控飞船搬到了火星地下秘密基地，玩家在异怪横行的走廊中搜刮物资、排查弱点并设法逃生。游戏采用经典的 **半合作秘密目标** 机制——每人手握两张目标卡（公司任务或个人任务），多数时候不得不齐心协力活下去，但你永远无法确认身旁的队友究竟是要一起逃出生天，还是打算锁死气闸把你留给夜行者。相比前作，《全面封锁》新增了多层基地电梯、逐区供电照明系统、应急协议以及火星地表漫游车，把“断电、躲藏、猜忌”的恐怖电影压迫感拉到了极致。
 
 社区对它的共识非常鲜明：它是美式代入感与叙事戏剧性的天花板之一，哪怕输掉也能产出一整晚津津乐道的“背刺与反杀”名场面；但同时它也极其吃桌游配置——超长的 set up 时间、海量细碎的边缘规则、高随机性的噪音/战斗结算，以及可能提前出局的淘汰机制，对习惯高可控性的纯德策玩家门槛很高。
 
-![](Board-Game-Heavy-Strategy/nemesis-lockdown-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/nemesis-lockdown-2.jpg)
 
 ## 核子激荡 Nucleum
 
 **主要特征**：多人竞争；资源运营，路铁网络；重度极高，适合高端局。
 
-![](Board-Game-Heavy-Strategy/nucleum.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/nucleum.jpg)
 
 《核子激荡》由 Simone Luciani 与 Dávid Turczi 联手操刀，常被桌游圈视作《工业革命·伯明翰》与《水坝》的硬核融合体。游戏架空在发现核能的 $19$ 世纪萨克森工业区，玩家既要像《伯明翰》一样铺设铁路、运输煤炭与铀矿、建造各类城市建筑，又必须为这些建筑接入电网（燃煤或核电站）才能真正翻面得分。它最具辨识度的设计在于 **双用途行动片**：每一块行动片既可以打在个人面板上执行上下两个动作，也可以直接永久铺到主版图上变成一段铁路并立刻触发相邻颜色匹配收益，迫使玩家不断在“保留引擎”与“拆引擎铺路”之间做痛苦取舍。
 
@@ -1032,7 +1032,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；工放，拼图；内容量大，一局时间较长。
 
-![](Board-Game-Heavy-Strategy/a-feast-for-odin.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/a-feast-for-odin.jpg)
 
 《奥丁的盛宴》是“乌老师” Uwe Rosenberg 工放与拼图美学的集大成之作。主版图直接铺开了多达 $60+$ 个按 $1 \sim 4$ 名工人分列强度的行动格，捕鲸、畜牧、贸易、劫掠、探索岛屿、移民一应俱全。所有生产与劫掠得来的物资最终都要汇入经典的 **负空间拼图系统**：玩家用橙、红、绿、蓝四类板块（遵守同色不可相邻等拼接规则）去覆盖个人版图与海外岛屿上的 $-1$ 扣分格，同时围出收入格与额外奖励格，并在每轮末用食物摆满维京长桌来喂饱族人。
 
@@ -1043,7 +1043,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人合作；手牌管理，危机应对；瘟疫危机进阶系统，强主题代入。
 
-![](Board-Game-Heavy-Strategy/fate-of-the-fellowship.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/fate-of-the-fellowship.jpg)
 
 《指环王：护戒同盟的命运》是《瘟疫危机》设计师 Matt Leacock 于 $2025$ 年推出的重磅中洲题材合作桌游。它在经典瘟疫危机框架上做了大幅扩容与立体化改造：每名玩家同时操控一组两名特性互补的经典角色（如弗罗多与山姆、莱戈拉斯、甘道夫、阿拉贡等），每回合执行 $4+1$ 个行动并受 $7$ 张手牌上限约束。全员既要在中洲各地调兵阻挡暗影大军推进、躲避戒灵的搜寻、守护关键据点防止“希望轨”跌到底部，又要齐心完成每局随机抽取的若干任务目标，最终护送持戒人潜入末日火山销毁至尊魔戒。立体的巴拉多黑塔骰塔不仅是视觉焦点，也承担了战斗与魔戒搜寻的检定功能。
 
@@ -1053,7 +1053,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人合作；剧本战役，战棋打 Boss；双阶段叙事+战斗，配件豪华。
 
-![](Board-Game-Heavy-Strategy/oathsworn.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/oathsworn.jpg)
 
 《深林誓约》是 Shadowborne Games 于 $2022$ 年推出的大型黑暗奇幻合作战役桌游（共 $21$ 章完整剧情，支持配套官方语音 APP 朗读）。每一章分为 **故事阶段** 与 **遭遇战阶段** 两幕：前半段玩家以“自由佣兵团”身份在维鲁姆城与深林间探索分支剧情、做抉择与技能检定，收集线索与增益；后半段则转入六边形战棋版图，与巨型 Boss（例如第一章极具代表性的巨鼠母体 Broodmother）展开高强度 Boss 战。战斗系统颇具德式精算感——通过独特的 **冷却轨道（Battleflow）** 循环打出的技能卡，攻击与检定则可在 **威力卡堆（低波动）** 与 **定制威力骰（高爆发、带空面风险）** 之间自由分配；Boss 的血量按身体部位拆分，击破对应部位还会永久改变其 AI 行为牌组。
 
@@ -1063,7 +1063,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；工放，骰子管理；互动偏少，精算链长。
 
-![](Board-Game-Heavy-Strategy/teotihuacan.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/teotihuacan.jpg)
 
 《特奥蒂瓦坎·众神之城》是 Daniele Tascini 设计的“T 系列”代表作之一。游戏核心机制是 **骰子工人环状轮盘**：玩家的工人是一枚枚标着 $1 \sim 6$ 点的骰子，每回合顺时针移动 $1 \sim 3$ 步落在八大行动板块之一，点数越高行动越强，每次做工后骰子点数还会 $+1$ 成长，练到 $6$ 点便触发“羽化飞升”，换取强力奖励并重置回 $1$ 点。围绕这套循环，玩家需要积攒可可豆、开采石木金、合力搭建中央的太阳金字塔、攀爬三座神庙轨并在三次日蚀结算前喂养工人。
 
@@ -1073,7 +1073,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；区控，卡牌打出；局势混沌，政治博弈重。
 
-![](Board-Game-Heavy-Strategy/pax-pamir.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/pax-pamir.jpg)
 
 《帕米尔和平》（通常指 $2019$ 年由 Cole Wehrle 重制的第二版）将背景设在 $19$ 世纪英俄角力的阿富汗“大博弈”时期。玩家扮演在各大势力间周旋的阿富汗部落首领，从价格随纵列递增的公共卡牌市场购入牌张，构建自己的宫廷牌列，并在阿富汗、英国、俄罗斯三大阵营之间随时切换效忠。每当牌库翻出主导权结算卡时，如果某阵营在地图上的部落与军队数量取得压倒性优势，只有效忠该阵营的玩家按影响力拿分；若三方陷入混战僵局，则转为按个人棋子数量计分。
 
@@ -1083,7 +1083,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；拼图，区控；机制抽象，主题偏干。
 
-![](Board-Game-Heavy-Strategy/tigris-and-euphrates.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/tigris-and-euphrates.jpg)
 
 《两河流域》是桌游大师 Reiner Knizia 于 $1997$ 年问世的传世名作。玩家在美索不达米亚的方格地图上轮流放置红、绿、蓝、黑四色板块并派遣对应四色领袖，逐步拼凑出多个王国并修建纪念碑。本作的对抗机制极富戏剧性：同一王国内出现两名同色领袖会爆发 **内战**，比拼各自神庙数量与手牌暗补；放置板块将两个独立王国连通则会爆发 **外战**，胜者直接吞并整片疆域。而它最封神的设计在于 **木桶短板计分法**——终局时你的最终得分不看四色总和，而是直接等于**得分最低的那一种颜色**，迫使玩家四线均衡发展、随时提防被对手针对短板。
 
@@ -1094,7 +1094,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；4X，骰子战斗；体量宏大，一局时间很长。
 
-![](Board-Game-Heavy-Strategy/eclipse.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/eclipse.jpg)
 
 《星蚀》是把传统美式太空 4X（探索、扩张、开发、消灭）与德式资源运营结合得最成功的代表作之一（$2020$ 年的修订版《星蚀·二次黎明》大幅优化了收纳、模型与种族平衡）。玩家通过六边形星域拼图探索银河、攀爬三条科技树，并用极具代表性的 **行动圆盘维护系统** 控制扩张节奏——每执行一次行动或占领一片星系，都会从个人面板移走一枚圆盘，暴露出越来越高的回合维护费，扩张过猛随时可能财政破产。而最令玩家津津乐道的莫过于 **飞船蓝图自由改装**：玩家可以亲手为拦截舰、巡洋舰、无畏舰插拔推进器、护盾、电脑与离子炮，打造出截然不同的舰队配置。
 
@@ -1105,7 +1105,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；非对称对抗，卡牌打出；教学成本高，阵营平衡挑人。
 
-![](Board-Game-Heavy-Strategy/root.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/root.jpg)
 
 《茂林源记》由 Cole Wehrle 设计、Leder Games 出版，是现代桌游“极致非对称设计”的里程碑。在绘本般可爱的森林外表下，其实包裹着一款硬核的政治兵棋对抗游戏：基础四阵营几乎在玩四款完全不同的游戏——猫咪贵族走扩张与建筑引擎，飞鹰王朝玩不能违背的“编程法案”，森林联盟靠煽动起义打游击，神秘游侠则像 RPG 冒险者一样满地图做任务和交易，大家仅靠一套共享的花色卡牌与林地统治规则串联在同一张版图上。
 
@@ -1116,19 +1116,19 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；区控，行动卡竞序；经典老派，一局时间适中。
 
-![](Board-Game-Heavy-Strategy/el-grande-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/el-grande-1.jpg)
 
 《大领主》诞生于 $1995$ 年，不仅拿下当年的德国年度游戏大奖，更被公认为现代 **区域控制（Area Majority）** 桌游的开山鼻祖。游戏背景设在 $15$ 世纪西班牙，每轮先打出权力卡竞拍顺位——数字越大越能优先挑选强力行动卡，但同时本回合能征召的骑士数量越少；玩家除了把骑士部署在国王相邻的行省外，还能秘密投入立体“城堡”塔中，待三次计分前再亮出并空降指定行省，瞬间翻盘局部多数。
 
 问世三十年来，《大领主》依然在 BGG 榜单保持高位，核心原因在于它用极度凝练的规则做出了无与伦比的纯互动博弈，尤其是 **$5$ 人局公认是最佳人数**，且整体节奏明快（约 $90$ 分钟，BGA 亦有线上版）。当然，作为上世纪九十年代的古典德策，它的视觉呈现和单线区控结构在习惯了现代复杂引擎构筑的玩家眼中会显得偏干、偏老派，一切胜负都写在赤裸裸的卡位与算计里。
 
-![](Board-Game-Heavy-Strategy/el-grande-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/el-grande-2.jpg)
 
 ## 永恒牌 Eternal Decks
 
 **主要特征**：多人合作；卡牌打出，闯关；沟通受限，烧脑抽象。
 
-![](Board-Game-Heavy-Strategy/eternal-decks.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/eternal-decks.jpg)
 
 《永恒牌》是日本设计师 Hiroken 于 $2025$ 年推出的高口碑合作解谜卡牌游戏。所有玩家需在“任意一人手牌打空且无牌可出”之前，协力完成一个个机制各异的关卡舞台。每名玩家起始仅有极少的初始手牌，轮流把牌打入桌面上的三行牌列中——既要遵守相邻卡牌不能同色或同数字的基础限制，又要满足各行独立的序列规则（如升序、降序或特定条件）。将牌列推进至行尾即可唤醒“永恒者”并解锁全新的强力牌组来续命，但代价是必须承受对应的诅咒效果，需要不断产出宝石加以抵消；与此同时，游戏严格限制玩家之间直接报牌沟通。
 
@@ -1136,7 +1136,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 ## 旭日战魂录 Rising Sun
 
-![](Board-Game-Heavy-Strategy/rising-sun.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/rising-sun.jpg)
 
 旭日战魂录是我接触的少有的美式桌游。它以充满了妖怪神话色彩的战国日本为背景，每个玩家扮演一个家族。其浓浓的美式风格从各家族互不相同的武士、僧侣造型，和精致的妖怪模型中可见一斑。
 
@@ -1149,7 +1149,7 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争（支持合作与单人）；4X，科技树；体量超重，一局时间极长。
 
-![](Board-Game-Heavy-Strategy/voidfall.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/voidfall.jpg)
 
 《虚空降临》由 Nigel Buckle 与 Dávid Turczi 联合设计，以 $4.63$ 的超高重度站上了近几年重策体量的顶峰。它试图回答一个极具野心的问题：“如果把太空 4X 游戏里的一切骰运和随机战斗全部剥离，做成一款 $100\%$ 确定性的硬核德策会是什么样？”游戏分为三个大周期，玩家通过打出有限的聚焦卡（Focus Cards）在扩张星域、净化虚空腐蚀、研发庞大科技树、建设基础设施与调度舰队之间精密筹划，所有战斗结果在开打前都完全可计算，且同时支持竞争、合作与单人三种完整模式。
 
@@ -1159,10 +1159,10 @@ BGG 社区普遍将《新西兰》视作大西部三部曲中机制最丰满、�
 
 **主要特征**：多人竞争；工放，区控；压制性强，风格老派。
 
-![](Board-Game-Heavy-Strategy/dominant-species-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/dominant-species-1.jpg)
 
 《优势物种》是已故设计师 Chad Jensen 于 $2010$ 年由 GMT Games 推出的硬核重策，将生态演化与冰河世纪搬上了桌面。玩家分别扮演哺乳、爬行、鸟、两栖、蛛形、昆虫六大动物纲，在一条从上到下依次结算的纵列行动版图上预摆行动棋子——提前规划适应环境、繁衍物种、迁徙领地、触发冰川扩张乃至打出强力的支配卡。由于所有行动先统一放置再按严格顺序逐一结算，任何一步被对手卡住或抽走关键生态元素，都可能让后续一整串连锁计划瞬间泡汤。
 
 作为 GMT 出品的德美融合经典，《优势物种》在核心玩家中享有极高的历史地位，以全公开信息、极高张力的直接对抗和“物竞天择”般的残酷主题贴合度著称。但它的棱角也极其锋利：负反馈机制强烈（一旦失去核心元素，整片种群会被环境直接灭绝）、局势纠缠激烈且 $4 \sim 6$ 人局动辄耗时 $3 \sim 4$ 小时，非常挑玩家心态。
 
-![](Board-Game-Heavy-Strategy/dominant-species-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Board-Game-Heavy-Strategy/dominant-species-2.jpg)

@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/Vehicle-Routing-Problem.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Vehicle-Routing-Problem.jpg
 date: 2021-05-16 16:03:31
 description: 结合 DIMACS 2023-2024 的比赛，记录了对车辆路径规划问题（Vehicle Routing Problem）的调研。
 tags: [Review, Computer Theory]
@@ -45,7 +45,7 @@ CVRP 是最经典、最简洁的 CVRP 版本。
 
 那么 CVRP 可以用下图的整数规划来描述（1表示无向图，2表示有向图）：
 
-![](Vehicle-Routing-Problem/cvrp.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Vehicle-Routing-Problem/cvrp.png)
 
 条件 1.4 看起来很像霍尔定理，我们在有向图版本里分析一下这个条件的正确性：
 
@@ -106,7 +106,7 @@ GES 给出了一个漂亮的、形式化的策略。给每一个点分配一个 
 2. 在 $G_{A,B}$ 里把所有的 $\alpha\beta~cycles$ 全都取出来，并选择一部分 $cycles$ 构成边集 $E$。
 3. 那么新的解 $C=\{A-(E \cap A)\}\cup \{E \cap B\}$。注意这个解不一定经过仓库，所以我们需要再调整一些环。
 
-![](Vehicle-Routing-Problem/eax.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Vehicle-Routing-Problem/eax.png)
 
 #### Generalized Cost Function
 
@@ -138,7 +138,7 @@ VRPTW 的拓展问题 PDPTW 限制更紧，crossover 更容易破坏解的合法
 1. 在 $\sigma_A$ 里去掉 $S_A$ 的路径集合以及 $V_{B \backslash A}$ 的点集（对应路径上边跳过它们相连），并加上 $S_B$。
 2. 在 $\sigma_A$ 里去掉 $S_A$ 的路径集合并加上 $S'_B$，$S'_B$ 是 $S_B$ 里把 $V_{B\backslash A}$ 删除后的点集（对应路径上边跳过它们相连）。
 
-![](Vehicle-Routing-Problem/srex.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Vehicle-Routing-Problem/srex.png)
 
 路径上删 $V_{B \backslash A}$ 后依然合法（因为卡车容量需求变小了，且你可以多等一会来满足 Time Windows），所以我们只需把多余的 $V_{A \backslash B}$ 也弄合法（注意里面一定是递送点/接受点成对出现的）。这时候可以直接枚举每组需求 $i$，尝试把 $(d_i,r_i)$ 插入到某个路径里去，使得满足 Time Windows 的限制且 Travel Distance 尽量的小。 如果找不到这样的合法解，那么本次遗传就失败了。
 
@@ -156,7 +156,7 @@ VRPTW 的公认数据集只有两个：[Solomon](http://web.cba.neu.edu/~msolomo
 
 Florian Arnold 在 2018 年的 [博士毕业论文](https://repository.uantwerpen.be/docman/irua/0afe42/153464.pdf) 里提出了 KGLS 算法，并和导师 Kenneth Sorensen 于 2019 年发在 Computers and Operations Research 上（*Knowledge-guided local search for the vehicle routing problem*）。算法主要是用来解决 CVRP 问题，在 X instances 上的实验结果相比于 SOTA 略逊一筹，不过速度优势明显。
 
-![](Vehicle-Routing-Problem/kgls.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Vehicle-Routing-Problem/kgls.png)
 
 **CW**：这是 Clarke 和 Wright 在 1964 年提出的 CVRP 初始化方法。设 $s_{i,j}=d_{0,i}+d_{0,j}-d_{i,j}$，把 $n^2$ 个 pair 从大到小排序（越大表示越远离 depot，需要尽快连接）。顺次枚举每组 pair，能连就连。
 

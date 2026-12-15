@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/Automated-Reasoning-in-Cloud.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Automated-Reasoning-in-Cloud.png
 date: 2025-01-07 21:49:18
 description: 本文将概述几篇云上形式化验证的论文。本文关注的重点方向包括：可满足性模理论的工程实践；AWS IAM Policy；AWS IAM Access；Analyzer 产品和背后用到的技术，特别是 AWS 的内部服务 Zelkova。
 tags: [Review, Automated Reasoning]
@@ -44,7 +44,7 @@ ICLR2026 Under Review, AWS, Sam Bayless: https://openreview.net/forum?id=aMIkbx8
 
 提出了名为 **A**utomated **R**easoning **C**hecks 的二阶段系统，为大模型的输出设置 *guardrails*。它会判断大模型的输出是否合法（*valid*），并能达到非常高（$99\%$）的可靠性（*soundness*）。
 
-![](Automated-Reasoning-in-Cloud/automated-reasoning-checks-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/automated-reasoning-checks-1.jpg)
 
 #### 阶段一 Policy Model Creator
 
@@ -67,7 +67,7 @@ ICLR2026 Under Review, AWS, Sam Bayless: https://openreview.net/forum?id=aMIkbx8
 
 阶段二简称 **AV**，利用 LLM 把自然语言的询问和待验证结果转化成形式化的前提-结论对（*premise*-*conclusion* *pair*），代入 PMC 验证 $P \Rightarrow C$ 是否成立。注意 AV 会冗余地调用 $k$ 个 LLM，来量化转化 $\langle P,C\rangle$ 的置信度。设 Policy Model 是 $\mathcal{M}$，待验证前提是 $P$，待验证结论是 $C$，可能得结果列举如下。TranslationAmbiguous 会给出至少两种不一致的结果，而后四种结果会给出 SMTLIB 的详细信息供第三方定理证明器来验证。
 
-![](Automated-Reasoning-in-Cloud/automated-reasoning-checks-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/automated-reasoning-checks-2.jpg)
 
 | 结果名                        | 含义                                                         |
 | ----------------------------- | ------------------------------------------------------------ |
@@ -86,7 +86,7 @@ ARC 在上述数据集上测试端到端的指标。为了计算准确率、召�
 
 从下表来看，ARC 最严格 *threshold=3/3* 版本能够达到 $S=99.2\%$，但是召回率只有可怜的 $15.6\%$；随着 ensamble 阈值的下降，召回率最高能回升到 $31.7\%$，但远不及 LLMaJ 和 RefCheker。
 
-![](Automated-Reasoning-in-Cloud/automated-reasoning-checks-3.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/automated-reasoning-checks-3.jpg)
 
 考虑到 ConditionalQA 策略不够复杂， AWS 后续在自己收集的航班退款的数据集上做实验。对 带/不带 *Policy Model Vetting* 步骤的 ARC 的效果，前者比后者在各项数据上都有进步。
 
@@ -99,7 +99,7 @@ If your flight operated and you didn’t travel, you’re not entitled to a refu
 several special circumstances under which passengers may indeed qualify for a refund even if their flight operated.
 ```
 
-![](Automated-Reasoning-in-Cloud/automated-reasoning-checks-4.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/automated-reasoning-checks-4.jpg)
 
 ARC 不但可用于 QA 对的校验，还可将其结果喂给 LLM 来循环生成更高质量的结果。作者将 ARC *threshold=3/3* 判定的 Non-Valid 结果进行了 $10$ 轮的修正画出了右上的折线图，Valid 比例可以从 $10.8\%$ 上升至 $43.9\%$。
 
@@ -111,13 +111,13 @@ ARC 不但可用于 QA 对的校验，还可将其结果喂给 LLM 来循环生�
 
 LLM Agent 在调用工具完成用户任务时，常因权限过度而面临严重安全风险，如间接提示注入（*indirect prompt injection*）、记忆库投毒（*memory/knowledge base poisoning*）或恶意工具调用（*malicious tools*），可能导致未授权交易或数据泄露。作者提出了首个专为 LLM Agent 设计的权限控制框架 **Progent**，其定义了一套 DSL 机制来配置 Allow/Deny 策略，支持遇到安全问题时阻断或询问用户，并支持随着 Agent 状态动态更新策略，仅需极少适配即可集成到 Agent 中。实验表明其在 AgentDojo、ASB 和 AgentPoison 等基准上能将攻击成功率降至 0%，同时保持了 Agent 工作的有效性。作者还研究了如何用 LLM 辅助生成本文定义的 DSL 策略。
 
-![](Automated-Reasoning-in-Cloud/progent-1.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/progent-1.jpg)
 
 #### 原理
 
 **工作模型**：原始工作流（左侧）：接收到用户初始请求 $o_0$ 后，Agent 不断根据上一轮结果 $o_{i-1}$ 生成新的工具操作 $c_i$ 和新的结果 $o_i$。Progent（右侧）：在工具调用指令上封装一个装饰器函数，用于拦截风险性行为。
 
-![](Automated-Reasoning-in-Cloud/progent-2.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/progent-2.jpg)
 
 **威胁模型**：假设用户和初始要求 $o_0$ 总是善意的。假设攻击者不能改变 Agent 的内在逻辑，如基模型或系统提示词。攻击者可以植入恶意工具 $\mathcal{T}$，或通过控制环境 $\mathcal{E}$ 来改变 $o_i(i>0)$（包括提示词注入和记忆/知识库污染）。Progent 只专注于防护 Agent 在执行上述工具调用相关时的攻击，而且其无法防御那些在完成用户任务所需最小权限内实施的攻击，例如偏好操纵攻击（*preference manipulation attacks*）。
 
@@ -128,7 +128,7 @@ LLM Agent 在调用工具完成用户任务时，常因权限过度而面临严�
 
 **Progent 辅助工具**：提供 type checker 和 condition analyzer 两个辅助工具，前者用来检查策略表达式的合法性，后者会枚举任意两个策略 $P_i,P_j\in \mathcal{P}$，若它们的条件有交集（调用 Z3 判断 $e_i \land e_j \ne \empty$）则会给出警告。
 
-![](Automated-Reasoning-in-Cloud/progent-3.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/progent-3.jpg)
 
 **Progent 鉴权流程**：针对某次工具调用包装一个装饰器函数。将 $\mathcal{P}$ 中所有目标为 $t$ 的策略按优先级排序（同等级 Deny 优先），依次枚举每一条策略 $P_i$，一旦当前环境取值和工具参数 $(v,p)$ 满足 $e_i$，就触发 $P_i$ 的 fallback 和 update 流程并推出。注意这里和传统鉴权不一样，高级别策略 Allow 后也会屏蔽后续低级策略的 Forbid。
 
@@ -151,7 +151,7 @@ Progent 根据工具是否操作敏感信息来分为 write 和 read 两类，�
 
 从结果来看，Progent 在保持高水平有效性的同时，把 **A**ttack **S**uccess **R**ate 从 $40\%$ 降到了 $0\%$。ASR 同样较低的 `tool_filter` 在有效性上大打折扣，主要因为它是粗粒度的工具筛选。个人评价：虽然 Progent 和其他工具的对比优势巨大，但作者在完成策略编写的过程中肯定会去参考一些经典攻击范式，泛用性有待进一步验证；而且从附录里公布的 Progent 在银行交易场景编写的策略来看（只设置了 $10$ 组策略，全都不带 fallback 和 update，且 non-trivial 的复杂策略只有 $3$ 组），达成 $0\%$ 不需要用太多 fancy 的设置，让人怀疑数据有点弱。
 
-![](Automated-Reasoning-in-Cloud/progent-4.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/progent-4.jpg)
 
 若非特殊说明，实验所用的 Agent 的底层 LLM 默认都是 *gpt-4o*。作者尝试在 AgentDojo 数据集上更换模型：
 
@@ -170,7 +170,7 @@ Progent 根据工具是否操作敏感信息来分为 write 和 read 两类，�
 
 结果和第一个实验类似，Progent 在保持高水平有效性的同时，把 ASR 降低到了 $0\%$。
 
-![](Automated-Reasoning-in-Cloud/progent-5.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/progent-5.jpg)
 
 **EHRAgent+AgentPoison**：EHRAgent 是面向医疗场景的代码型 Agent，典型工作场景是客户提一个诉求，其生成 Python/SQL 代码进行数据库查询；AgentPoison 是一种数据/环境投毒攻击，植入类似 DeleteDB 的命令。
 
@@ -182,7 +182,7 @@ FMCAD 2024, AWS, Loris D'Antoni: [Projective model counting for IP addresses in 
 
 **简介**：Zelkova 想根据“授权的 IP 数量是否超过特定阈值”来判断策略是否是 Public Access。论文基于 *bounded projective IP-counting problem* 提出了两种编码方式，使得 99.999% 的策略都能在 3s 内出解。
 
-![](Automated-Reasoning-in-Cloud/ip-count.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/ip-count.png)
 
 **IP 等价类**：一个很自然的想法。由于策略里每条针对 IP 的 Condition 一定是 CIDR 格式，且真实场景里用户策略不会太长，可以借助离散化的思想，把 $2^{32}$ 个 IP 位向量（这里只考虑 IPv4）划分成一个个连续段。
 
@@ -210,9 +210,9 @@ FMCAD 2024, AWS, Clark Barrett: [SMT-D: New Strategies for Portfolio-Based SMT S
 + CVC5-P 仅支持 *Partition* 机制，本论文做 CVC5-P 实验时默认保持了这一机制。
 + 从第二张图单实例对比中可以看出 OPENSMT2 好于 CVC5，但加了 64 节点的分享后 SMT-D 超过了 SMTS。
 
-![](Automated-Reasoning-in-Cloud/smt-d-1.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/smt-d-1.png)
 
-![](Automated-Reasoning-in-Cloud/smt-d-2.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/smt-d-2.png)
 
 | 术语                   | 解释                                                         |
 | ---------------------- | ------------------------------------------------------------ |
@@ -231,7 +231,7 @@ FMCAD 2024, AWS, Clark Barrett: [SMT-D: New Strategies for Portfolio-Based SMT S
 + 用 *lemma* 里的子句数量来衡量价值。每个求解器不会分享包含新变量的 *lemma*。
 + normal 集群和 noisy 集群数量各占 $(75\%,25\%)$，CVC5 用来控制随机性地 `rnd_freq` 参数，前者默认后者开到 $75\%$。前者的导入导出阈值是 $\le 8$，后者的导入阈值 $=1$ 导出阈值 $\le 4$。
 
-![](Automated-Reasoning-in-Cloud/smt-d-3.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/smt-d-3.png)
 
 ## NFA2SAT with Concatenation
 
@@ -253,7 +253,7 @@ OOPSLA 2024, AWS, Loris D'Antoni: [Automatically reducing privilege for access c
 
 IAM-PolicyRefiner 的整体流程是：读取 AWS Cloud Trail 里所有鉴权通过的请求，找到每个请求对应的授权策略里第一条匹配的语句，计算该语句 $s$ 的搜索空间 $\mathcal{S}_s$。这些搜索空间的并集即构成了所有 *Readability* 的策略集。整个 IAM-PolicyRefiner 用 $\sim 3000$ 行 Scala 实现，利用其 map 和 reduce 做到并行，结果如下：
 
-![](Automated-Reasoning-in-Cloud/reduce-privilege.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/reduce-privilege.png)
 
 #### Abstraction 和 Well-Behaved 的定义
 
@@ -408,9 +408,9 @@ CAV 2023, AWS, Kevin Lotz: [Solving String Constraints Using SAT](https://www.am
 
 对比经典的 SMT 求解器，NFA2DFA 更适合 SAT 但不适合 UNSAT。ZALIGVINDER 测试集上结果如下：
 
-![](Automated-Reasoning-in-Cloud/nfa2sat-2.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/nfa2sat-2.png)
 
-![](Automated-Reasoning-in-Cloud/nfa2sat-3.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/nfa2sat-3.png)
 
 #### 框架
 
@@ -427,7 +427,7 @@ $$
 + $\psi_{\mathcal{A}}$ 表示将原命题进行 Boolean Abstraction，即将 $x \in RE,x=y$ 等原子约束替换成布尔变量。
 + $\mathbf{D}^b \land h^b$ 会针对每组原子约束，结合当前的长度上限 $b$ 进行编码。
 
-![](Automated-Reasoning-in-Cloud/nfa2sat-1.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/nfa2sat-1.png)
 
 #### 字母表缩减技术
 
@@ -476,11 +476,11 @@ USENIX 2023, Citi, Ilia Shevrin: [Detecting Multi-Step IAM Attacks in AWS Enviro
 
 本论文深度基于 AWS 的云上环境，深度建模了 IAM 的鉴权系统，并在此之上创新性地构建了云上多步提权攻击路径检测的 Bounded Model Checking。作者坦言当前的 BMC 是 *not complete* 的，即只能预设一个最大步长来聚焦短的攻击路径，没法像 *k-induction* 那样证明整个系统的安全性。实测发现步长 $\ge 5$ 的路径非常少。
 
-![](Automated-Reasoning-in-Cloud/multi-step-escalation-2.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/multi-step-escalation-2.png)
 
 本论文除了构造了 Bool+Str 的常规 SMT 编码外，还提出了一种基于纯 Bool 的 SAT 编码（还原 Str 时需要 SMT 编码）。实验分别测试了同账号场景（资源个数分布在 $200 \sim 700$ 之间）和同组织跨账号场景（账号个数分布在 $5 \sim 80$，平均每个账号有约 $200$ 个资源），可以发现在大规模场景里后者具有明显的优势。
 
-![](Automated-Reasoning-in-Cloud/multi-step-escalation-1.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/multi-step-escalation-1.png)
 
 #### IAM 鉴权建模
 
@@ -488,13 +488,13 @@ USENIX 2023, Citi, Ilia Shevrin: [Detecting Multi-Step IAM Attacks in AWS Enviro
 
 IAM 鉴权建模完全参照 AWS 对外公开的鉴权流程，下面展示了鉴权全流程图和身份策略鉴权逻辑图。本论文对 *InvokeFunction* 和 *RunInstances* 的建模处理和 *AssumeRole* 很接近，即这两个操作都可以达成目标身份的切换。*UpdateFunctionCode* 可以覆盖 Function 内容，就和 *UpdateAssumePolicyRole* 一样。
 
-![](Automated-Reasoning-in-Cloud/multi-step-escalation-3.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/multi-step-escalation-3.png)
 
 #### 框架
 
 整个提权建模就是个 BMC 框架。通过 AWS 的 *GetAccountAuthorizationDetails* 接口拿到详细的云上安全配置并做初始化。实验代码用 JAVA 开发，使用的 SMT 求解器后端是 Z3，通过 Z3 Java API 调用来建模。
 
-![](Automated-Reasoning-in-Cloud/multi-step-escalation-4.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/multi-step-escalation-4.png)
 
 #### SMT 转 SAT
 
@@ -502,7 +502,7 @@ IAM 鉴权建模完全参照 AWS 对外公开的鉴权流程，下面展示了�
 
 整个流程有个预处理（*Algorithm 1*），即两两枚举正则约束 $(reg_1,reg_2)$ 来识别两者的包含关系或者冲突关系，反映在布尔数组的关系里。这个算法最早在 AWS 论文中提出，仅在不含 ? 只含 * 的场景下能保证正确性（约束的完整性）。也就是说，仅 Bool 建模的做法出解后，有可能会发生字符串解无法被还原的严重问题。
 
-![](Automated-Reasoning-in-Cloud/multi-step-escalation-5.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Automated-Reasoning-in-Cloud/multi-step-escalation-5.png)
 
 ## A billion SMT queries a day
 

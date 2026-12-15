@@ -1,6 +1,6 @@
 ---
 categories: Dev
-cover: ../post_images/Hexo-Butterfly.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Hexo-Butterfly.png
 date: 2021-09-01 08:01:07
 description: 记录了本博客采用的 Hexo/Butterfly 框架的部署配置。
 tags: [Tutorial, Web]
@@ -12,9 +12,9 @@ updated: 2025-03-05
 
 2020 年 6 月，我入坑 Hexo + Github 托管的懒人模式。Hexo 主张用 markdown 写博文，借助强大的 theme 生态来一件配置主题；而 Github 能提供服务器的挂载（虽然国内访问会不稳定）。我当时选择的主题是 Hiker。
 
-![](Hexo-Butterfly/blog1.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Hexo-Butterfly/blog1.png)
 
-![](Hexo-Butterfly/blog2.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Hexo-Butterfly/blog2.png)
 
 随着时间的推移，我不再满足于 Hiker 的风格和简单功能，于是决定从头开始配置 Hexo，并做一些记录。
 

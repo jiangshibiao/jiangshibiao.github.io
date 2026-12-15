@@ -1,6 +1,6 @@
 ---
 categories: Dev
-cover: ../post_images/vLLM.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/vLLM.jpg
 date: 2025-06-09 21:58:37
 description: 本文会介绍著名的开源推理框架 vLLM（v1）和其在昇腾上的插件。
 tags: [Python, Large Language Model]

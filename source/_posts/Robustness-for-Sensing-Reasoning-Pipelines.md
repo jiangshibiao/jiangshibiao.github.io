@@ -18,7 +18,7 @@ updated: 2020-04-07
 +   论文里介绍了一个有趣的例子：假设我们想判断一张图 $X$ 的信息。
     +   我们在 Sensing 层面设了 Dog Sensor，Cat Sensor 和 Animial Sensor 三个神经网络模型去感知，从而能得到三个概率 $p_1, p_2, p_3$，$p_i$ 表示该图 **是** 物体 $i$ 的概率。
     +   由知识和经验，我们知道猫和狗都是动物，该规律可以在 Reasoning 层面帮我们去矫正之前的概率。
-        ![](Robustness-for-Sensing-Reasoning-Pipelines/MLN_example.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Robustness-for-Sensing-Reasoning-Pipelines/MLN_example.png)
 
 #### Markov Logic Networks
 

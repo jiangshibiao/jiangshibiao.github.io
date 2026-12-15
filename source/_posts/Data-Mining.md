@@ -1,6 +1,6 @@
 ---
 categories: CS
-cover: ../post_images/Data-Mining.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Data-Mining.jpg
 date: 2020-05-11 14:38:48
 description: 最初用来记录我 2020.4-2020.6 在浙江大学上的《数据挖掘导论》这门课的知识点。此后，我将在此篇博文里整理经典机器学习（不包含深度学习）的知识。
 tags: [Course, Review, Machine Learning]
@@ -27,7 +27,7 @@ updated: 2025-09-19
 + **似然函数**（Likelihood）：$P(x|w_i)$。在已知某个参数或状态的情况下，观察到新数据的概率。
 + **后验**（Posterior）：$P(w_i|x)$。观察到新数据后，对事件发生概率的最新、最完整的信念。
 
-![](Data-Mining/Bayesian.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Mining/Bayesian.png)
 
 **最大似然决策**（**Maximum Likelihood Decision**）：用 Likelihood 预测，选择 $P(x|\omega_j)$ 最大的 $\omega_j$。
 
@@ -63,13 +63,13 @@ updated: 2025-09-19
 
 **Bayesian Estimation** 则是把参数 $\theta$ 也看做随机变量。注意到 $P(x|D)=\int _\theta P(x|\theta)P(\theta|D)$，前一项可以直接表示，所以 BE 的核心就是在给定的 $D$ 下，估计每一个 $\theta$ 的概率密度 $P(\theta|D)$（也就是 **$\theta$ 的关于 $D$ 的分布**）。
 
-![](Data-Mining/Bayesian-Estimation.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Mining/Bayesian-Estimation.png)
 
 注意到，如果 $\theta$ 在 $\hat \theta$ 处的取值特别大，$P(x|D)$ 的积分式就可以直接用 $P(x|\hat \theta)$ 来近似，这其实就是 Bayesian Estimation 退化成 Maximum‐Likelihood 了。在应用时其实很难搞出解析解，一般用数值方法做。
 
 举一个理论推导的例子，假设 $P(x|D) \sim N(\mu,\sigma^2)$，且我们知道 $\mu$ 服从分布 $N(\mu_0,\sigma_0^2)$。为了表示 $P(\theta|D)$，我们得 **再套一次贝叶斯公式**，即 $P(\theta|D) \propto P(D|\theta)P(\theta)$ （分母只是个系数不影响）。具体过程如下：
 
-![](Data-Mining/Bayesian-Estimation-Example.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Data-Mining/Bayesian-Estimation-Example.png)
 
 最后总结一下解决实际问题的 **Naïve Bayes Classifier** 步骤。
 

@@ -1,6 +1,6 @@
 ---
 categories: Study
-cover: ../post_images/Web-Identity-and-Authorization-Protocols.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Web-Identity-and-Authorization-Protocols.jpg
 date: 2026-01-04 20:15:06
 description: 本文将概述 OAuth/SAML 等经典 Web 认证和授权协议，以及它们的现代扩展。
 tags: [Review, Web, Protocols]

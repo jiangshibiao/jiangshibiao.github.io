@@ -1,6 +1,6 @@
 ---
 categories: Dev
-cover: ../post_images/Use-Linux-Gracefully.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Use-Linux-Gracefully.jpg
 date: 2021-05-04 10:39:39
 description: 记录了我对 Linux 的系统性学习。
 tags: [Digest, Linux]
@@ -170,7 +170,7 @@ rar a <name>.rar [file...]              # -p: set the password, e.g.: -p123
 
 ## vim
 
-![](Use-Linux-Gracefully/vim.jpeg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Use-Linux-Gracefully/vim.jpeg)
 
 **移动光标**：可在前面加数字表示移动的次数。
 

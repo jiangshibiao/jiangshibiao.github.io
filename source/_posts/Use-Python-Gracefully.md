@@ -1,6 +1,6 @@
 ---
 categories: Lang
-cover: ../post_images/Python-Programming.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Python-Programming.jpg
 date: 2023-08-23 23:13:40
 description: 记录了我对 Python 的系统性学习。
 tags: [Digest, Python]

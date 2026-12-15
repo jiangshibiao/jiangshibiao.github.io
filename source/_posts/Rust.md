@@ -1,6 +1,6 @@
 ---
 categories: Lang
-cover: ../post_images/Rust.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Rust.jpg
 date: 2022-05-04 09:56:47
 description: 记录了我对 Rust 语言的系统性学习。
 tags: [Digest, Rust]

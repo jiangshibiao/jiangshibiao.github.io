@@ -1,0 +1,40 @@
+# 首页顶部精选专题（2×2 四宫格）配置文件
+# 修改本文件后，刷新本地预览（或提交构建）即自动生效，无需修改任何 JS 或主题代码。
+#
+# 支持两种写法：
+#   1. 关联已有博文：只需写 post: <博文文件名不含.md>，会自动读取该博文的标题、摘要、封面图与链接；
+#      如需微调展示文案或缩略图，可叠加写 title / desc / cover 覆盖默认值。
+#   2. 自定义独立页面：直接填写 title / url / cover / desc / badge / icon。
+
+enabled: true
+heading: "精选专题 · Featured"
+hint: "桌游 · 旅途 · 光影 · 检索"
+
+items:
+  - post: Board-Game-Light-Fun
+    badge: "LIGHT GAMES · 52"
+    icon: "fas fa-dice-five"
+    title: "轻度桌游推荐"
+    desc: "52 款聚会 / 轻中度德式评分与互动筛选，BGG 重度 ≤ 2.5"
+    cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Light-Fun.jpg
+
+  - post: Board-Game-Heavy-Strategy
+    badge: "HEAVY GAMES · 44"
+    icon: "fas fa-chess-knight"
+    title: "重度桌游推荐"
+    desc: "44 款烧脑德式 / 美式策略评测与多维筛选，BGG 重度 > 2.5"
+    cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Heavy-Strategy.jpg
+
+  - badge: "FOOTPRINT · 33 城 · 144 帧"
+    icon: "fas fa-globe-asia"
+    title: "全球 & 中国旅行足迹画册"
+    desc: "33 座城市交互地图 × 城市多图轮播画册，一键直达每段旅途"
+    url: /footprint/
+    cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-10.jpg
+
+  - badge: "EXPLORE · 全站索引"
+    icon: "fas fa-compass"
+    title: "全站博文探索索引台"
+    desc: "按分类、标签、年份与关键词实时检索全站技术与生活文章"
+    url: /explore/
+    cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-07.jpg

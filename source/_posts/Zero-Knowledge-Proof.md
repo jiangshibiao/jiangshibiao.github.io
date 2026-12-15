@@ -1,6 +1,6 @@
 ---
 categories: Math
-cover: ../post_images/Zero-Knowledge-Proof.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Zero-Knowledge-Proof.png
 date: 2025-07-15 00:23:32
 description: 本篇文章试图入坑零知识证明，缓更。
 tags: [Digest, Cryptography]

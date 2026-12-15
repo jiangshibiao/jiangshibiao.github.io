@@ -1,6 +1,6 @@
 ---
 categories: CS
-cover: ../post_images/Computer-Network.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Computer-Network.png
 date: 2020-04-02 11:37:53
 description: 记录了我 2020.3-2020.6 在浙江大学上的《计算机网络》这门课的知识点。
 tags: [Course, Network]
@@ -55,13 +55,13 @@ updated: 2021-09-05
         + **N**on-**R**eturn-to-**Z**ero：高 $1$ 低 $0$
         + **NRZI**：翻转表示 $0$，不变表示 $1$
         + Manchester Encoding：由 $1$ 变 $0$ 表示 $1$，由 $0$ 变 $1$ 表示 $0$
-        + Differential Manchester Encoding：异 $0$ 同 $1$  ![](Computer-Network/DME.png)
+        + Differential Manchester Encoding：异 $0$ 同 $1$  ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/DME.png)
         + 4B/5B：不存在三个连续 $0$
-        + AMI：中间电平表示 $0$，高低表示 $1$ ![](Computer-Network/AMI.png)
+        + AMI：中间电平表示 $0$，高低表示 $1$ ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/AMI.png)
     + Passband Transmission
         + 振幅、频率、相位
         + Constellation diagrams 星座图
-        ![](Computer-Network/machine.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/machine.png)
     + Digital Modulation and Multiplexing: Code Division Multiplexing 
         + 每一个 Station 有一个 $\pm 1$ 的序列，任意两个序列正交。
         + 编码时直接把发送信号的 Station 求和 $S$。
@@ -282,7 +282,7 @@ updated: 2021-09-05
         +   Internet (inter-AS) / Intranet (intra-AS) routing: Exterior/Interior gateway protocol
     +   Fragmentation 分片；不能超过 MTU，每个必须是 $8$ 字节的倍数。
 +   IPv4 Protocol：无连接、不可靠
-    ![](Computer-Network/IPv4.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/IPv4.png)
     
     +   **Version**：IPv4/6
     +   **IHL**：表示首部长度，单位是 4B。$5 \le \text{IHL} \le 15$，即表示的最小长度是 20B。
@@ -293,7 +293,7 @@ updated: 2021-09-05
     +    **M**ore **F**ragment：MF=1 后面还有分片；MF=0 最后一片/未分片。
     +   **Fragment offset**：目前分片在电报中的相对位置。单位是 8B。
 
-![](Computer-Network/Classful-and-special-addressing.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/Classful-and-special-addressing.png)
 
 +   IP addressing
     +   Prefixes：Splitting an IP prefix into separate networks with subnetting.
@@ -311,7 +311,7 @@ updated: 2021-09-05
         +   对 NAT box 负责内外的 IP+Port 的翻译工作。
         +   NAT traversal problem: Since the mapping in the NAT box is set up by outgoing packets, incoming packets cannot be accepted until after outgoing ones.
 
-![](Computer-Network/protocol-and-ICMP.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/protocol-and-ICMP.png)
 
 +   Relevant Protocols（左上图）
     +   Internet Control Message Protocol **ICMP** 网际控制报文协议
@@ -330,10 +330,10 @@ updated: 2021-09-05
         4.  DHCP server sends address: “DHCP ack” msg
     +   Border Gateway Protocol **BGP** 协议
         +   Exterior Gateway Routing Protocol
-            ![](Computer-Network/routing-algorithm.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/routing-algorithm.png)
         +   为保证可靠传输，采用 TCP 协议（放入 TCP 报文的字段里面）
 
-![](Computer-Network/ipv6.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/ipv6.png)
 
 +   IPv6
     +   将地址从 $32$ 位或占到 $128$ 位，增加了扩展首部（提高路由器效率），校验和子段被移除（加速）。
@@ -350,7 +350,7 @@ updated: 2021-09-05
     +   区别：传输层完全应用于主机上，而网络层还应用于路由器上；传输层比网络层 **更可靠**。
 +   Primitives
     +   **Hypothetical Primitives** 见左图；现在广泛应用的 API 的是右图的 **Berkeley Socket**。
-        ![](Computer-Network/Berkeley.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/Berkeley.png)
 +   Elements of Transport Protocols
     +   Addressing
         +   NSAP: Network service access point $\to$ **IP** (32 bit)
@@ -362,7 +362,7 @@ updated: 2021-09-05
 +   User Datagram Protocol **UDP协议**
     +   发送封装后的 IP 数据报，无连接服务。没有 flow control, error control 和 retransmission。
     +   UDP 协议首部的大小是 8 B。注意 UDP Length 是包括首部的（最小 20 B）。主要应用：RTP, DNS
-        ![](Computer-Network/UDP.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/UDP.png)
     +   Real-time Transport Protocol **RTP协议**：RTP is to multiplex several real-time data streams onto a single stream of UDP packets and unicast or multicast the UDP packets.
 +   Transmission Control Protocol **TCP协议**
     +   点对点的虚连接，可靠有序，不丢失不重复，全双工通信（full duplex）。
@@ -370,7 +370,7 @@ updated: 2021-09-05
     +   TCP Header 的固定部分是 20B，可以额外加 options（注意填充成 4B 整数倍）。
         +   Window size: tell how many bytes may be sent starting at the byte acknowledged.
         +   Urgent pointer: indicate a byte offset at which urgent data are to be found. 
-        ![](Computer-Network/TCP.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/TCP.png)
     +   Nagle’s algorithm: When data come into the sender one byte at a time, just send the first byte and buffer all the rest until the outstanding byte is acknowledged. 
     +   Connection Management
         +   Establishment:  Three-way Handshake
@@ -393,7 +393,7 @@ updated: 2021-09-05
         +   Keeplive Timer 保活计时器：检测另外一端是否是 live 状态。
     +   TCP Tahoe Congestion Control 
         +   cwnd, Threshold, slow-start, congestion-avoidance
-        ![](Computer-Network/TCP_tahoe_reno.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/TCP_tahoe_reno.png)
     +   TCP Reno Congestion Control 
         +   **slow start**: When cwnd is below Threshold, window grows exponentially.
         +   **congestion-avoidance**: When cwnd is above Threshold, window grows linearly.
@@ -412,12 +412,12 @@ updated: 2021-09-05
     +   **Cached records** may be out of date.
     +   **root name servers**: There are $13$ root DNS servers, unimaginatively called *a-root-servers.net* through *m.root-servers.net*. They have information about each top-level domain.
     +   Example of a resolver looking up a remote name robot.cs.washington.edu in $10$ steps.
-        ![](Computer-Network/DNS.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/DNS.png)
 
 +   Email
     +   Message Format
         +   RFC 5322: The Internet Message format
-            ![](Computer-Network/Email_head.png)
+            ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/Email_head.png)
         +   MIME (Multipurpose Internet Mail Extensions) message format
             +   *international languages* and *media file*.
     +   Message Transfer: **SMTP** = Simple Mail Transfer Protocol
@@ -451,7 +451,7 @@ updated: 2021-09-05
         +   HTTP 1.1 with persistent connections (sequential requests) : 同一个 TCP 里请求和回复。
         +   HTTP 1.1 with persistent connections and pipeline requests: 一次可以多个请求回复。
     +   HTTP: Methods **case sensitive**
-        ![](Computer-Network/HTTP.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/HTTP.png)
     +   HTTP has built-in caching support.
         +   First strategy: page validation.
         +   Second strategy: send a GET to server to ask.
@@ -471,7 +471,7 @@ updated: 2021-09-05
 +   DIGITAL SIGNATURES
     +   use Symmetric-Key Signatures：每一个人掌握一个私钥，有一个权力中心 **BB** (Big Brother) 知道所有人的私钥。$A$ 给 $B$ 发送消息时，先加密传给 BB，它解密再加密传给 $B$.
     +   use Public key signatures：传输前套 $A$ 私钥 $B$ 公钥，解密时套 $B$ 私钥 $A$ 公钥。
-        ![](Computer-Network/Digital-Signature.png)
+        ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Computer-Network/Digital-Signature.png)
     +   Use of Message Digests: SHA, MD5
     +   message digest 消息摘要：对任意长度的序列生成对应哈希值，可以认为不同输入的哈希值不同。
 +   Management of Public Keys: X.509 is the standard for managing the certificates

@@ -131,7 +131,7 @@ updated: 2021-08-25
 		+ $\forall q \in K-H$ if $\delta(q, \rhd)=(p, b),$ then $b=\rightarrow$
 		+ $\forall q \in K-H$ and $a \in \sum,$ if $\delta(q, a)=(p, b),$ then $b \neq \rhd$
 
-![](Theory-of-Computation/configuration.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Theory-of-Computation/configuration.png)
 
 + Notation for Turing Machine
 	- $M_a$ (or simply `a`): The machine with two states that only to write $a$ on the tape.
@@ -139,13 +139,13 @@ updated: 2021-08-25
 	- Machine Combination: $M_1 \stackrel{a}{\longrightarrow} M_2$. If the scanned symbol when halting is $a$, $M_2$ starts up.
 	
 + **Example**：
-    ![](Theory-of-Computation/tm_example.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Theory-of-Computation/tm_example.png)
 
 + **Multiple tapes Turing Machine**
 	- Definition: Let $k \geq 1$ be an integer. A $k$ -tape TM is a quintuple $(K, \sum, \delta, s, H)$. The transition function $ \delta:(K-H) \times \sum^{k} \rightarrow K \times(\sum \cup\{\leftarrow, \rightarrow\})^{k}$.
 	- Conventionally, the input string is placed on the first tape, as well as the output string.
 	- Example：2-tapes copy machine：
-		![](Theory-of-Computation/2-tapes.png)
+		![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Theory-of-Computation/2-tapes.png)
 	- Theorem: Any $k-$ tapes TM $M$ has a corresponding standard machine $M \prime$ so that:
 		+ $\forall x \in \sigma \ast$, they halt in the same state and output same string.
 		+ If $M$ halts on input $x$ after $t$ steps, then $M^{\prime}$ halts on input $x$ after a number of steps which is $\mathscr{O}(t \cdot(|x|+t))$
@@ -158,11 +158,11 @@ updated: 2021-08-25
 		+ $w \notin L$ iff $M$ rejects $w$ (ends in the $no$ configuration)
 	- A language $L$ is **recursive** if $\exists$ a $\mathrm{TM}$ that decides $L$.
 	- Example:  $L=\{a^{n} b^{n} c^{n}: n \geq 0\} .$ The Turing Machine shown below decides $L$.
-		![](Theory-of-Computation/anbncn.png)
+		![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Theory-of-Computation/anbncn.png)
 	- Definition: Let $f$ be a function $f: \Sigma_{0}^{\ast} \rightarrow \Sigma_{0}^{\ast}$ . $M$ **computes** function $f$ if $\forall w \in \Sigma_{0}^{\ast}, M(w)=f(w)$. 
 	    + A function $f$ is **recursive** if $\exists$ a TM $M$ **computes** $f$.
 	    + Example: $succ(n)=n+1$. 
-	    	![](Theory-of-Computation/succ.png)
+	    	![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Theory-of-Computation/succ.png)
 	- Properties:
 		+ The recursive language is  are closed under Union, Intersection, and Complement.
 		+ .The recursive language is recursive enumerable.

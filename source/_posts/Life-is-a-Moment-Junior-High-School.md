@@ -1,6 +1,6 @@
 ---
 categories: Life
-cover: ../post_images/Life-is-a-Moment-Junior-High-School.jpg
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Life-is-a-Moment-Junior-High-School.jpg
 date: 2020-04-21 23:55:15
 description: 记录了初中校园生活的记忆片段。
 tags: [Log, Memories]
@@ -14,7 +14,7 @@ updated: 2023-07-27
 
 绍初位于越城区市中心，城市广场的对面，紧挨着原市府大楼，周围建筑密集，门口的车道常年堵车。附近有一条护城河，观赏性还是很强的——可惜那会儿满脑子都是赶路和学习。
 
-![](Life-is-a-Moment-Junior-High-School/schooldoor.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/schooldoor.jpg)
 
 如果按照小升初考试的常规途径，我当时只能去上虞市内（当时上虞市还没有改成区）的初中。上虞市里最厉害的中学是春晖中学，有俗语 *北有南开，南有春晖*，是一个十分不错的选择（升入大学的时候我特意问了一个来自南开中学的同学，他坦言并没有听说过这个俗语哈哈哈）。
 
@@ -38,7 +38,7 @@ updated: 2023-07-27
 
 周围无论是老师还是同学，似乎都一门心思地在学习。我也不甘示弱，在按时完成所有课内作业的同时，又额外买了好多“课外练习”（配套课程章节但提升难度的习题册），开启了疯狂刷题的模式。刷来刷去，极大地提高了我对课内知识的熟练度，助我成为应试教育里成功的机器人（现在看来十分不值得）。
 
-![](Life-is-a-Moment-Junior-High-School/newschool.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/newschool.jpg)
 
 上面两张图是我毕业后的学校新风貌。左图摄于 $2017$ 年，右图是 $2021.10$ 从严老师的朋友圈偷的。
 
@@ -66,7 +66,7 @@ updated: 2023-07-27
 
 班主任在每周五会发“家校联系单”，列出各科的周末作业。更重要的，最近考试名列前茅的同学都会按顺序印在上面，连同每科的详细分数，供学生和家长研究。名单长度也是很有讲究的：如果是学校的大考，那就把我班 $A$ 类生的同学都印上去；如果是班级的小考，那就划到前 $15$ 左右。无论发挥好差与否，我总是稳居第一，所以每周五发联系单时总是美滋滋的。前三名的成绩都很稳定，一般是我、尉赛德和王玥。那时我傻呵呵的不以为意，有一次和阿德闲谈时候却发现他看得很重——他认为这是靠他的能力和毅力才能稳居第二，所谓第一、第二、第三，都是要严格区分的。到了初三，王雨婷的成绩越来越稳定，在创新班资格推荐的时候居然反杀前两位，提前进入了绍兴一中。随后阿德和王玥也通过推荐生顺利和我会师。下面两张图是翻出自照片库。
 
-![](Life-is-a-Moment-Junior-High-School/grade.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/grade.jpg)
 
 初三上学期确定保送后，我立即催我妈买来最豪华的毕业纪念册（然而她只是随便买了本 555）分发给同学。时任班主任的严丽卿发现后凶巴巴地说：这样的行为会影响中考，希望这是我看到的最后一次，中考后随你们去传！我心中窃喜：还好饶过了我这一次——我现在下手能获得大家高质量的回复，等六月毕业了漫天都是留言册。作为一个性情中人，我还花了很久的时间，用另一本纪念册“逆向”对每个同学写了我想说的话，一一分发给每个同学。我已经提前把它们拍成照片存在自己的相册里了，希望日后能回忆起这段情谊。
 
@@ -100,7 +100,7 @@ $8$ 班同学给我最大的印象就是“调皮会玩”。左边寝室也全�
 
 前段时间刚和一杰见面，也是高中毕业后的第一次见面。他本科在浙财读会计，考研发挥很好，好像上了华师（记得他说超常发挥实际能上复旦）。一杰还是和以前那样，健谈，豁达，幽默，规划有致。
 
-![](Life-is-a-Moment-Junior-High-School/huangyijie.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/huangyijie.jpg)
 
 我妈一个高中同学的孩子也就读绍初，叫做陈佳禄。他在 $16$ 班，也是住校生，和我们的关系也很紧密。更神奇的是，陈佳禄妈妈竟然成功应聘为绍初的生活老师，在晚间管理我们（~~照看我们的生活~~）。
 
@@ -130,18 +130,18 @@ $8$ 班同学给我最大的印象就是“调皮会玩”。左边寝室也全�
 
 绍初有一个传统，每一届学生在初二时候会去一个技校封闭一周，称为 **学农**。那里会有专人教我们彩绘、盆栽、灭火、急救、包饺子等技能，也有很多大型的集体活动（还有真人 CS 呢！）。说白了就是一个字：玩！·
 
-![](Life-is-a-Moment-Junior-High-School/all.jpeg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/all.jpeg)
 
 上图是两张集体照，每个出镜同学我都能叫出名字（可能是量化考核统计的后遗症）。
 
-![](Life-is-a-Moment-Junior-High-School/careful.jpeg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/careful.jpeg)
 
 一幕幕温馨而美好的镜头（赛德好专注，倪梦杰的笑好可爱，我好僵硬）。
 
-![](Life-is-a-Moment-Junior-High-School/happy.jpeg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/happy.jpeg)
 
 欢声笑靥仿佛都发生在昨日（戴老师经典拍照姿势，林宸依笑得好开心，张寅津吃得好爽，我是不是在摆拍）。
 
-![](Life-is-a-Moment-Junior-High-School/toy.jpeg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Life-is-a-Moment-Junior-High-School/toy.jpeg)
 
 做娃娃也太好玩了！我们组的娃娃我带回去放书房了，然而岁月变迁已不知去向。

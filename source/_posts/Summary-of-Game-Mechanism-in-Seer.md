@@ -1,6 +1,6 @@
 ---
 categories: Fun
-cover: ../post_images/Summary-of-Game-Mechanism-in-Seer.png
+cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Summary-of-Game-Mechanism-in-Seer.png
 date: 2023-02-26 09:44:13
 description: 系统系地整理了《赛尔号》这个游戏在 PVE 方面的知识点。
 tags: [Collection, Game, Seer]
@@ -254,7 +254,7 @@ PVE 有效的 **写作威力提升实为伤害提升技能** 整理如下（威�
 
 **异常状态** 指的是在战斗中精灵所受到的弱化或控制效果，这种效果使得精灵体力流失或者技能展开受限或者无法释放技能。 橙汁有专栏介绍 [无处不在的异常状态](https://www.bilibili.com/read/cv6278378)，异域华尔兹有两篇 [异常状态和免疫异常状态](https://www.bilibili.com/read/cv12243084) 和 [异常状态的细节说明](https://www.bilibili.com/read/cv12264250) 。图标可查看 [橙汁的战斗效果图标专栏](https://www.bilibili.com/read/cv4943131)（下图贴了），注意这里缺少新更新的臣服和凝滞。
 
-![](Summary-of-Game-Mechanism-in-Seer/异常状态.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Summary-of-Game-Mechanism-in-Seer/%E5%BC%82%E5%B8%B8%E7%8A%B6%E6%80%81.png)
 
 下表按 ID 顺序汇总了异常状态的名称、效果和首次出现的精灵技能。
 
@@ -367,7 +367,7 @@ PVE 有效的 **写作威力提升实为伤害提升技能** 整理如下（威�
 
 安装技能石时有概率开出额外效果，概率随着技能石等级的提升而递减。“单属性专属特效” 举例：普通系 5% 威力翻倍、电系 10% 令对手麻痹、神秘石 10% 令对手疲惫、次元石 10% 令对手瘫痪、邪灵石 10% 先制 +1。
 
-![](Summary-of-Game-Mechanism-in-Seer/技能石.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Summary-of-Game-Mechanism-in-Seer/%E6%8A%80%E8%83%BD%E7%9F%B3.png)
 
 技能石可以 **合成**。选中四个技能石后，有概率能合出新的技能石，等级是原来的最高等级加一（所以 S 级石头不能参与合成）。合成失败时将随机损失一颗放入的技能石。当放入技能石属性全部相同时，合成成功则获得相同属性的技能石，否则会获得未知属性的技能石。合成成功率详见以下公式，其中 $P_1,P_2,P_3,P_4$ 是每一颗技能石单独的贡献，$VIP=10\%$ 表示是否是 VIP。每颗技能石对目标等级的技能石的贡献 $P_i$ 详见下表。
 $$
@@ -390,7 +390,7 @@ $$
 
 一代刻印宝石最早可以追溯到 2013 年，随着时间推移进行了多轮更新（如 2015 年新增疲惫宝石），最终演化到当前的稳定形态。目前一代宝石总共有 $13$ 种，等级从一级到十级，获得时一定是某种具体形态。关于（一代）刻印宝石，橙汁有 [详细的专栏讲解](https://www.bilibili.com/read/cv4818241)，异域华尔兹做过相应的 [总结](https://www.bilibili.com/read/cv11967690)，本章图文主要摘自两者的文章。
 
-![](Summary-of-Game-Mechanism-in-Seer/一代宝石.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Summary-of-Game-Mechanism-in-Seer/%E4%B8%80%E4%BB%A3%E5%AE%9D%E7%9F%B3.png)
 
 从上表可以发现，一代宝石的数据比较连续，只有能力等级加一宝石在十级时会发生质变，一跃提高至 $95\%$。
 
@@ -400,7 +400,7 @@ $$
 
 如果刻印被分解，镶嵌于刻印上的宝石也会被 **分解**。分解后会获得大量一级宝石，数量是合成原宝石所需的一级宝石数量 $30\%$ 上取整。宝石的合成是指数级的，当你分解了高等级的宝石后，往往能合出几乎用不完的中等级宝石（炸一个十级宝石后，则可以合成 7680 个六级宝石），这种行为被称为“**炸宝石**”。八到十级有概率镶嵌失败，所以炸宝石属于高风险高收益。容易证明，虽然八到十级的成功概率逐级递减，但期望收益逐级递增。
 
-![](Summary-of-Game-Mechanism-in-Seer/一代宝石数据.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Summary-of-Game-Mechanism-in-Seer/%E4%B8%80%E4%BB%A3%E5%AE%9D%E7%9F%B3%E6%95%B0%E6%8D%AE.png)
 
 一代刻印宝石的注意事项如下：
 
@@ -445,13 +445,13 @@ boss 的个体值和性格在不同时期是不同的。现代 boss 多为 24 �
 
 2019 年 12 月 20 日赛尔号更新了 [战斗效果图标](https://www.bilibili.com/read/cv4943131)，使得部分 boss 特性从全隐藏变为部分可见。
 
-![](Summary-of-Game-Mechanism-in-Seer/特性.png)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Summary-of-Game-Mechanism-in-Seer/%E7%89%B9%E6%80%A7.png)
 
 上面一排图标展示了可见的 boss 特性，按顺序分别为神话、疾行、封魔（封属）、锋锐、进化、腐化、格挡。
 
 2023 年 4 月 7 日赛尔号再次更新了 [战斗图标](https://www.bilibili.com/read/cv22447402)，详见 [橙汁的图解](https://www.bilibili.com/read/cv22924367)。新版图标覆盖了大多数 boss 的特性，也有了官方的命名，按下图顺序分别为：神话、迅捷、疾行、进化、腐化、物攻格挡、特攻格挡、硬化、戒备、复苏、要害探寻、驱散、致盲、锁定、属性反转、封魔、锋锐、生命汲取、愈合。这些特性的注意事项如下：
 
-![](Summary-of-Game-Mechanism-in-Seer/新特性.jpg)
+![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Summary-of-Game-Mechanism-in-Seer/%E6%96%B0%E7%89%B9%E6%80%A7.jpg)
 
 +   神话的效果是“免疫异常状态和能力下降状态，所有技能必中且 PP 无限”。神话还免疫绝命火焰等技能秒杀，海洋之心等技能百分比削血（目前有效果的百分比削血只有 **潘克多斯和斯克鲁恩的魂印**），同生共死、镇魂歌等技能特效。boss 的免疫异常状态可能会被穿，如极少数的精灵魂印（下方有列举）、被动毒特性、boss 自身的技能（如爵刻技能血契·恐）。boss 的免疫能力下降状态也可能会被穿，如反驳草率等特性、boss 自身的技能（如 h5 SPT 提亚斯技能魔能风暴） 。
 +   迅捷的效果是“所有技能先制 $+1/+2/+3/+6$”，可以和 boss 的技能先制叠加。
