@@ -3,7 +3,7 @@
  *
  *   - source/_data/featured.yml  -> Build-time Homepage 2x2 Featured Showcase
  *   - {% explore_app %}          -> Unified Categories + Tags + Years + Live Search explorer (auto-built from all posts)
- *   - {% footprint_app %}        -> Unified Interactive Footprint Map + Dual-View (Cities / 144-Photo Gallery Wall)
+ *   - {% footprint_app %}        -> Unified Interactive Footprint Map + City Multi-Photo Carousels + Region Slideshow
  *   - {% gallery_app %}          -> Standalone Gallery fallback (kept for backward compatibility on /gallery/)
  */
 
@@ -54,10 +54,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
 
   const resolved = cfg.items.map((raw) => {
     const p = raw.post ? postMap.get(String(raw.post).trim()) : null
-    let cover = raw.cover || (p && p.cover) || '/images/cover.jpg'
-    if (cover.startsWith('../post_images/')) {
-      cover = '/post_images/' + cover.slice('../post_images/'.length)
-    }
+    const cover = raw.cover || (p && p.cover) || 'https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg'
     const url = raw.url || (p ? '/' + p.path.replace(/^\/+/, '') : '#')
     const title = raw.title || (p && p.title) || '未命名专题'
     const desc = raw.desc || (p && p.description) || ''
@@ -116,10 +113,7 @@ hexo.extend.tag.register('explore_app', function () {
       const dateStr = formatMoment(p.date)
       const updatedStr = formatMoment(p.updated) || dateStr
       const year = dateStr.slice(0, 4) || '2020'
-      let cover = p.cover || ''
-      if (cover.startsWith('../post_images/')) {
-        cover = '/post_images/' + cover.slice('../post_images/'.length)
-      }
+      const cover = p.cover || ''
       cats.forEach((c) => { catCounts[c] = (catCounts[c] || 0) + 1 })
       tags.forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1 })
       yearCounts[year] = (yearCounts[year] || 0) + 1

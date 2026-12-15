@@ -3,7 +3,7 @@ title: Friendlink
 date: 2020-04-06 12:16:50
 type: "link"
 comments: true
-top_img: /images/lzw.jpg
+top_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/lzw.jpg
 ---
 
 [CS 顶会时间表](https://jackietseng.github.io/conference_call_for_paper/conferences-with-ccf.html)

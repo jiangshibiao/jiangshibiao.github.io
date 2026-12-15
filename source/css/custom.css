@@ -305,10 +305,8 @@ code, pre, .highlight, .code-lang {
 }
 
 .gallery-masonry .img-alt,
-.fp-card-cover .img-alt,
 .leaflet-popup .img-alt,
-.home-featured-section .img-alt,
-.ab-friends-photo .img-alt {
+.home-featured-section .img-alt {
   display: none !important;
 }
 
@@ -753,25 +751,6 @@ code, pre, .highlight, .code-lang {
   border-color: rgba(59, 130, 246, 0.35);
 }
 
-.fp-card-cover {
-  position: relative;
-  height: 138px;
-  overflow: hidden;
-  background: #0f172a;
-}
-
-.fp-card-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  margin: 0 !important;
-  transition: transform 0.45s ease;
-}
-
-.fp-card:hover .fp-card-cover img {
-  transform: scale(1.06);
-}
-
 .fp-card-region {
   position: absolute;
   top: 9px;
@@ -783,26 +762,6 @@ code, pre, .highlight, .code-lang {
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.56);
   backdrop-filter: blur(6px);
-}
-
-.fp-card-photos {
-  position: absolute;
-  bottom: 8px;
-  right: 9px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(6px);
-}
-
-.fp-card-body {
-  padding: 12px 14px 14px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 }
 
 .fp-card-head {
@@ -831,18 +790,6 @@ code, pre, .highlight, .code-lang {
   opacity: 0.78;
   margin: 0 0 10px;
   flex: 1;
-}
-
-.fp-card-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.78rem;
-}
-
-.fp-locate-hint {
-  color: var(--brand-accent);
-  font-weight: 600;
 }
 
 .fp-read-link {
@@ -1718,46 +1665,6 @@ code, pre, .highlight, .code-lang {
   text-overflow: ellipsis;
 }
 
-.about-link-badges {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.ab-link-date {
-  font-size: 0.68rem;
-  font-family: 'JetBrains Mono', monospace;
-  opacity: 0.56;
-}
-
-.ab-link-tag {
-  font-size: 0.66rem;
-  font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 999px;
-  line-height: 1.45;
-}
-
-.ab-link-tag.is-friend {
-  background: rgba(59, 130, 246, 0.14);
-  color: #2563eb;
-}
-
-.ab-link-tag.is-pro {
-  background: rgba(245, 158, 11, 0.16);
-  color: #d97706;
-}
-
-.ab-link-tag.is-tool {
-  background: rgba(16, 185, 129, 0.15);
-  color: #059669;
-}
-
-[data-theme='dark'] .ab-link-tag.is-friend { color: #93c5fd; }
-[data-theme='dark'] .ab-link-tag.is-pro { color: #fbbf24; }
-[data-theme='dark'] .ab-link-tag.is-tool { color: #6ee7b7; }
-
 .about-link-desc {
   font-size: 0.77rem;
   line-height: 1.42;
@@ -1941,15 +1848,6 @@ code, pre, .highlight, .code-lang {
   color: var(--brand-accent);
 }
 
-.ab-cluster-count {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--brand-accent-soft);
-  color: var(--brand-accent);
-}
-
 .ab-cluster-list {
   display: flex;
   flex-direction: column;
@@ -1988,12 +1886,6 @@ code, pre, .highlight, .code-lang {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.ab-cluster-name a {
-  color: var(--font-color) !important;
-  text-decoration: underline dotted var(--brand-accent);
-  text-underline-offset: 3px;
 }
 
 .ab-prize-group {
@@ -2142,41 +2034,6 @@ code, pre, .highlight, .code-lang {
   opacity: 0.74;
 }
 
-.ab-awards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0 26px;
-}
-
-@media (max-width: 720px) {
-  .ab-awards-grid { grid-template-columns: 1fr; }
-}
-
-.ab-award-item {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(128, 138, 156, 0.055);
-  border: 1px solid var(--glass-border);
-}
-
-.ab-award-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ab-award-year {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  font-weight: 700;
-  opacity: 0.65;
-}
-
 .ab-prize-pill {
   display: inline-flex;
   align-items: center;
@@ -2261,18 +2118,6 @@ code, pre, .highlight, .code-lang {
   border-color: rgba(180, 146, 108, 0.38);
 }
 
-.ab-award-title {
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.ab-award-title a {
-  color: var(--font-color) !important;
-  text-decoration: underline dotted var(--brand-accent);
-  text-underline-offset: 3px;
-}
-
 .ab-prob-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2328,18 +2173,4 @@ code, pre, .highlight, .code-lang {
 .ab-prob-link:hover {
   background: var(--brand-accent);
   color: #fff !important;
-}
-
-.ab-friends-photo {
-  margin: 18px 0 6px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--card-shadow-soft);
-}
-
-.ab-friends-photo img {
-  display: block;
-  width: 100%;
-  margin: 0 !important;
 }
