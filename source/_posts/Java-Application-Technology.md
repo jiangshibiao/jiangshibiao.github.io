@@ -18,7 +18,7 @@ updated: 2020-06-30
 	- No point
     - Index check
     - Auto memory management
-    ![](Java-Application-Technology/compiling order.png)
+    ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Application-Technology/compiling%20order.png)
     ![](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/Java-Application-Technology/layer.png)
 + Unique data type
 	- `char` 是 `Unicode` 存储的，每个占2字节。

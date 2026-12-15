@@ -19,18 +19,12 @@ top_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home3.jpg
 <div class="ab-photo-carousel" id="ab-photo-carousel">
   <div class="ab-pc-stage" id="ab-pc-stage">
     <div class="ab-pc-backdrop" id="ab-pc-backdrop"></div>
-    <span class="ab-pc-counter" id="ab-pc-counter">1 / 5</span>
+    <span class="ab-pc-counter" id="ab-pc-counter">1 / 33</span>
     <button type="button" class="fp-car-nav is-prev" id="ab-pc-prev" aria-label="上一张"><i class="fas fa-chevron-left"></i></button>
     <button type="button" class="fp-car-nav is-next" id="ab-pc-next" aria-label="下一张"><i class="fas fa-chevron-right"></i></button>
     <div class="ab-pc-bar">
       <span class="ab-pc-caption" id="ab-pc-caption">Moments · 点击查看大图，左右翻页浏览</span>
-      <div class="fp-car-dots" id="ab-pc-dots">
-        <span class="fp-car-dot is-active"></span>
-        <span class="fp-car-dot"></span>
-        <span class="fp-car-dot"></span>
-        <span class="fp-car-dot"></span>
-        <span class="fp-car-dot"></span>
-      </div>
+      <div class="fp-car-dots" id="ab-pc-dots"></div>
     </div>
   </div>
 </div>
@@ -246,11 +240,39 @@ Here list some of my problems.
 (function () {
   var R2 = 'https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/';
   var SLIDES = [
-    { src: R2 + 'friends-1.jpg?v=2', caption: '赛场瞬间 · 1 / 5' },
-    { src: R2 + 'home4.jpg', caption: '2019 ICPC World Finals · 2 / 5' },
-    { src: R2 + 'friends-2.jpg?v=2', caption: '美好时光 · 3 / 5' },
-    { src: R2 + 'friends-3.jpg?v=2', caption: '校园同行 · 4 / 5' },
-    { src: R2 + 'friends-4.jpg?v=2', caption: '挚友合影 · 5 / 5' }
+    { src: R2 + 'friends-1.jpg?v=2', caption: '赛场瞬间 · 1 / 33' },
+    { src: R2 + 'home4.jpg', caption: '2019 ICPC World Finals · 2 / 33' },
+    { src: R2 + 'friends-2.jpg?v=2', caption: '美好时光 · 3 / 33' },
+    { src: R2 + 'friends-3.jpg?v=2', caption: '校园同行 · 4 / 33' },
+    { src: R2 + 'friends-4.jpg?v=2', caption: '挚友合影 · 5 / 33' },
+    { src: R2 + 'about/0914-我在珊瑚花园.jpg', caption: '0914-我在珊瑚花园 · 6 / 33' },
+    { src: R2 + 'about/我在海边.jpg', caption: '我在海边 · 7 / 33' },
+    { src: R2 + 'about/我在沙滩边.jpg', caption: '我在沙滩边 · 8 / 33' },
+    { src: R2 + 'about/我抓到鱼.jpg', caption: '我抓到鱼 · 9 / 33' },
+    { src: R2 + 'about/我躺沙发.jpg', caption: '我躺沙发 · 10 / 33' },
+    { src: R2 + 'about/我在雨林区.jpg', caption: '我在雨林区 · 11 / 33' },
+    { src: R2 + 'about/我和大面包树.jpg', caption: '我和大面包树 · 12 / 33' },
+    { src: R2 + 'about/我在双子塔前.jpg', caption: '我在双子塔前 · 13 / 33' },
+    { src: R2 + 'about/我在蓝派咖啡.jpg', caption: '我在蓝派咖啡 · 14 / 33' },
+    { src: R2 + 'about/我在太平山顶.jpg', caption: '我在太平山顶 · 15 / 33' },
+    { src: R2 + 'about/我在维港.jpg', caption: '我在维港 · 16 / 33' },
+    { src: R2 + 'about/我在道顿堀.jpg', caption: '我在道顿堀 · 17 / 33' },
+    { src: R2 + 'about/我在八坂神社.jpg', caption: '我在八坂神社 · 18 / 33' },
+    { src: R2 + 'about/我在清水寺.jpg', caption: '我在清水寺 · 19 / 33' },
+    { src: R2 + 'about/我在伏见稻荷大社.jpg', caption: '我在伏见稻荷大社 · 20 / 33' },
+    { src: R2 + 'about/我和伏见稻荷大社狐狸石像.jpg', caption: '我和伏见稻荷大社狐狸石像 · 21 / 33' },
+    { src: R2 + 'about/我和林克.jpg', caption: '我和林克 · 22 / 33' },
+    { src: R2 + 'about/我和超梦.jpg', caption: '我和超梦 · 23 / 33' },
+    { src: R2 + 'about/我们在玉龙雪山顶.jpg', caption: '我们在玉龙雪山顶 · 24 / 33' },
+    { src: R2 + 'about/我在洱海边.jpg', caption: '我在洱海边 · 25 / 33' },
+    { src: R2 + 'about/我在喜洲古镇.jpg', caption: '我在喜洲古镇 · 26 / 33' },
+    { src: R2 + 'about/我在你好宏村.jpg', caption: '我在你好宏村 · 27 / 33' },
+    { src: R2 + 'about/我在指点江山.jpg', caption: '我在指点江山 · 28 / 33' },
+    { src: R2 + 'about/我在湘江边.jpg', caption: '我在湘江边 · 29 / 33' },
+    { src: R2 + 'about/我在栏杆前.jpg', caption: '我在栏杆前 · 30 / 33' },
+    { src: R2 + 'about/我遥指光明顶.jpg', caption: '我遥指光明顶 · 31 / 33' },
+    { src: R2 + 'about/冲刺.jpg', caption: '冲刺 · 32 / 33' },
+    { src: R2 + 'about/校长给我颁奖.jpg', caption: '校长给我颁奖 · 33 / 33' }
   ];
   var idx = 0;
   var stage = document.getElementById('ab-pc-stage');
@@ -261,6 +283,14 @@ Here list some of my problems.
   var prevBtn = document.getElementById('ab-pc-prev');
   var nextBtn = document.getElementById('ab-pc-next');
   if (!stage) return;
+
+  if (dots) {
+    SLIDES.forEach(function (_, i) {
+      var dot = document.createElement('span');
+      dot.className = 'fp-car-dot' + (i === 0 ? ' is-active' : '');
+      dots.appendChild(dot);
+    });
+  }
 
   var img = document.createElement('img');
   img.className = 'ab-pc-img no-lightbox';

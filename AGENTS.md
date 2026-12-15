@@ -13,10 +13,11 @@
    - 若需 `git push` 发布，确保本机已配置 GitHub SSH Key 或 HTTPS Credential。
 2. **克隆并安装依赖**（无需全局安装 `hexo-cli`）：
    ```bash
-   git clone https://github.com/jiangshibiao/jiangshibiao.github.io.git
+   git clone --filter=blob:none https://github.com/jiangshibiao/jiangshibiao.github.io.git
    cd jiangshibiao.github.io
    npm ci
    ```
+   仓库历史包含已迁移的大体积图片，使用 blobless clone 可保留完整提交历史并跳过历史 Blob；后续需要旧文件时，Git 会自动按需拉取。
 3. **配置 Cloudflare R2 凭证**（仅在需要上传/管理 R2 媒体资源时必需；纯改文案/代码可跳过）：
    - 复制根目录模板 `.env.r2.example` 为 `.env.r2`（已在 `.gitignore` 中，严禁入库）。
    - Cloudflare 控制台快捷入口（查看 Account ID、Bucket 配置或新建/重置 API Key）：
