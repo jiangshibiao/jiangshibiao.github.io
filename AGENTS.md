@@ -33,10 +33,10 @@
      npm run r2:status
      ```
 4. **本地开发预览、写作与发布标准流程**：
-   - **上传新图/视频至 R2**：`npm run r2:upload -- <本地文件或目录> --prefix posts/<Post-Slug>`（封面图用 `--prefix covers`），脚本会自动校验 9.5 GB 熔断并输出可直接粘贴的 Markdown / `{% video %}`。
+   - **写作期配图策略（先本地，发布前再上 R2）**：草稿与迭代修改阶段如需插入新图片，**先在本地目录插入并预览调整**（如暂存至 `source/_posts/<Post-Slug>/`），待图片与排版全部定稿、准备发布上线前，再统一用 `npm run r2:upload -- <本地文件或目录> --prefix posts/<Post-Slug>`（封面图用 `--prefix covers`）上传至 R2 并替换为 R2 URL，随后删除本地图片副本（避免草稿阶段在 R2 产生冗余垃圾文件，也确保不向 Git 提交大图）。脚本会自动校验 9.5 GB 熔断并输出可直接粘贴的 Markdown / `{% video %}`。
    - **编写或修改博文**：编辑 `source/_posts/<Post-Slug>.md`（补齐 `title` / `date` / `updated` / `categories` / `tags` / `cover` / `description`），站内链接一律写根相对路径 `/<Post-Slug>/`。
    - **本地预览与构建自检**：`npx hexo server`（访问 `http://localhost:4000/`）；修改 `scripts/`、`_config*.yml` 或 `source/_data/*.yml` 后若未热更新，执行 `npx hexo clean && npx hexo server`；发布前可用 `npm run build`（即 `npx hexo generate`）确认全站静态生成零报错。
-   - **发布上线（仅在用户明确指令后执行）**：`git status` 确认无草稿/临时文件 → 精准 `git add` & `git commit` → `git push origin master`，触发 GitHub Actions 自动构建并部署到 GitHub Pages（进度页：[`https://github.com/jiangshibiao/jiangshibiao.github.io/actions`](https://github.com/jiangshibiao/jiangshibiao.github.io/actions)）。
+   - **发布上线（仅在用户明确指令后执行）**：`git status` 确认无草稿、无未迁移的本地大图/临时文件 → 精准 `git add` & `git commit` → `git push origin master`，触发 GitHub Actions 自动构建并部署到 GitHub Pages（进度页：[`https://github.com/jiangshibiao/jiangshibiao.github.io/actions`](https://github.com/jiangshibiao/jiangshibiao.github.io/actions)）。
 
 ---
 

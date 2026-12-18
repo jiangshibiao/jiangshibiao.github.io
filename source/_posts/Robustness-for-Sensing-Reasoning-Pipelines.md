@@ -56,7 +56,7 @@ updated: 2020-04-07
     +   设 $Y(\beta)=\max \{Y^{+}(\beta, x), Y^{-}(\beta, x)\}$，则 $Y(\beta)$ 由 $e^{\beta}$ 和 $R$ 的大小关系决定。
     +    $Y$ 函数满足：在 $[0, \log R-x / 2]$ 上升，$[\log R-x / 2, \log R]$ 下降，$[\log R, \log R+$ $x / 2]$ 上升, $[\log R+x / 2, \infty)$ 下降。
 
-+   **我们希望用 ROBUSTNESS 的结果估计 $R$，这样 COUNTING 问题的答案就是 $\mathbf{E}_{\sigma \sim \pi_{\alpha}}[Q(\sigma)]=\frac{1}{1+R}$ **
++   **我们希望用 ROBUSTNESS 的结果估计 $R$，这样 COUNTING 问题的答案就是 $\mathbf{E}_{\sigma \sim \pi_{\alpha}}[Q(\sigma)]=\frac{1}{1+R}$**
     1.   假设 $x$ 是一个已知的 $O(\varepsilon_{c})$ 的定值
     2.   首先，如果分布 $\beta$ 已经确定，我们可以二分 $\delta$ + 调用判定，求出误差小于 $\varepsilon_{c}$ 的 $\delta$，也即 $Y(\beta)$ 的值。
     3.   我们已经知道了 $Y$ 函数的性质，可以再套一个二分去找极大值点 $\beta_0$，使得 $Y(\beta_{0}) \geq \frac{e^{x / 2}-1}{e^{x / 2}+1}-\varepsilon_{0}$。

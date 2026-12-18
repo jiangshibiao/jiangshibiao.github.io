@@ -5,16 +5,16 @@ date: 2026-11-30 10:00:00
 description: 按领域梳理主流大模型评测的任务设计、评分口径、开放范围、维护状态与第三方独立审计线索。
 tags: [Review, LLM]
 title: 大模型 Benchmark 图鉴
-updated: 2026-12-14
+updated: 2026-12-17
 ---
 
 本文按能力维度梳理主流大模型的公开评测基准，覆盖任务设计、评分方式、开放范围、维护状态与第三方质量审计线索。全篇分为九章——**知识与推理、数学与科学、编程与工程、Agent 与工具、职业与专业、视觉／多模态与长文、安全与指令、综合与偏好**、**物理世界与机器人**。
 
 正文优先收录被多家前沿实验室反复引用的现役评测，以及历史上奠定范式的核心基线；每章内部按厂商采用度星级（1—5⭐️）由高到低排列，其余细分任务、早期项目与补充基线汇总在文末附录。整理和核对版本、判分器与题目质量线索时，主要参考了 [Benchmark Almanac](https://www.benchmarkalmanac.com/)、[BenchmarkList](https://benchmarklist.com/benchmarks/)、[BenchLM](https://benchlm.ai/benchmarks) 等公开聚合目录，以及 [Benchmarks’ Last Exam](https://benchmarks-last-exam.com/benchmarks/) 与 [Epoch AI Benchmark Reviews](https://epoch.ai/benchmarks) 的独立质量审查，再尽量回溯至原论文和官方仓库。
 
-![主流前沿大模型综合能力总览与八大领域分布](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/frontier-overview-v1-dashboard.png?v=2)
+![主流前沿大模型综合能力总览与八大领域分布](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/frontier-overview-v1-dashboard.png?v=3)
 
-> 整理完这套榜单后，我从除了《物理世界与机器人》的前八章中选取了 56 项榜单（要求至少有 4 款模型使用了该榜单进行了测评，并对新纳入榜单附带饱和度与同机构集中度护栏），把他们的公开评测结果汇总成了上面这张主流前沿模型的综合能力总览。具体的评分口径、聚合算法与多组偏差实验单独拆成了另一篇文章：[《大模型通用能力排名》](/AI-Benchmarks-Ranking/)。
+> 整理完这套榜单后，我从除了《物理世界与机器人》的前八章中选取了 54 项榜单（要求至少有 4 款模型使用了该榜单进行了测评，并对新纳入榜单附带饱和度与同机构集中度护栏），把他们的公开评测结果汇总成了上面这张主流前沿模型的综合能力总览。具体的评分口径、聚合算法与多组偏差实验单独拆成了另一篇文章：[《大模型通用能力排名》](/AI-Benchmarks-Ranking/)。
 
 **常用指标**：`Accuracy / pass@1`（单次成功率）、`pass@k`（$k$ 次候选中至少成功一次）、`mean@k`（$k$ 次均值）、`pass^k`（同题重复 $k$ 次全部成功，衡量稳定性）、`best-of-k`（$k$ 次选优，须看选择器条件）、`Strict / All-pass`（全条件通过）与 `Partial / Mean Pass`（部分得分聚合）、`成对胜率` 及 `Elo / Bradley–Terry`（相对能力评分）。
 
@@ -89,7 +89,7 @@ updated: 2026-12-14
 
 [致知](https://llm2014.github.io/llm_benchmark/) 由 [toyama nao](https://www.zhihu.com/people/toyama) 在逻辑／推理榜中用中文私有题跟踪规则归纳、状态操作、多轮线索利用等非常规任务。题库长期不超过 28 题、270 个用例，每月换题。按题归一化计分；十月对超过 80K／128K 推理 token 的简单／复杂题扣分，最多扣单题一半。“上限探索”以最佳已知解为满分，后来突破会重算旧分。
 
-[![致知 2026 年 12 月逻辑榜，按中位分数降序排列的前 16 行](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/toyama-2026-12.png?v=2)](https://llm2014.github.io/llm_benchmark/)
+[![致知 2026 年 12 月逻辑榜，按中位分数降序排列的前 16 行](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/AI-Benchmarks/toyama-2026-12.png?v=3)](https://llm2014.github.io/llm_benchmark/)
 
 *致知网站 2026 年 12 月逻辑榜，按中位分降序截取。点击查看[完整榜单](https://llm2014.github.io/llm_benchmark/)。*
 

@@ -1,40 +1,53 @@
 # 首页顶部精选专题（2×2 四宫格）配置文件
 # 修改本文件后，刷新本地预览（或提交构建）即自动生效，无需修改任何 JS 或主题代码。
 #
-# 支持两种写法：
+# 支持三种写法：
 #   1. 关联已有博文：只需写 post: <博文文件名不含.md>，会自动读取该博文的标题、摘要、封面图与链接；
 #      如需微调展示文案或缩略图，可叠加写 title / desc / cover 覆盖默认值。
 #   2. 自定义独立页面：直接填写 title / url / cover / desc / badge / icon。
+#   3. 双入口并排卡（split）：在单张卡框内左右 50/50 放置两个独立链接（每项均支持 post / {{table_rows}}）。
+
+# 支持动态统计占位符（构建期自动计算，无需手改数字）：
+#   {{table_rows}}       关联博文首个评分表格的行数（如轻/重度桌游款数）
+#   {{footprint_cities}} source/_data/footprint.yml 城市数
+#   {{gallery_photos}}   source/_data/gallery.yml 精选照片帧数
+#   {{post_count}}       全站博文总数
 
 enabled: true
 heading: "精选专题 · Featured"
-hint: "桌游 · 旅途 · 光影 · 检索"
+hint: "桌游 · 算法 · 足迹 · 检索"
 
 items:
-  - post: Board-Game-Light-Fun
-    badge: "LIGHT GAMES · 52"
-    icon: "fas fa-dice-five"
-    title: "轻度桌游推荐"
-    desc: "52 款聚会 / 轻中度德式评分与互动筛选，BGG 重度 ≤ 2.5"
-    cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Light-Fun.jpg
+  - split:
+      - post: Board-Game-Light-Fun
+        badge: "LIGHT · {{table_rows}}"
+        icon: "fas fa-dice-five"
+        title: "轻度桌游推荐"
+        desc: "聚会 / 轻德，重度 ≤ 2.5"
+        cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Light-Fun.jpg
+      - post: Board-Game-Heavy-Strategy
+        badge: "HEAVY · {{table_rows}}"
+        icon: "fas fa-chess-knight"
+        title: "重度桌游推荐"
+        desc: "烧脑策略，重度 > 2.5"
+        cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Heavy-Strategy.jpg
 
-  - post: Board-Game-Heavy-Strategy
-    badge: "HEAVY GAMES · 44"
-    icon: "fas fa-chess-knight"
-    title: "重度桌游推荐"
-    desc: "44 款烧脑德式 / 美式策略评测与多维筛选，BGG 重度 > 2.5"
-    cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Heavy-Strategy.jpg
+  - post: OI-ICPC-Advanced-Algorithms
+    badge: "ALGO · OI / ICPC"
+    icon: "fas fa-code-branch"
+    title: "OI/ICPC 进阶算法整理"
+    desc: "跳过基础套路，聚焦高阶算法模型、经典难题与现代竞赛前沿技术"
 
-  - badge: "FOOTPRINT · 33 城 · 144 帧"
+  - badge: "FOOTPRINT · {{footprint_cities}} 城 · {{gallery_photos}} 帧"
     icon: "fas fa-globe-asia"
     title: "全球 & 中国旅行足迹画册"
-    desc: "33 座城市交互地图 × 城市多图轮播画册，一键直达每段旅途"
+    desc: "{{footprint_cities}} 座城市交互地图 × 城市多图轮播画册，一键直达每段旅途"
     url: /footprint/
     cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-10.jpg
 
-  - badge: "EXPLORE · 全站索引"
+  - badge: "EXPLORE · {{post_count}} 篇"
     icon: "fas fa-compass"
     title: "全站博文探索索引台"
-    desc: "按分类、标签、年份与关键词实时检索全站技术与生活文章"
+    desc: "按分类、标签、年份与关键词实时检索全站 {{post_count}} 篇技术与生活文章"
     url: /explore/
     cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-07.jpg

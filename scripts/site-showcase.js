@@ -45,6 +45,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
 
   const postMap = new Map()
   const posts = hexo.locals.get('posts')
+  const postCount = posts ? posts.length : 0
   if (posts) {
     posts.forEach((p) => {
       const slug = (p.slug || '').replace(/^.*\//, '')
@@ -52,23 +53,86 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     })
   }
 
-  const resolved = cfg.items.map((raw) => {
+  const fpCities = siteData.footprint && Array.isArray(siteData.footprint.places)
+    ? siteData.footprint.places.length
+    : 0
+  const glPhotos = siteData.gallery && Array.isArray(siteData.gallery.photos)
+    ? siteData.gallery.photos.length
+    : 0
+
+  function countFirstTableRows(post) {
+    const raw = (post && (post.raw || post._content)) || ''
+    if (!raw) return 0
+    const lines = raw.split(/\r?\n/)
+    let inTable = false
+    let rows = 0
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim()
+      if (!inTable) {
+        if (/^\|[\s:|-]+\|$/.test(line) && line.includes('---') || /^\|(\s*:?-+:?\s*\|)+$/.test(line)) {
+          inTable = true
+        }
+      } else {
+        if (line.startsWith('|')) rows++
+        else if (rows > 0) break
+      }
+    }
+    return rows
+  }
+
+  function interpolate(str, vars) {
+    return String(str || '').replace(/\{\{(\w+)\}\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ''))
+  }
+
+  function resolveItem(raw) {
     const p = raw.post ? postMap.get(String(raw.post).trim()) : null
+    const vars = {
+      post_count: postCount,
+      footprint_cities: fpCities,
+      gallery_photos: glPhotos,
+      table_rows: p ? countFirstTableRows(p) : 0
+    }
     const cover = raw.cover || (p && p.cover) || 'https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg'
     const url = raw.url || (p ? '/' + p.path.replace(/^\/+/, '') : '#')
-    const title = raw.title || (p && p.title) || '未命名专题'
-    const desc = raw.desc || (p && p.description) || ''
-    const badge = raw.badge || (p && p.categories && p.categories.length ? String(p.categories.data[0].name).toUpperCase() : 'FEATURED')
+    const title = interpolate(raw.title || (p && p.title) || '未命名专题', vars)
+    const desc = interpolate(raw.desc || (p && p.description) || '', vars)
+    const badge = interpolate(
+      raw.badge || (p && p.categories && p.categories.length ? String(p.categories.data[0].name).toUpperCase() : 'FEATURED'),
+      vars
+    )
     const icon = raw.icon || 'fas fa-star'
     return { title, desc, url, cover, badge, icon }
+  }
+
+  const resolved = cfg.items.map((raw) => {
+    if (Array.isArray(raw.split) && raw.split.length) {
+      return { isSplit: true, halves: raw.split.map(resolveItem) }
+    }
+    return resolveItem(raw)
   })
 
   const heading = cfg.heading || '精选专题 · Featured'
   const hint = cfg.hint || ''
 
   const cardsHtml = resolved
-    .map(
-      (c) =>
+    .map((c) => {
+      if (c.isSplit) {
+        const halvesHtml = c.halves
+          .map(
+            (h) =>
+              `<a class="hf-split-half" href="${escAttr(h.url)}">` +
+                `<img class="hf-card-bg no-lightbox" src="${escAttr(h.cover)}" alt="${escAttr(h.title)}" loading="eager">` +
+                `<div class="hf-card-body">` +
+                  `<span class="hf-badge"><i class="${escAttr(h.icon)}"></i> ${escHtml(h.badge)}</span>` +
+                  `<h3 class="hf-card-title">${escHtml(h.title)}</h3>` +
+                  `<p class="hf-card-desc">${escHtml(h.desc)}</p>` +
+                `</div>` +
+              `</a>`
+          )
+          .join('')
+        return `<div class="hf-card hf-card-split">${halvesHtml}</div>`
+      }
+      return (
         `<a class="hf-card" href="${escAttr(c.url)}">` +
           `<img class="hf-card-bg no-lightbox" src="${escAttr(c.cover)}" alt="${escAttr(c.title)}" loading="eager">` +
           `<div class="hf-card-body">` +
@@ -77,7 +141,8 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
             `<p class="hf-card-desc">${escHtml(c.desc)}</p>` +
           `</div>` +
         `</a>`
-    )
+      )
+    })
     .join('')
 
   const sectionHtml =

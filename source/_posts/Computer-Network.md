@@ -286,7 +286,7 @@ updated: 2021-09-05
     
     +   **Version**：IPv4/6
     +   **IHL**：表示首部长度，单位是 4B。$5 \le \text{IHL} \le 15$，即表示的最小长度是 20B。
-    +    **differentiated services **：优先级。
+    +    **differentiated services**：优先级。
     +   **Total length**：header 和 data 的总长度，单位是 1B。理论最大值是 65535，不过并达不到。
     +   **Identification**：当前 telegram 的 ID 号。被分片的数据拥有同一个数值。
     +   **D**on't **F**ragment：DF=1 禁止分片；DF=0 允许分片。
@@ -321,7 +321,7 @@ updated: 2021-09-05
         +   从 IP 地址到 MAC 地址的转换。
         +   子网内：在子网内广播 ARP 请求分组，对应目标地址单播响应请求。
         +   非子网内：先用 ARP 协议获得网关地址，路由器跳到目标网络，再用一次 ARP 获取目标地址。
-    +   Dynamic Host Configuration Protocol **DHCP **动态主机配置协议
+    +   Dynamic Host Configuration Protocol **DHCP** 动态主机配置协议
         +   即插即用的机制，主机可以从服务器动态获取 IP地址、子网掩码、默认网关。
         +   属于应用层协议，使用客户/服务器方式，通过广播交互，基于 UDP。
         1.  host broadcasts “DHCP discover” msg 

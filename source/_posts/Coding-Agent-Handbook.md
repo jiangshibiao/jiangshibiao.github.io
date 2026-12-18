@@ -3,7 +3,7 @@ categories: Study
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Coding-Agent-Handbook.jpg
 date: 2026-08-07 00:40:46
 description: 本文将围绕 Claude Code、Codex、Kimi Code 三家产品进行功能对比。
-tags: [Review, Coding，LLM]
+tags: [Review, Coding, LLM]
 title: Coding Agent 速查手册
 updated: 2026-08-07
 ---

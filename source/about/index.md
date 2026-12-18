@@ -19,7 +19,7 @@ top_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home3.jpg
 <div class="ab-photo-carousel" id="ab-photo-carousel">
   <div class="ab-pc-stage" id="ab-pc-stage">
     <div class="ab-pc-backdrop" id="ab-pc-backdrop"></div>
-    <span class="ab-pc-counter" id="ab-pc-counter">1 / 33</span>
+    <span class="ab-pc-counter" id="ab-pc-counter"></span>
     <button type="button" class="fp-car-nav is-prev" id="ab-pc-prev" aria-label="上一张"><i class="fas fa-chevron-left"></i></button>
     <button type="button" class="fp-car-nav is-next" id="ab-pc-next" aria-label="下一张"><i class="fas fa-chevron-right"></i></button>
     <div class="ab-pc-bar">
@@ -69,65 +69,71 @@ top_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home3.jpg
 <div class="about-links-grid">
   <a class="about-link-card" href="https://eluvk.github.io/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">eluvk</span></div>
-    <div class="about-link-desc">AI Coding、工程实践与桌游随笔</div>
+    <div class="about-link-desc">AI Coding、工程与桌游笔记</div>
   </a>
   <a class="about-link-card" href="https://huangyangyi.github.io/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">Yangyi Huang</span></div>
-    <div class="about-link-desc">竺可桢学院混合班</div>
+    <div class="about-link-desc">CUHK 博士 · 大模型推理研究</div>
   </a>
   <a class="about-link-card" href="https://johann.wang/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">Johann</span></div>
-    <div class="about-link-desc">竺可桢学院混合班，NTU 博士 / Senior Researcher</div>
+    <div class="about-link-desc">腾讯混元高级研究员主页</div>
   </a>
   <a class="about-link-card" href="https://www.cnblogs.com/clrs97/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">Claris</span></div>
-    <div class="about-link-desc">海量 OI/ACM 相关的题目</div>
+    <div class="about-link-desc">海量 OI/ACM 题解与命题集</div>
   </a>
   <a class="about-link-card" href="https://miaochenlu.github.io/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">miaochenlu</span></div>
-    <div class="about-link-desc">数学 &amp; 计算机科学 &amp; 计算机体系结构</div>
+    <div class="about-link-desc">数据结构、OS 与分布式系统</div>
   </a>
   <a class="about-link-card" href="https://jtjl.github.io/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">JTJL</span></div>
-    <div class="about-link-desc">美食博主 &amp; 算法</div>
+    <div class="about-link-desc">Random 料理实验室与算法</div>
   </a>
   <a class="about-link-card" href="https://heyshb.github.io/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">shb</span></div>
-    <div class="about-link-desc">这人实在太懒了</div>
+    <div class="about-link-desc">图神经网络与线性代数笔记</div>
   </a>
   <a class="about-link-card" href="https://www.cnblogs.com/tsreaper/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">Tsreaper</span></div>
-    <div class="about-link-desc">运筹学资料 &amp; 工程技术实践</div>
+    <div class="about-link-desc">组合优化、运筹学与 Linux</div>
   </a>
 </div>
 
 <div class="about-links-grid">
+  <a class="about-link-card is-tech" href="https://spaces.ac.cn/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">科学空间</span></div>
+    <div class="about-link-desc">苏剑林 · 数学与大模型推导</div>
+  </a>
   <a class="about-link-card is-tech" href="https://lilianweng.github.io/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">Lilian Weng</span></div>
-    <div class="about-link-desc">OpenAI 工作的大佬，分享了大量深度学习知识</div>
+    <div class="about-link-desc">大模型、RL 与深度学习长文</div>
   </a>
-  <a class="about-link-card is-tech" href="https://www.cnblogs.com/Elegia/" target="_blank" rel="noopener">
-    <div class="about-link-head"><span class="about-link-name">Elegia (博客园)</span></div>
-    <div class="about-link-desc">泛 OI/ACM 的技术前沿分享之二</div>
-  </a>
+  <div class="about-link-card is-tech is-multi">
+    <div class="about-link-head">
+      <span class="about-link-name">Elegia</span>
+      <span class="about-link-sublinks">
+        <a href="https://www.cnblogs.com/Elegia/" target="_blank" rel="noopener">博客园</a>
+        <a href="https://blog.csdn.net/EI_Captain" target="_blank" rel="noopener">CSDN</a>
+      </span>
+    </div>
+    <div class="about-link-desc">EI 题目目录与前沿算法笔记</div>
+  </div>
   <a class="about-link-card is-tech" href="https://aandds.com/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">cig01</span></div>
-    <div class="about-link-desc">梦想中技术博客的样子</div>
-  </a>
-  <a class="about-link-card is-tech" href="https://blog.csdn.net/EI_Captain" target="_blank" rel="noopener">
-    <div class="about-link-head"><span class="about-link-name">Elegia (CSDN)</span></div>
-    <div class="about-link-desc">泛 OI/ACM 的技术前沿分享之一</div>
+    <div class="about-link-desc">密码学、ZKP 与底层系统笔记</div>
   </a>
 </div>
 
 <div class="about-links-grid">
   <a class="about-link-card is-self" href="https://www.cnblogs.com/jiangshibiao/" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">我的博客园</span></div>
-    <div class="about-link-desc">记录了大学的刷题记录和一些生活随感</div>
+    <div class="about-link-desc">大学刷题、游记与生活随笔</div>
   </a>
   <a class="about-link-card is-self" href="https://blog.csdn.net/jiangshibiao" target="_blank" rel="noopener">
     <div class="about-link-head"><span class="about-link-name">我的 CSDN</span></div>
-    <div class="about-link-desc">中学的 OI 博客（代码风格丑陋，已废弃）</div>
+    <div class="about-link-desc">中学 OI 时期旧博客（归档）</div>
   </a>
 </div>
 
@@ -174,10 +180,10 @@ top_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home3.jpg
     <div class="ab-cluster-list">
       <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2023–2025</span><span class="ab-cluster-name">ICPC Asia Regional, Hangzhou Station (non-official)</span></div><span class="ab-prize-pill is-gold">Gold Medal ×3</span></div>
       <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2019</span><span class="ab-cluster-name">ICPC World Finals</span></div><span class="ab-prize-pill"><i class="fas fa-globe"></i>Rank 21st</span></div>
-      <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2018</span><span class="ab-cluster-name">ICPC Beijing / Nanning / EC-Final</span></div><div class="ab-prize-group"><span class="ab-prize-pill is-podium"><i class="fas fa-trophy"></i>Second Runner-up ×2</span><span class="ab-prize-pill is-gold">First Prize ×1</span></div></div>
+      <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2018</span><span class="ab-cluster-name">ICPC Beijing / Nanjing / EC-Final</span></div><div class="ab-prize-group"><span class="ab-prize-pill is-podium"><i class="fas fa-trophy"></i>Second Runner-up ×2</span><span class="ab-prize-pill is-gold">First Prize ×1</span></div></div>
       <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2018</span><span class="ab-cluster-name">Zhejiang University Programming Contest</span></div><span class="ab-prize-pill is-champion"><i class="fas fa-crown"></i>Champion</span></div>
       <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2018</span><span class="ab-cluster-name">Zhejiang Provincial Collegiate Programming Contest</span></div><span class="ab-prize-pill is-podium"><i class="fas fa-trophy"></i>Runner-up</span></div>
-      <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2017</span><span class="ab-cluster-name">ICPC Beijing / Nanjing / EC-Final</span></div><span class="ab-prize-pill is-gold">First Prize ×3</span></div>
+      <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2017</span><span class="ab-cluster-name">ICPC Beijing / Nanning / EC-Final</span></div><span class="ab-prize-pill is-gold">First Prize ×3</span></div>
       <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2017</span><span class="ab-cluster-name">CCPC Final</span></div><span class="ab-prize-pill is-podium"><i class="fas fa-trophy"></i>Runner-up</span></div>
       <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2016</span><span class="ab-cluster-name">NOI (National Olympiad in Informatics)</span></div><span class="ab-prize-pill is-silver">Silver</span></div>
       <div class="ab-cluster-row"><div class="ab-cluster-main"><span class="ab-cluster-yr">2014–2016</span><span class="ab-cluster-name">NOIP</span></div><span class="ab-prize-pill is-gold">First Prize ×3</span></div>
@@ -240,39 +246,39 @@ Here list some of my problems.
 (function () {
   var R2 = 'https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/';
   var SLIDES = [
-    { src: R2 + 'friends-1.jpg?v=2', caption: '赛场瞬间 · 1 / 33' },
-    { src: R2 + 'home4.jpg', caption: '2019 ICPC World Finals · 2 / 33' },
-    { src: R2 + 'friends-2.jpg?v=2', caption: '美好时光 · 3 / 33' },
-    { src: R2 + 'friends-3.jpg?v=2', caption: '校园同行 · 4 / 33' },
-    { src: R2 + 'friends-4.jpg?v=2', caption: '挚友合影 · 5 / 33' },
-    { src: R2 + 'about/0914-我在珊瑚花园.jpg', caption: '0914-我在珊瑚花园 · 6 / 33' },
-    { src: R2 + 'about/我在海边.jpg', caption: '我在海边 · 7 / 33' },
-    { src: R2 + 'about/我在沙滩边.jpg', caption: '我在沙滩边 · 8 / 33' },
-    { src: R2 + 'about/我抓到鱼.jpg', caption: '我抓到鱼 · 9 / 33' },
-    { src: R2 + 'about/我躺沙发.jpg', caption: '我躺沙发 · 10 / 33' },
-    { src: R2 + 'about/我在雨林区.jpg', caption: '我在雨林区 · 11 / 33' },
-    { src: R2 + 'about/我和大面包树.jpg', caption: '我和大面包树 · 12 / 33' },
-    { src: R2 + 'about/我在双子塔前.jpg', caption: '我在双子塔前 · 13 / 33' },
-    { src: R2 + 'about/我在蓝派咖啡.jpg', caption: '我在蓝派咖啡 · 14 / 33' },
-    { src: R2 + 'about/我在太平山顶.jpg', caption: '我在太平山顶 · 15 / 33' },
-    { src: R2 + 'about/我在维港.jpg', caption: '我在维港 · 16 / 33' },
-    { src: R2 + 'about/我在道顿堀.jpg', caption: '我在道顿堀 · 17 / 33' },
-    { src: R2 + 'about/我在八坂神社.jpg', caption: '我在八坂神社 · 18 / 33' },
-    { src: R2 + 'about/我在清水寺.jpg', caption: '我在清水寺 · 19 / 33' },
-    { src: R2 + 'about/我在伏见稻荷大社.jpg', caption: '我在伏见稻荷大社 · 20 / 33' },
-    { src: R2 + 'about/我和伏见稻荷大社狐狸石像.jpg', caption: '我和伏见稻荷大社狐狸石像 · 21 / 33' },
-    { src: R2 + 'about/我和林克.jpg', caption: '我和林克 · 22 / 33' },
-    { src: R2 + 'about/我和超梦.jpg', caption: '我和超梦 · 23 / 33' },
-    { src: R2 + 'about/我们在玉龙雪山顶.jpg', caption: '我们在玉龙雪山顶 · 24 / 33' },
-    { src: R2 + 'about/我在洱海边.jpg', caption: '我在洱海边 · 25 / 33' },
-    { src: R2 + 'about/我在喜洲古镇.jpg', caption: '我在喜洲古镇 · 26 / 33' },
-    { src: R2 + 'about/我在你好宏村.jpg', caption: '我在你好宏村 · 27 / 33' },
-    { src: R2 + 'about/我在指点江山.jpg', caption: '我在指点江山 · 28 / 33' },
-    { src: R2 + 'about/我在湘江边.jpg', caption: '我在湘江边 · 29 / 33' },
-    { src: R2 + 'about/我在栏杆前.jpg', caption: '我在栏杆前 · 30 / 33' },
-    { src: R2 + 'about/我遥指光明顶.jpg', caption: '我遥指光明顶 · 31 / 33' },
-    { src: R2 + 'about/冲刺.jpg', caption: '冲刺 · 32 / 33' },
-    { src: R2 + 'about/校长给我颁奖.jpg', caption: '校长给我颁奖 · 33 / 33' }
+    { src: R2 + 'friends-1.jpg?v=2', caption: '赛场瞬间' },
+    { src: R2 + 'home4.jpg', caption: '2019 ICPC World Finals' },
+    { src: R2 + 'friends-2.jpg?v=2', caption: '美好时光' },
+    { src: R2 + 'friends-3.jpg?v=2', caption: '校园同行' },
+    { src: R2 + 'friends-4.jpg?v=2', caption: '挚友合影' },
+    { src: R2 + 'about/0914-我在珊瑚花园.jpg', caption: '我在珊瑚花园' },
+    { src: R2 + 'about/我在海边.jpg', caption: '我在海边' },
+    { src: R2 + 'about/我在沙滩边.jpg', caption: '我在沙滩边' },
+    { src: R2 + 'about/我抓到鱼.jpg', caption: '我抓到鱼' },
+    { src: R2 + 'about/我躺沙发.jpg', caption: '我躺沙发' },
+    { src: R2 + 'about/我在雨林区.jpg', caption: '我在雨林区' },
+    { src: R2 + 'about/我和大面包树.jpg', caption: '我和大面包树' },
+    { src: R2 + 'about/我在双子塔前.jpg', caption: '我在双子塔前' },
+    { src: R2 + 'about/我在蓝派咖啡.jpg', caption: '我在蓝派咖啡' },
+    { src: R2 + 'about/我在太平山顶.jpg', caption: '我在太平山顶' },
+    { src: R2 + 'about/我在维港.jpg', caption: '我在维港' },
+    { src: R2 + 'about/我在道顿堀.jpg', caption: '我在道顿堀' },
+    { src: R2 + 'about/我在八坂神社.jpg', caption: '我在八坂神社' },
+    { src: R2 + 'about/我在清水寺.jpg', caption: '我在清水寺' },
+    { src: R2 + 'about/我在伏见稻荷大社.jpg', caption: '我在伏见稻荷大社' },
+    { src: R2 + 'about/我和伏见稻荷大社狐狸石像.jpg', caption: '我和伏见稻荷大社狐狸石像' },
+    { src: R2 + 'about/我和林克.jpg', caption: '我和林克' },
+    { src: R2 + 'about/我和超梦.jpg', caption: '我和超梦' },
+    { src: R2 + 'about/我们在玉龙雪山顶.jpg', caption: '我们在玉龙雪山顶' },
+    { src: R2 + 'about/我在洱海边.jpg', caption: '我在洱海边' },
+    { src: R2 + 'about/我在喜洲古镇.jpg', caption: '我在喜洲古镇' },
+    { src: R2 + 'about/我在你好宏村.jpg', caption: '我在你好宏村' },
+    { src: R2 + 'about/我在指点江山.jpg', caption: '我在指点江山' },
+    { src: R2 + 'about/我在湘江边.jpg', caption: '我在湘江边' },
+    { src: R2 + 'about/我在栏杆前.jpg', caption: '我在栏杆前' },
+    { src: R2 + 'about/我遥指光明顶.jpg', caption: '我遥指光明顶' },
+    { src: R2 + 'about/冲刺.jpg', caption: '冲刺' },
+    { src: R2 + 'about/校长给我颁奖.jpg', caption: '校长给我颁奖' }
   ];
   var idx = 0;
   var stage = document.getElementById('ab-pc-stage');
@@ -283,6 +289,10 @@ Here list some of my problems.
   var prevBtn = document.getElementById('ab-pc-prev');
   var nextBtn = document.getElementById('ab-pc-next');
   if (!stage) return;
+
+  function slideCaption(s, i) {
+    return s.caption + ' · ' + (i + 1) + ' / ' + SLIDES.length;
+  }
 
   if (dots) {
     SLIDES.forEach(function (_, i) {
@@ -298,11 +308,12 @@ Here list some of my problems.
 
   function render() {
     var cur = SLIDES[idx];
+    var fullCap = slideCaption(cur, idx);
     img.src = cur.src;
-    img.alt = cur.caption;
+    img.alt = fullCap;
     if (backdrop) backdrop.style.backgroundImage = 'url("' + cur.src + '")';
     if (counter) counter.textContent = (idx + 1) + ' / ' + SLIDES.length;
-    if (caption) caption.textContent = cur.caption + ' · 点击全屏查看';
+    if (caption) caption.textContent = fullCap + ' · 点击全屏查看';
     if (dots) {
       dots.querySelectorAll('.fp-car-dot').forEach(function (d, i) {
         d.classList.toggle('is-active', i === idx);
@@ -322,7 +333,7 @@ Here list some of my problems.
   });
   stage.addEventListener('click', function () {
     if (window.Fancybox && typeof window.Fancybox.show === 'function') {
-      window.Fancybox.show(SLIDES.map(function (s) { return { src: s.src, caption: s.caption }; }), {
+      window.Fancybox.show(SLIDES.map(function (s, i) { return { src: s.src, caption: slideCaption(s, i) }; }), {
         startIndex: idx,
         Hash: false,
         Thumbs: { showOnStart: true }

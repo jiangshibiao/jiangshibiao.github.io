@@ -440,7 +440,7 @@ func NewUser(name string) *User {
 
 ## 函数 Function 和方法 Method
 
-**函数（Function）**是独立的代码块，通过 `func` 关键字声明，通过函数名直接调。**方法（Method）**是绑定在特定类型上的函数——它在 `func` 和函数名之间多一个接收者（Receiver）声明，表示"这个函数属于谁"：
+**函数（Function）** 是独立的代码块，通过 `func` 关键字声明，通过函数名直接调。**方法（Method）** 是绑定在特定类型上的函数——它在 `func` 和函数名之间多一个接收者（Receiver）声明，表示"这个函数属于谁"：
 
 ```go
 func Add(a, b int) int { return a + b }  // 函数

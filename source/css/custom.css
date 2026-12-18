@@ -131,6 +131,7 @@ code, pre, .highlight, .code-lang {
 .home-featured-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 14px;
 }
 
@@ -219,6 +220,71 @@ code, pre, .highlight, .code-lang {
   line-height: 1.45;
   margin: 0;
   color: rgba(241, 245, 249, 0.86);
+}
+
+/* Split dual-link card (same outer footprint as .hf-card, left/right 50/50) */
+.hf-card-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+
+.hf-card-split::after {
+  display: none;
+}
+
+.hf-split-half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 148px;
+  padding: 15px 14px;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background-color: #0f172a;
+}
+
+.hf-split-half + .hf-split-half {
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.hf-split-half::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0.6) 55%, rgba(15, 23, 42, 0.9) 100%);
+  z-index: 1;
+  transition: opacity 0.28s ease;
+}
+
+.hf-split-half:hover::after {
+  opacity: 0.84;
+}
+
+.hf-card-split:hover .hf-card-bg {
+  transform: none;
+}
+
+.hf-split-half:hover .hf-card-bg {
+  transform: scale(1.08);
+}
+
+.hf-split-half .hf-badge {
+  font-size: 0.66rem;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+}
+
+.hf-split-half .hf-card-title {
+  font-size: 0.98rem;
+  margin-bottom: 3px;
+}
+
+.hf-split-half .hf-card-desc {
+  font-size: 0.74rem;
+  line-height: 1.38;
 }
 
 /* 6. Custom Media Players ({% video %}, {% livephoto %}, {% bilibili %}, {% youtube %}) */
@@ -1665,10 +1731,49 @@ code, pre, .highlight, .code-lang {
   text-overflow: ellipsis;
 }
 
+.about-link-sublinks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.about-link-sublinks a {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  color: #b45309 !important;
+  text-decoration: none !important;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.about-link-sublinks a:hover {
+  background: #d97706;
+  color: #fff !important;
+}
+
+[data-theme='dark'] .about-link-sublinks a {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #fbbf24 !important;
+}
+
+[data-theme='dark'] .about-link-sublinks a:hover {
+  background: #f59e0b;
+  color: #111827 !important;
+}
+
 .about-link-desc {
-  font-size: 0.77rem;
-  line-height: 1.42;
+  font-size: 0.74rem;
+  line-height: 1.4;
   opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 14. Modern Editorial Profile Styling (/about/) */
@@ -2173,4 +2278,103 @@ code, pre, .highlight, .code-lang {
 .ab-prob-link:hover {
   background: var(--brand-accent);
   color: #fff !important;
+}
+
+/* ==========================================================================
+   Collapsible Deep TOC Enhancement (Show Top 2 Levels, Toggle Level 3+)
+   ========================================================================== */
+#card-toc .toc-content:not(.is-expand) .toc > .toc-item > .toc-child {
+  display: block !important;
+}
+
+#card-toc .toc-content:not(.is-expand) .toc > .toc-item > .toc-child .toc-child {
+  display: none !important;
+}
+
+#card-toc .toc-content:not(.is-expand) .toc > .toc-item > .toc-child > .toc-item.toc-open > .toc-child,
+#card-toc.toc-expand-all .toc-content:not(.is-expand) .toc > .toc-item > .toc-child .toc-child {
+  display: block !important;
+}
+
+/* Highlight parent stage smoothly while reading inside a collapsed deeper item */
+#card-toc:not(.toc-expand-all) .toc > .toc-item > .toc-child > .toc-item.active:not(.toc-open) > .toc-link {
+  background: var(--brand-accent-soft);
+  color: var(--brand-accent);
+  font-weight: 600;
+}
+
+#card-toc .toc-item.toc-has-deep {
+  position: relative;
+}
+
+#card-toc .toc-item.toc-has-deep > .toc-link {
+  padding-right: 26px !important;
+}
+
+#card-toc .toc-deep-toggle {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--toc-link-color, #666);
+  opacity: 0.62;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  line-height: 1;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+#card-toc .toc-deep-toggle:hover {
+  opacity: 1;
+  background: var(--brand-accent-soft);
+  color: var(--brand-accent);
+}
+
+#card-toc .toc-item.toc-open > .toc-deep-toggle,
+#card-toc.toc-expand-all .toc-item.toc-has-deep > .toc-deep-toggle {
+  transform: rotate(90deg);
+  opacity: 0.95;
+  color: var(--brand-accent);
+}
+
+#card-toc .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#card-toc .item-headline .toc-percentage {
+  float: none !important;
+  margin-left: auto;
+  margin-top: 0 !important;
+  line-height: 1;
+}
+
+#card-toc .toc-expand-all-btn {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--toc-link-color, #666);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#card-toc .toc-expand-all-btn:hover,
+#card-toc.toc-expand-all .toc-expand-all-btn {
+  background: var(--brand-accent-soft);
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
 }

@@ -191,7 +191,7 @@ To be continued...
 #### Subprograms
 
 +   activation record (AR) 
-    +   Format, or layout, of non-code part of an executing subprogram is called **activation record (AR) **.
+    +   Format, or layout, of non-code part of an executing subprogram is called **activation record (AR)**.
     +   For a “simple” subprogram, AR has fixed size, and can be statically allocated (not in stack) .
     +    Allocate local variables on the run-time stack
         +   Main advantage: **support recursion**

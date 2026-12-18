@@ -3,7 +3,7 @@ categories: Life
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Europe-Travel-Guide.jpg
 date: 2026-07-17 19:40:58
 description: 本文记录了我 2026 年两次赴欧（4 月法意冰、9-10 月奥克捷）的实用攻略，以及对欧洲各地的总体印象。
-tags: [Journey]
+tags: [Journeys]
 title: 欧洲旅游建议
 updated: 2026-12-10
 ---

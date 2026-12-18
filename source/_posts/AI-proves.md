@@ -269,7 +269,7 @@ $$
 
 证明通过机器复核后，距离人类真正读懂仍有很长一段路。11 月 24 日，数学界通过陶哲轩的[博客](https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/)发起公开协作项目 [**G.R.H. Polymath**](https://rh-polymath.zulipchat.com)，合力将机器证明整理成人类可读论文。颇具戏剧性的是，就在 11 月 20 日同一天，Ravi Vakil 匆忙公布了 **Alessandro Masullo** 耗时多年纯人工撰写的 940 页手稿 [*The Music of the Primes*](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/)（走非交换几何路线），但 John Baez 在 [11 月 22 日的梳理](https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/)中指出其已曝出两处关键技术疑点。
 
-围绕“机器验证能否替代人类理解”，学界分歧明显：Andrew Sutherland 与 Scott Aaronson（[博客](https://scottaaronson.blog/?p=10344)）认可证明成立（同时强调仍需数年提炼概念），而**人类数学协会（AHM）**发表措辞严厉的[声明](https://proofsandprompts.com/2026/11/21/ahm-statement-on-the-announced-proof-of-the-riemann-hypothesis/)，反对以无人能读懂的巨型代码替代人类理解与学术对话。12 月 4 日，[Clay 研究所发表官方声明](https://www.claymath.org/news/millennium-prize-problems-update/)，称 Alpöge 的形式化证明公告“具有重大历史意义”，同时强调从机器验证走向严谨的人类理解仍将十分艰巨，将按正确性与学界广泛接受原则持续跟踪。
+围绕“机器验证能否替代人类理解”，学界分歧明显：Andrew Sutherland 与 Scott Aaronson（[博客](https://scottaaronson.blog/?p=10344)）认可证明成立（同时强调仍需数年提炼概念），而**人类数学协会（AHM）** 发表措辞严厉的[声明](https://proofsandprompts.com/2026/11/21/ahm-statement-on-the-announced-proof-of-the-riemann-hypothesis/)，反对以无人能读懂的巨型代码替代人类理解与学术对话。12 月 4 日，[Clay 研究所发表官方声明](https://www.claymath.org/news/millennium-prize-problems-update/)，称 Alpöge 的形式化证明公告“具有重大历史意义”，同时强调从机器验证走向严谨的人类理解仍将十分艰巨，将按正确性与学界广泛接受原则持续跟踪。
 
 11 月 25 日，针对原版 1,737 万行难以本地编译与阅读的问题，Anthropic 的 **Luke Sernau** 等人协同 Claude 开源了大幅压缩重写版 **[`lsernau/grh-lean`](https://github.com/lsernau/grh-lean)**（Apache 2.0），包含两套基于 Lean v4.35.0、证明相同五条主定理且彻底去掉 `kexactB`/`kcopy` 等元编程写法的实现：
 
@@ -292,7 +292,7 @@ $$
 
 ## 2026-11-20｜无外力 Navier–Stokes：三维爆破获证
 
-> **背景**：三维不可压 Navier–Stokes 方程本质上是黏性流体（如水、空气）的牛顿第二定律 $F=ma$，也是 Clay 七大千禧年大奖难题之一。它追问一个基础物理与微积分问题：从完全光滑、能量有限的初速度场出发，流体在演化中会不会自发把涡旋和能量越拧越紧，导致速度梯度在**有限时间内冲向无穷大**（即**有限时间爆破**，使方程失去可预测性）？2026 年 9 月 OpenAI 公布的爆破证明施加了非零光滑外力 $f\ne 0$（对应 Clay 规则的 C/D 版本）；而彻底去掉人为搅动、**无外力（$f=0$）**自由演化下是否仍会爆破，直指流体力学与千禧年难题最核心的物理情形。
+> **背景**：三维不可压 Navier–Stokes 方程本质上是黏性流体（如水、空气）的牛顿第二定律 $F=ma$，也是 Clay 七大千禧年大奖难题之一。它追问一个基础物理与微积分问题：从完全光滑、能量有限的初速度场出发，流体在演化中会不会自发把涡旋和能量越拧越紧，导致速度梯度在**有限时间内冲向无穷大**（即**有限时间爆破**，使方程失去可预测性）？2026 年 9 月 OpenAI 公布的爆破证明施加了非零光滑外力 $f\ne 0$（对应 Clay 规则的 C/D 版本）；而彻底去掉人为搅动、**无外力（$f=0$）** 自由演化下是否仍会爆破，直指流体力学与千禧年难题最核心的物理情形。
 
 就在公布黎曼猜想证明的同一天，Levent Alpöge 与 Tristan Buckmaster 在大量 AI 辅助下公布了无外力三维不可压 Navier–Stokes 方程有限时间奇点的证明与 Lean 4 形式化仓库 [`tristanbuckmaster/navier-stokes`](https://github.com/tristanbuckmaster/navier-stokes/)（见陶哲轩 [11 月 20 日博客](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/)与 Tristan Buckmaster 的[说明](https://mastodon.social/@tristanbuckmaster/117649035783718539)）。
 
@@ -349,7 +349,7 @@ Justin Asher、Jonah Berean-Dutcher、Clay Córdova、Julio Parra-Martinez 与 R
 
 ## 2026-11-06｜Aaronson–Ambainis 猜想：无超多项式量子查询加速
 
-> **背景**：量子算法（如 Shor 分解）能靠问题的周期结构实现指数加速，但面对**没有结构、像黑盒随机函数一样的判定问题**，量子计算机最多能比经典算法快多少？量子查询算法运行 $T$ 次查询后，其接受概率总可以写成关于 $N$ 个输入比特的次数不超过 $2T$ 的有界实多项式 $p:\{0,1\}^N\to[0,1]$。Aaronson 与 Ambainis 于 2008–2009 年猜想：只要这个低次（次数 $\le d$）多项式不是几乎常数的（方差 $\ge\varepsilon$），就必然存在至少一个“关键输入比特” $i$，翻转它会显著改变函数值——即其**坐标影响力（influence）**至少为 $(\varepsilon/d)^{O(1)}$。若成立，经典算法就能靠少量采样定位这些关键比特来模拟量子算法，从而证明对无结构随机问题量子至多带来多项式加速（回答 Fortnow–Rogers 1998 年关于随机 oracle 下 $\mathsf P$ 与 $\mathsf{BQP}$ 分离的问题）。
+> **背景**：量子算法（如 Shor 分解）能靠问题的周期结构实现指数加速，但面对**没有结构、像黑盒随机函数一样的判定问题**，量子计算机最多能比经典算法快多少？量子查询算法运行 $T$ 次查询后，其接受概率总可以写成关于 $N$ 个输入比特的次数不超过 $2T$ 的有界实多项式 $p:\{0,1\}^N\to[0,1]$。Aaronson 与 Ambainis 于 2008–2009 年猜想：只要这个低次（次数 $\le d$）多项式不是几乎常数的（方差 $\ge\varepsilon$），就必然存在至少一个“关键输入比特” $i$，翻转它会显著改变函数值——即其**坐标影响力（influence）** 至少为 $(\varepsilon/d)^{O(1)}$。若成立，经典算法就能靠少量采样定位这些关键比特来模拟量子算法，从而证明对无结构随机问题量子至多带来多项式加速（回答 Fortnow–Rogers 1998 年关于随机 oracle 下 $\mathsf P$ 与 $\mathsf{BQP}$ 分离的问题）。
 
 Physical Superintelligence（PSI）的 David Turturean（Jim Halverson、Phiala Shanahan 担任顾问）公布[证明公告](https://psi.inc/research/aaronson-ambainis/)、论文及 [Lean 4 仓库](https://github.com/physical-superintelligence/aaronson-ambainis)。团队用内部研究框架调度**非公开版 Anthropic Claude 模型**，在运行第三天得出完整并通过 Lean 检查的证明，随后两度加强定量界，最终证明存在坐标 $i$ 满足
 
@@ -392,7 +392,7 @@ $$
 
 ## 2026-10-26｜有限单群分类定理：4,310 万行形式化与勘误
 
-> **背景**：就像每个正整数都能唯一分解成素数的乘积，在抽象代数里，刻画各种有限对称性的**有限群**也可以逐层拆解为不可再分的“对称性素数”——**有限单群**。**有限单群分类定理（CFSG，又称“巨型定理”）**给出了对称性世界的完整“元素周期表”：除 18 族规律清晰的无穷家族（循环群、交错群与 16 族 Lie 型单群）外，宇宙中只剩下 26 个无法归类的孤立“散在单群”（最大的魔群阶数约 $8\times 10^{53}$）。其第一代证明分散于约百位数学家的 500 余篇论文、共约 15,000 页，被视为人类历史上篇幅最长的数学证明，也因体量过于庞大而长期面临“能否彻底排错”的信任隐忧。
+> **背景**：就像每个正整数都能唯一分解成素数的乘积，在抽象代数里，刻画各种有限对称性的**有限群**也可以逐层拆解为不可再分的“对称性素数”——**有限单群**。**有限单群分类定理（CFSG，又称“巨型定理”）** 给出了对称性世界的完整“元素周期表”：除 18 族规律清晰的无穷家族（循环群、交错群与 16 族 Lie 型单群）外，宇宙中只剩下 26 个无法归类的孤立“散在单群”（最大的魔群阶数约 $8\times 10^{53}$）。其第一代证明分散于约百位数学家的 500 余篇论文、共约 15,000 页，被视为人类历史上篇幅最长的数学证明，也因体量过于庞大而长期面临“能否彻底排错”的信任隐忧。
 
 Axiom Math 公布有限单群分类定理首个完整机器检查证明（[说明文章](https://axiommath.ai/research/the-enormous-theorem-formalized/)、[`AxiomMath/CFSG`](https://github.com/AxiomMath/CFSG)，浏览站 [cfsg.axiommath.ai](https://cfsg.axiommath.ai/)）。团队自 10 月 2 日启动，历时 24 天指挥数十个 AxiomProver 智能体沿第一代证明路线生成约 **4,310 万行** Lean 4 代码（基于 Mathlib 并复用约 120 万行 `Qiuzhen-CFSG` 代码），期间向原分类核心学者 Richard Lyons 与 Ronald Solomon 咨询证明路径。
 
@@ -557,7 +557,7 @@ OpenAI [第 002 组](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b208
 
 ## 2026-10-06｜Unique Games 猜想获证：近似算法的困难性阈值
 
-> **背景**：对于最大割（Max-Cut）、顶点覆盖（Vertex Cover）这类 NP-难优化问题，一般难以快速求精确最优解，于是计算机科学退而求其次设计多项式时间**近似算法**（例如保证解不差于最优值的 $0.878$ 倍或 $2$ 倍）。但这些已知近似比究竟能不能再改进？**唯一博弈猜想（Unique Games Conjecture, UGC）**是一个看似专门的约束满足难题（区分“几乎所有双变量一一对应约束都能同时满足”还是“最多只能满足极少比例”本身是 NP-难的），却在过去二十多年里意外成为近似算法领域的“总开关”：只要假设 UGC 成立，几十个经典组合优化问题的现有近似比立刻被锁定为不可逾越的理论极限。
+> **背景**：对于最大割（Max-Cut）、顶点覆盖（Vertex Cover）这类 NP-难优化问题，一般难以快速求精确最优解，于是计算机科学退而求其次设计多项式时间**近似算法**（例如保证解不差于最优值的 $0.878$ 倍或 $2$ 倍）。但这些已知近似比究竟能不能再改进？**唯一博弈猜想（Unique Games Conjecture, UGC）** 是一个看似专门的约束满足难题（区分“几乎所有双变量一一对应约束都能同时满足”还是“最多只能满足极少比例”本身是 NP-难的），却在过去二十多年里意外成为近似算法领域的“总开关”：只要假设 UGC 成立，几十个经典组合优化问题的现有近似比立刻被锁定为不可逾越的理论极限。
 
 OpenAI 第 102 组给出了 [UGC 的证明](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)，并给出 Max-Cut 的 Goemans–Williamson 近似比、Vertex Cover 的二倍阈值，以及 Min-UnCut 和有向反馈顶点集常数因子困难性的直接归约。相关最优性结论由此不再依赖 UGC 假设。
 
@@ -667,7 +667,7 @@ Numina 的 [`kakeya-3d` 项目](https://github.com/project-numina/kakeya-3d)则�
 
 10 月 6 日，Alexander Bastounis、Fabian Circelli、Anders C. Hansen [提交论文](https://arxiv.org/abs/2610.08144)，以 OpenAI 的 Navier–Stokes 材料为例，指出自然语言证明自动翻译成 Lean 时可能存在语义不一致。他们质疑的是形式化命题与原文是否对应，并没有据此证明目标 PDE 定理为假。
 
-10 月 13 日，*Scientific American* [采访正在阅读证明的专家](https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/)。Gonzalo Cao-Labora 等人指出，最终论证与先前被引用的 Córdoba–Martínez-Zoroa 路线存在明显细节差异；两者都使用外力，并不意味着构造相同。这修正了 9 月讨论中对证明路径的部分判断，但模型的数据来源仍无法据此确定。[10 月 17 日的报道](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/)转述了这轮审读。在机械核查层面，[Lean Kernel Arena](https://arena.lean-lang.org/test/navier-stokes-euler/) 的测试显示其 2,860 万行导出证明已通过 `nano-lean`、`gruszka`、`sokonanoda` 等多个独立内核检查；不过正如 Buzzard 在 [11 月 12 日文章](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)中指出，多内核通过检验的是 Lean 形式化命题本身，并不能自动消除 PDF 自然语言稿与 Lean 代码之间的语义分歧。另外，11 月 20 日 Alpöge 与 Buckmaster 另行公布了**无外力（$f=0$）**三维 Euler 与 Navier–Stokes 爆破证明及 Lean 形式化（见[11 月 20 日无外力流体条目](#unforced-ns-2026)）。截至 11 月 22 日，仍未查到 Clay 研究所对上述流体成果的最终裁定。
+10 月 13 日，*Scientific American* [采访正在阅读证明的专家](https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/)。Gonzalo Cao-Labora 等人指出，最终论证与先前被引用的 Córdoba–Martínez-Zoroa 路线存在明显细节差异；两者都使用外力，并不意味着构造相同。这修正了 9 月讨论中对证明路径的部分判断，但模型的数据来源仍无法据此确定。[10 月 17 日的报道](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/)转述了这轮审读。在机械核查层面，[Lean Kernel Arena](https://arena.lean-lang.org/test/navier-stokes-euler/) 的测试显示其 2,860 万行导出证明已通过 `nano-lean`、`gruszka`、`sokonanoda` 等多个独立内核检查；不过正如 Buzzard 在 [11 月 12 日文章](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)中指出，多内核通过检验的是 Lean 形式化命题本身，并不能自动消除 PDF 自然语言稿与 Lean 代码之间的语义分歧。另外，11 月 20 日 Alpöge 与 Buckmaster 另行公布了**无外力（$f=0$）** 三维 Euler 与 Navier–Stokes 爆破证明及 Lean 形式化（见[11 月 20 日无外力流体条目](#unforced-ns-2026)）。截至 11 月 22 日，仍未查到 Clay 研究所对上述流体成果的最终裁定。
 
 ## 2026-09｜正曲率：S³ × S³ 度量的反例报告
 
@@ -829,7 +829,7 @@ Epoch 暂将该题标为 AI 解决，同时明确说明，若后续材料显示�
 
 ## 2026-08｜Astra：十项数学与理论计算机结果
 
-OpenAI 于 8 月初[集中发布十项研究结果](https://siliconangle.com/2026/08/02/openais-astra-solves-10-long-open-math-problems-publishes-proofs/)。下表按 **[8 月 6 日更新的论文合集](https://cdn.openai.com/pdf/ten-proofs-oai.pdf)**的十章整理。
+OpenAI 于 8 月初[集中发布十项研究结果](https://siliconangle.com/2026/08/02/openais-astra-solves-10-long-open-math-problems-publishes-proofs/)。下表按 **[8 月 6 日更新的论文合集](https://cdn.openai.com/pdf/ten-proofs-oai.pdf)** 的十章整理。
 
 | 问题             | 背景与手稿结果                                               | 结论的适用范围                                               |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |

@@ -44,13 +44,19 @@ updated: 2026-12-13
     <button class="ani-chip" data-f="tag" data-v="校园">校园</button>
     <button class="ani-chip" data-f="tag" data-v="成长">成长</button>
     <button class="ani-chip" data-f="tag" data-v="轻松">轻松</button>
-    <span class="ani-sep"></span>
-    <span class="ani-flabel">补完年份</span>
-    <button class="ani-chip active" data-f="year" data-v="all">全部</button>
-    <button class="ani-chip" data-f="year" data-v="2017">2017</button>
-    <button class="ani-chip" data-f="year" data-v="2018">2018</button>
-    <button class="ani-chip" data-f="year" data-v="2019">2019</button>
-    <button class="ani-chip" data-f="year" data-v="2020">2020</button>
+  </div>
+  <div class="ani-filter-row">
+    <span class="ani-flabel">首播年份<span class="ani-fhint">(含各季)</span></span>
+    <button class="ani-chip active" data-f="era" data-v="all">全部</button>
+    <button class="ani-chip" data-f="era" data-v="2006-2010">2010前</button>
+    <button class="ani-chip" data-f="era" data-v="2011-2015">2011–2015</button>
+    <button class="ani-chip" data-f="era" data-v="2016-2019">2016–2019</button>
+    <button class="ani-chip" data-f="era" data-v="2020-2026">2020+</button>
+    <span class="ani-range">
+      <input type="number" id="ani-ymin" class="ani-rinput ani-yinput" step="1" min="2006" max="2026" value="2006" aria-label="最早首播年份" />
+      <span class="ani-rdash">–</span>
+      <input type="number" id="ani-ymax" class="ani-rinput ani-yinput" step="1" min="2006" max="2026" value="2026" aria-label="最晚首播年份" />
+    </span>
   </div>
   <div class="ani-filter-foot">
     <div class="ani-sort-group">
@@ -62,7 +68,7 @@ updated: 2026-12-13
       <button class="ani-chip" data-sort="char-desc">人物 ↓</button>
       <button class="ani-chip" data-sort="depth-desc">深度 ↓</button>
       <button class="ani-chip" data-sort="art-desc">作画 ↓</button>
-      <button class="ani-chip" data-sort="date-desc">时间 ↓</button>
+      <button class="ani-chip" data-sort="date-desc">首播 ↓</button>
     </div>
     <div class="ani-meta-right">
       <span id="ani-count">显示 26 / 26 部</span>
@@ -71,34 +77,34 @@ updated: 2026-12-13
   </div>
 </div>
 
-| 番剧 | 分类 | 题材 | 设定 | 剧情 | 人物 | 深度 | 作画 | 均分 | 补完 |
+| 番剧 | 分类 | 题材 | 设定 | 剧情 | 人物 | 深度 | 作画 | 均分 | 首播 |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
-| [命运石之门](#命运石之门) | 冒险·超自然 | 科幻·情感 | 5.0 | 5.0 | 4.0 | 3.5 | 3.5 | 4.2 | 2017.07 |
-| [进击的巨人](#进击的巨人) | 冒险·架空 | 战斗·成长 | 5.0 | 5.0 | 4.5 | 4.0 | 3.5 | 4.4 | 2019.08 |
-| [死亡笔记](#死亡笔记) | 冒险·超自然 | 推理·犯罪 | 5.0 | 4.0 | 4.5 | 4.5 | 3.5 | 4.3 | 2020.11 |
-| [鬼灭之刃](#鬼灭之刃) | 冒险·架空 | 战斗·成长 | 4.0 | 4.5 | 4.5 | 3.0 | 4.0 | 4.0 | 2019.09 |
-| [刀剑神域](#刀剑神域) | 冒险·异世界 | 科幻·情感 | 4.0 | 4.5 | 4.5 | 3.5 | 3.5 | 4.0 | 2017.09 |
-| [JOJO的奇妙冒险](#JOJO的奇妙冒险) | 冒险·超自然 | 战斗·奇幻 | 4.5 | 5.0 | 4.5 | 3.0 | 3.5 | 4.1 | 2017.09 |
-| [咒术回战](#咒术回战) | 冒险·架空 | 战斗·奇幻 | 4.5 | 4.5 | 4.0 | 3.0 | 3.5 | 3.9 | 2019.05 |
-| [天狼 Sirius the Jaeger](#天狼-Sirius-the-Jaeger) | 冒险·架空 | 战斗·奇幻 | 4.5 | 4.5 | 4.0 | 3.0 | 4.0 | 4.0 | 2018.09 |
-| [darling in the franxx](#darling-in-the-franxx) | 冒险·架空 | 科幻·战斗·情感 | 4.5 | 5.0 | 3.5 | 4.0 | 3.5 | 4.1 | 2018.07 |
-| [罪恶王冠](#罪恶王冠) | 冒险·架空 | 科幻·战斗·情感 | 4.5 | 4.5 | 3.5 | 4.0 | 3.0 | 3.9 | 2017.10 |
-| [异度侵入 ID:INVADED](#异度侵入-ID-INVADED) | 冒险·超自然 | 科幻·推理 | 5.0 | 4.5 | 3.5 | 3.5 | 3.5 | 4.0 | 2020.07 |
-| [Fate Stay Night](#Fate-Stay-Night) | 冒险·架空 | 奇幻·战斗·情感 | 4.0 | 3.5 | 3.5 | 3.5 | 5.0 | 3.9 | 2017.11 |
-| [某科学的超电磁炮](#某科学的超电磁炮) | 冒险·超自然 | 科幻·校园 | 5.0 | 4.0 | 4.5 | 2.5 | 3.5 | 3.9 | 2017 / 2020 |
-| [Overlord](#Overlord) | 冒险·异世界 | 奇幻·战斗 | 4.0 | 4.0 | 3.5 | 3.5 | 3.5 | 3.7 | 2019.10 |
-| [宝石之国](#宝石之国) | 冒险·异世界 | 奇幻·战斗·成长 | 4.0 | 3.5 | 4.5 | 4.0 | 3.0 | 3.8 | 2018.07 |
-| [六花的勇者](#六花的勇者) | 冒险·异世界 | 奇幻·推理 | 4.0 | 3.5 | 4.5 | 3.5 | 3.0 | 3.7 | 2017.11 |
-| [博多豚骨拉面](#博多豚骨拉面) | 冒险·超自然 | 推理·犯罪 | 5.0 | 4.0 | 3.5 | 3.0 | 3.0 | 3.7 | 2018.04 |
-| [Re:从零开始的异世界生活](#Re-从零开始的异世界生活) | 冒险·异世界 | 奇幻·情感 | 5.0 | 4.0 | 3.5 | 2.5 | 3.0 | 3.6 | 2017.09 |
-| [魔法禁书目录](#魔法禁书目录) | 冒险·超自然 | 奇幻·科幻 | 4.5 | 3.5 | 4.0 | 2.5 | 3.0 | 3.5 | 2017.06 |
-| [Clannad](#Clannad) | 日常 | 情感·成长·校园 | 3.0 | 4.5 | 4.5 | 5.0 | 2.5 | 3.9 | 2017.08 |
-| [ReLIFE](#ReLIFE) | 日常 | 成长·情感·校园 | 4.5 | 4.0 | 4.0 | 4.0 | 3.5 | 4.0 | 2020.11 |
-| [工作细胞](#工作细胞) | 日常 | 轻松 | 5.0 | 3.0 | 3.5 | 3.0 | 3.5 | 3.6 | 2018.09 |
-| [干物妹！小埋](#干物妹！小埋) | 日常 | 轻松·校园 | 4.0 | 3.5 | 4.5 | 2.5 | 3.5 | 3.6 | 2017.12 |
-| [月色真美](#月色真美) | 日常 | 情感·校园 | 3.0 | 3.0 | 5.0 | 2.5 | 3.0 | 3.3 | 2017.09 |
-| [白色相簿](#白色相簿) | 日常 | 情感·校园 | 3.0 | 3.0 | 5.0 | 2.5 | 3.0 | 3.3 | 2017.11 |
-| [欢迎来到实力主义至上的教室](#欢迎来到实力主义至上的教室) | 日常 | 校园·推理 | 4.5 | 3.0 | 4.0 | 2.0 | 3.0 | 3.3 | 2017.10 |
+| [命运石之门](#命运石之门) | 冒险·超自然 | 科幻·情感 | 5.0 | 5.0 | 4.0 | 3.5 | 3.5 | 4.2 | 2011 / 2018 |
+| [进击的巨人](#进击的巨人) | 冒险·架空 | 战斗·成长 | 5.0 | 5.0 | 4.5 | 4.0 | 3.5 | 4.4 | 2013 / 2017 / 2018 / 2019 / 2020 / 2022 / 2023 |
+| [死亡笔记](#死亡笔记) | 冒险·超自然 | 推理·犯罪 | 5.0 | 4.0 | 4.5 | 4.5 | 3.5 | 4.3 | 2006 |
+| [鬼灭之刃](#鬼灭之刃) | 冒险·架空 | 战斗·成长 | 4.0 | 4.5 | 4.5 | 3.0 | 4.0 | 4.0 | 2019 / 2021 / 2023 / 2024 / 2025 |
+| [刀剑神域](#刀剑神域) | 冒险·异世界 | 科幻·情感 | 4.0 | 4.5 | 4.5 | 3.5 | 3.5 | 4.0 | 2012 / 2014 / 2018 / 2019 |
+| [JOJO的奇妙冒险](#JOJO的奇妙冒险) | 冒险·超自然 | 战斗·奇幻 | 4.5 | 5.0 | 4.5 | 3.0 | 3.5 | 4.1 | 2012 / 2014 / 2016 / 2018 / 2021 / 2026 |
+| [咒术回战](#咒术回战) | 冒险·架空 | 战斗·奇幻 | 4.5 | 4.5 | 4.0 | 3.0 | 3.5 | 3.9 | 2020 / 2023 / 2026 |
+| [天狼 Sirius the Jaeger](#天狼-Sirius-the-Jaeger) | 冒险·架空 | 战斗·奇幻 | 4.5 | 4.5 | 4.0 | 3.0 | 4.0 | 4.0 | 2018 |
+| [darling in the franxx](#darling-in-the-franxx) | 冒险·架空 | 科幻·战斗·情感 | 4.5 | 5.0 | 3.5 | 4.0 | 3.5 | 4.1 | 2018 |
+| [罪恶王冠](#罪恶王冠) | 冒险·架空 | 科幻·战斗·情感 | 4.5 | 4.5 | 3.5 | 4.0 | 3.0 | 3.9 | 2011 |
+| [异度侵入 ID:INVADED](#异度侵入-ID-INVADED) | 冒险·超自然 | 科幻·推理 | 5.0 | 4.5 | 3.5 | 3.5 | 3.5 | 4.0 | 2020 |
+| [Fate Stay Night](#Fate-Stay-Night) | 冒险·架空 | 奇幻·战斗·情感 | 4.0 | 3.5 | 3.5 | 3.5 | 5.0 | 3.9 | 2014 / 2015 |
+| [某科学的超电磁炮](#某科学的超电磁炮) | 冒险·超自然 | 科幻·校园 | 5.0 | 4.0 | 4.5 | 2.5 | 3.5 | 3.9 | 2009 / 2013 / 2020 |
+| [Overlord](#Overlord) | 冒险·异世界 | 奇幻·战斗 | 4.0 | 4.0 | 3.5 | 3.5 | 3.5 | 3.7 | 2015 / 2018 / 2022 |
+| [宝石之国](#宝石之国) | 冒险·异世界 | 奇幻·战斗·成长 | 4.0 | 3.5 | 4.5 | 4.0 | 3.0 | 3.8 | 2017 |
+| [六花的勇者](#六花的勇者) | 冒险·异世界 | 奇幻·推理 | 4.0 | 3.5 | 4.5 | 3.5 | 3.0 | 3.7 | 2015 |
+| [博多豚骨拉面](#博多豚骨拉面) | 冒险·超自然 | 推理·犯罪 | 5.0 | 4.0 | 3.5 | 3.0 | 3.0 | 3.7 | 2018 |
+| [Re:从零开始的异世界生活](#Re-从零开始的异世界生活) | 冒险·异世界 | 奇幻·情感 | 5.0 | 4.0 | 3.5 | 2.5 | 3.0 | 3.6 | 2016 / 2020 / 2021 / 2024 / 2025 / 2026 |
+| [魔法禁书目录](#魔法禁书目录) | 冒险·超自然 | 奇幻·科幻 | 4.5 | 3.5 | 4.0 | 2.5 | 3.0 | 3.5 | 2008 / 2010 / 2018 |
+| [Clannad](#Clannad) | 日常 | 情感·成长·校园 | 3.0 | 4.5 | 4.5 | 5.0 | 2.5 | 3.9 | 2007 / 2008 |
+| [ReLIFE](#ReLIFE) | 日常 | 成长·情感·校园 | 4.5 | 4.0 | 4.0 | 4.0 | 3.5 | 4.0 | 2016 / 2018 |
+| [工作细胞](#工作细胞) | 日常 | 轻松 | 5.0 | 3.0 | 3.5 | 3.0 | 3.5 | 3.6 | 2018 / 2021 |
+| [干物妹！小埋](#干物妹！小埋) | 日常 | 轻松·校园 | 4.0 | 3.5 | 4.5 | 2.5 | 3.5 | 3.6 | 2015 / 2017 |
+| [月色真美](#月色真美) | 日常 | 情感·校园 | 3.0 | 3.0 | 5.0 | 2.5 | 3.0 | 3.3 | 2017 |
+| [白色相簿](#白色相簿) | 日常 | 情感·校园 | 3.0 | 3.0 | 5.0 | 2.5 | 3.0 | 3.3 | 2013 |
+| [欢迎来到实力主义至上的教室](#欢迎来到实力主义至上的教室) | 日常 | 校园·推理 | 4.5 | 3.0 | 4.0 | 2.0 | 3.0 | 3.3 | 2017 / 2022 / 2024 / 2026 |
 
 <style>
 .ani-filter-box {
@@ -176,6 +182,7 @@ updated: 2026-12-13
   font-variant-numeric: tabular-nums;
   -moz-appearance: textfield;
 }
+.ani-yinput { width: 52px; }
 .ani-rinput::-webkit-outer-spin-button,
 .ani-rinput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .ani-rinput:focus { outline: none; border-color: #3b78b8; }
@@ -201,6 +208,35 @@ updated: 2026-12-13
   white-space: normal;
   min-width: 120px;
 }
+.ani-enhanced-table td:last-child {
+  white-space: normal;
+  min-width: 96px;
+  max-width: 158px;
+}
+.ani-year-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  align-items: center;
+}
+.ani-year-pill {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  background: rgba(128, 138, 156, 0.13);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.ani-year-pill:hover { transform: translateY(-1px); color: #3b78b8; }
+[data-theme="dark"] .ani-year-pill:hover { color: #8ec5ff; }
+.ani-year-pill.matched { background: rgba(59, 120, 184, 0.18); color: #2b5f94; box-shadow: inset 0 0 0 1.2px currentColor; font-weight: 700; }
+[data-theme="dark"] .ani-year-pill.matched { background: rgba(98, 164, 232, 0.24); color: #8ec5ff; }
+.ani-year-wrap.has-filter > :not(.matched) { opacity: 0.42; }
 .ani-enhanced-table td:nth-child(n+4) { font-variant-numeric: tabular-nums; }
 .ani-score-hi { font-weight: 700; color: #d9534f; }
 [data-theme="dark"] .ani-score-hi { color: #f79aa7; }
@@ -404,18 +440,14 @@ updated: 2026-12-13
     '校园': 'ani-t-sch', '成长': 'ani-t-gro', '轻松': 'ani-t-sol'
   };
 
-  function parseDateKey(str) {
-    const matches = str.match(/\d{4}(?:\.\d{2})?/g) || [];
-    let best = 0;
-    matches.forEach(s => {
-      const parts = s.split('.');
-      const y = Number(parts[0]) || 0;
-      const m = Number(parts[1]) || 12;
-      const val = y * 100 + m;
-      if (val > best) best = val;
-    });
-    return best;
-  }
+  const YMIN_DEF = 2006, YMAX_DEF = 2026;
+  const ERA_RANGES = {
+    'all': [YMIN_DEF, YMAX_DEF],
+    '2006-2010': [2006, 2010],
+    '2011-2015': [2011, 2015],
+    '2016-2019': [2016, 2019],
+    '2020-2026': [2020, 2026]
+  };
 
   const items = origRows.map((tr, idx) => {
     const tds = tr.cells;
@@ -430,8 +462,9 @@ updated: 2026-12-13
     const artScore = parseFloat(tds[7].textContent.trim()) || 0;
     const avgScore = parseFloat(tds[8].textContent.trim()) || 0;
     const dateRaw = tds[9].textContent.trim();
-    const years = dateRaw.match(/\d{4}/g) || [];
-    const dateKey = parseDateKey(dateRaw);
+    const years = Array.from(new Set((dateRaw.match(/\d{4}/g) || []).map(Number))).sort((a, b) => a - b);
+    const firstYear = years.length ? years[0] : 0;
+    const latestYear = years.length ? years[years.length - 1] : 0;
 
     const catCls = cat === '日常' ? 'ani-c-day' : 'ani-c-adv';
     tds[1].innerHTML = '<span class="ani-pill-wrap">' +
@@ -449,15 +482,27 @@ updated: 2026-12-13
 
     const avgCls = avgScore >= 4.1 - 1e-6 ? 'ani-avg-s' : (avgScore >= 3.9 - 1e-6 ? 'ani-avg-a' : 'ani-avg-b');
     tds[8].innerHTML = '<span class="ani-avg-badge ' + avgCls + '">' + avgScore.toFixed(1) + '</span>';
+    tds[9].innerHTML = '<span class="ani-year-wrap">' + years.map(y =>
+      '<span class="ani-year-pill" data-f="year-exact" data-v="' + y + '" title="点击筛选 ' + y + ' 年首播（含多季）">' + y + '</span>'
+    ).join('') + '</span>';
 
-    return { tr, idx, cat, world, tags, setScore, plotScore, charScore, depthScore, artScore, avgScore, years, dateKey };
+    return { tr, idx, cat, world, tags, setScore, plotScore, charScore, depthScore, artScore, avgScore, years, firstYear, latestYear };
   });
 
   const SMIN_DEF = 3.0, SMAX_DEF = 5.0;
-  const state = { cat: 'all', world: 'all', tags: new Set(), year: 'all', sMin: SMIN_DEF, sMax: SMAX_DEF, sort: 'default' };
+  const state = { cat: 'all', world: 'all', tags: new Set(), era: 'all', yMin: YMIN_DEF, yMax: YMAX_DEF, sMin: SMIN_DEF, sMax: SMAX_DEF, sort: 'default' };
   const countEl = document.getElementById('ani-count');
   const sMinEl = document.getElementById('ani-smin');
   const sMaxEl = document.getElementById('ani-smax');
+  const yMinEl = document.getElementById('ani-ymin');
+  const yMaxEl = document.getElementById('ani-ymax');
+
+  function matchEraFromRange(yMin, yMax) {
+    for (const [k, [lo, hi]] of Object.entries(ERA_RANGES)) {
+      if (yMin === lo && yMax === hi) return k;
+    }
+    return '';
+  }
 
   function syncChips() {
     box.querySelectorAll('.ani-chip[data-f]').forEach(b => {
@@ -479,6 +524,23 @@ updated: 2026-12-13
     } else if (key === 'cat') {
       state.cat = (toggleSingle && state.cat === val) ? 'all' : val;
       if (state.cat === '日常') state.world = 'all';
+    } else if (key === 'era') {
+      const next = (toggleSingle && state.era === val) ? 'all' : val;
+      state.era = next;
+      const [lo, hi] = ERA_RANGES[next] || [YMIN_DEF, YMAX_DEF];
+      state.yMin = lo; state.yMax = hi;
+      yMinEl.value = String(lo);
+      yMaxEl.value = String(hi);
+    } else if (key === 'year-exact') {
+      const y = Number(val);
+      if (state.yMin === y && state.yMax === y) {
+        state.yMin = YMIN_DEF; state.yMax = YMAX_DEF;
+      } else {
+        state.yMin = y; state.yMax = y;
+      }
+      state.era = matchEraFromRange(state.yMin, state.yMax);
+      yMinEl.value = String(state.yMin);
+      yMaxEl.value = String(state.yMax);
     } else {
       state[key] = (toggleSingle && state[key] === val) ? 'all' : val;
     }
@@ -490,13 +552,14 @@ updated: 2026-12-13
     const emptyRow = tbody.querySelector('.ani-empty-row');
     if (emptyRow) emptyRow.remove();
 
+    const hasYearFilter = state.yMin > YMIN_DEF || state.yMax < YMAX_DEF;
     let visible = items.filter(it => {
       if (state.cat !== 'all' && it.cat !== state.cat) return false;
       if (state.world !== 'all' && it.world !== state.world) return false;
       for (const t of state.tags) {
         if (!it.tags.includes(t)) return false;
       }
-      if (state.year !== 'all' && !it.years.includes(state.year)) return false;
+      if (hasYearFilter && !it.years.some(y => y >= state.yMin && y <= state.yMax)) return false;
       if (it.avgScore < state.sMin - 1e-6 || it.avgScore > state.sMax + 1e-6) return false;
       return true;
     });
@@ -507,7 +570,7 @@ updated: 2026-12-13
     else if (state.sort === 'char-desc') visible.sort((a, b) => b.charScore - a.charScore || b.avgScore - a.avgScore || a.idx - b.idx);
     else if (state.sort === 'depth-desc') visible.sort((a, b) => b.depthScore - a.depthScore || b.avgScore - a.avgScore || a.idx - b.idx);
     else if (state.sort === 'art-desc') visible.sort((a, b) => b.artScore - a.artScore || b.avgScore - a.avgScore || a.idx - b.idx);
-    else if (state.sort === 'date-desc') visible.sort((a, b) => b.dateKey - a.dateKey || a.idx - b.idx);
+    else if (state.sort === 'date-desc') visible.sort((a, b) => b.firstYear - a.firstYear || b.latestYear - a.latestYear || a.idx - b.idx);
     else visible.sort((a, b) => a.idx - b.idx);
 
     const visSet = new Set(visible.map(v => v.tr));
@@ -519,11 +582,17 @@ updated: 2026-12-13
       if (show) {
         const catWrap = it.tr.cells[1].querySelector('.ani-pill-wrap');
         const tagWrap = it.tr.cells[2].querySelector('.ani-pill-wrap');
+        const yearWrap = it.tr.cells[9].querySelector('.ani-year-wrap');
         if (catWrap) catWrap.classList.toggle('has-filter', hasCatFilter);
         if (tagWrap) tagWrap.classList.toggle('has-filter', hasTagFilter);
+        if (yearWrap) yearWrap.classList.toggle('has-filter', hasYearFilter);
         it.tr.querySelectorAll('[data-f="cat"]').forEach(el => el.classList.toggle('matched', state.cat === el.dataset.v));
         it.tr.querySelectorAll('[data-f="world"]').forEach(el => el.classList.toggle('matched', state.world === el.dataset.v));
         it.tr.querySelectorAll('[data-f="tag"]').forEach(el => el.classList.toggle('matched', state.tags.has(el.dataset.v)));
+        it.tr.querySelectorAll('[data-f="year-exact"]').forEach(el => {
+          const y = Number(el.dataset.v);
+          el.classList.toggle('matched', hasYearFilter && y >= state.yMin && y <= state.yMax);
+        });
       }
     });
     visible.forEach(it => tbody.appendChild(it.tr));
@@ -542,9 +611,12 @@ updated: 2026-12-13
     if (!btn) return;
     if (btn.id === 'ani-reset-btn') {
       state.cat = 'all'; state.world = 'all'; state.tags.clear();
-      state.year = 'all'; state.sMin = SMIN_DEF; state.sMax = SMAX_DEF; state.sort = 'default';
+      state.era = 'all'; state.yMin = YMIN_DEF; state.yMax = YMAX_DEF;
+      state.sMin = SMIN_DEF; state.sMax = SMAX_DEF; state.sort = 'default';
       sMinEl.value = SMIN_DEF.toFixed(1);
       sMaxEl.value = SMAX_DEF.toFixed(1);
+      yMinEl.value = String(YMIN_DEF);
+      yMaxEl.value = String(YMAX_DEF);
       syncChips();
       render();
       return;
@@ -572,8 +644,18 @@ updated: 2026-12-13
     state.sMax = Number.isFinite(sMax) ? sMax : Infinity;
     render();
   }
+  function onYearRangeInput() {
+    const yMin = parseInt(yMinEl.value, 10), yMax = parseInt(yMaxEl.value, 10);
+    state.yMin = Number.isFinite(yMin) ? yMin : YMIN_DEF;
+    state.yMax = Number.isFinite(yMax) ? yMax : YMAX_DEF;
+    state.era = matchEraFromRange(state.yMin, state.yMax);
+    syncChips();
+    render();
+  }
   sMinEl.addEventListener('input', onRangeInput);
   sMaxEl.addEventListener('input', onRangeInput);
+  yMinEl.addEventListener('input', onYearRangeInput);
+  yMaxEl.addEventListener('input', onYearRangeInput);
 
   render();
 })();
@@ -1196,3 +1278,11 @@ updated: 2026-12-13
 **剧情简介**：全国首屈一指的名门校“高度育成高等学校”宛如乐园，却唯有优秀者才能享受优待。主人公绫小路清隆被分入最底层的 D 班，遇见成绩优异却性格难搞的堀北铃音等同学，开始向“升入 A 班”的目标迈进——感受被路哥支配的恐惧吧，一切都是路哥的棋子！
 
 **个人简评**：在这所校园里人人勾心斗角、不择手段，虽然价值观有点扭曲（？？？），但看似日常的校园活动全都暗藏杀机、十分烧脑。原作小说评价很高，不过动画较难完全还原高智商心理博弈，TV 版呈现略显可惜。即便如此，还是要给路哥打 CALL！
+
+## 剧场版随笔
+
+### 千与千寻（2016 年末观影笔记）
+
+> 迁自早年博客（2016-12-31），不在上方番剧五维评分体系内，留作剧场版观影随笔。
+
+第一次看 2001 年的《千与千寻》，被画面感与配乐深深打动，当年顺着影片进程记下过几处印象最深的意象与隐喻（部分参考了外部影评）：片头神龛的敬畏与伏笔、父母变猪暗喻人类贪欲与暴食、不融入社会与不劳动便会被淘汰的警示、锅炉爷爷映照底层劳动者的慈祥与单调忙碌、千寻在小玲教导下从失礼到懂礼的成长、汤婆婆收走名字签契约映射雇佣关系与自我异化、无脸男获善待后的报答，以及唯有身为人类的小千去清理被自行车与旧家电污染的河神（腐烂神）——自然遭人类破坏后，终究仍须由人类亲手治理。

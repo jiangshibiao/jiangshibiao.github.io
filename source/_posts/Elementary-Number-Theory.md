@@ -2,10 +2,10 @@
 categories: Math
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Elementary-Number-Theory.jpg
 date: 2024-06-23 19:19:01
-description: 记录了我对初等数论的系统性学习。
+description: 系统整理初等数论核心框架：整除、素数与素性检验、同余、二次剩余与互反律，并延伸至素数分布、素数间隔及亚线性素数计数（Meissel–Lehmer 与解析方法）。
 tags: [Digest, Number Theory]
 title: 初等数论
-updated: 2025-01-29
+updated: 2026-12-16
 ---
 
 ## 整除 Division
@@ -47,7 +47,7 @@ $$
 
 同理我们也可以证明 $d|b$，即 $d$ 是 $a,b$ 的公约数。
 
-对于任何 $a,b$ 的其他公约数 $c$，由于 $d=ax+by$，则 $c|d$。所以 $d$ 是 $(a,b)$ 最小公约数。
+对于任何 $a,b$ 的其他公约数 $c$，由于 $d=ax+by$，则 $c|d$。所以 $d$ 是 $(a,b)$ 最大公约数。
 
 **扩展欧几里得算法**：通过辗转相除算法来构造性地证明裴蜀定理。
 
@@ -95,7 +95,7 @@ $$
 
 +   任何大于 $1$ 的自然数都有一个质因数（*prime divisor*）。
 +   合数 $n$ 必然存在一个不超过 $\sqrt n$ 的质因数。
-+   有无限多个素数。反证法：假设可穷举成 $p_1,p_2,\dots,p_n$，则 $Q=p_1p_2\dots p_n+1$ 也是素数。
++   有无限多个素数。反证法：假设可穷举成 $p_1,p_2,\dots,p_n$，则 $Q=p_1p_2\dots p_n+1$ 不能被任何 $p_i$ 整除，因而必然存在不在表中的新质因数，矛盾。
 +   存在至少 $n$ 个连续的合数。构造法：$(n+1)!+2,(n+1)!+3,\dots,(n+1)!+(n+1)$。
 
 **算术基本定理**（*fundamental theorem of arithmetic*）：任何大于 $1$ 的正整数可以被唯一分解成素数幂的乘积。
@@ -105,13 +105,18 @@ n=p_1^{e_1}p_2^{e_2}\dots p_k^{e_k}
 \end{align}
 $$
 
-**费马因式分解法**（*fermat's factorization method*）：若 $n$ 是正奇数，一定存在 $a,b$ 使得 $n^2=a^2-b^2$。
+**费马因式分解法**（*fermat's factorization method*）：若 $n$ 是正奇数，一定存在非负整数 $a,b$ 使得 $n=a^2-b^2$。
 
 证明：注意到一定存在奇数 $c,d$ 使得 $n=cd$，也即 $n=\left(\frac{c+d}{2}\right)^2-\left(\frac{c-d}{2}\right)^2$。
 
-应用：分解 $n$ 时，设 $m$ 是 $>\sqrt n$ 的最小正整数，枚举 $a=m^2,(m+1)^2,\dots$ ，观察 $b$ 是否是平方数。
+应用：分解 $n$ 时，设 $m$ 是 $\ge \sqrt n$ 的最小正整数，枚举 $a=m, m+1, \dots$，观察 $a^2 - n$ 是否为完全平方数 $b^2$。
 
-【素数更多性质待填坑】
+**素性检验与密码学关联**：大素数生成与大合数分解（如 RSA / Paillier 体系）是现代公钥密码的基石，具体密码协议详见 [《密码学导论》](/Introduction-to-Cryptography/) 与 [《多方计算之 ECDSA 门限签名》](/Multi-Party-ECDSA-Threshold-Signatures/)。工程上判断大整数 $n$ 是否为素数常用 **Miller–Rabin 概率素性检验**：
+
++ 设奇素数 $p$ 满足 $p - 1 = d \cdot 2^s$（$d$ 为奇数）。由费马小定理与二次探测定理（$x^2 \equiv 1 \pmod p \implies x \equiv \pm 1 \pmod p$），对任意不被 $p$ 整除的底数 $a$，必然满足 $a^d \equiv 1 \pmod p$，或存在 $0 \le r < s$ 使得 $a^{d \cdot 2^r} \equiv -1 \pmod p$。
++ 对任意奇合数 $n$，至少有 $\frac{3}{4}$ 的底数 $a \in [2, n-2]$ 会令上述条件失效；独立随机选取 $k$ 个底数测试，误判概率不超过 $4^{-k}$（64 位以内整数只需固定测试前 $12$ 个小素数底数即可做到确定性判断）。
+
+> 至于素数的宏观分布规律、素数间隔与经典筛法脉络，详见本文后半部分的专门章节；面向 OI/ICPC 的杜教筛、Min_25 筛与 PN 筛完整推导已移至 [《OI/ICPC 进阶算法整理》—— 亚线性筛法全景](/OI-ICPC-Advanced-Algorithms/#oi-sieves)。
 
 ## 同余 Congruent
 
@@ -171,7 +176,7 @@ n_1,n_2,\dots,n_k \in \mathbb{N}^+,&a_1,a_2,\dots,a_k \in \mathbb{Z},\forall_{i 
 \end{equation}
 $$
 
-解的存在性：构造 $c_i=n/n_i$，则显然有  $(c_i,n_i)=1$。根据上述推论，线性同余 $c_ix \equiv 1 \pmod n$ 的解只构成一个模 $n$ 的同余类，不放设其为 $[c^{-1}_i]$。构造下列 $x_0$ 满足上述 $k$ 个等式，即模 $n$ 的同余类 $[x_0]$ 是方程的解。
+解的存在性：构造 $c_i=n/n_i$，则显然有 $(c_i,n_i)=1$。根据上述推论，线性同余 $c_ix \equiv 1 \pmod{n_i}$ 的解只构成一个模 $n_i$ 的同余类，不妨设其为 $[c^{-1}_i]$。构造下列 $x_0$ 满足上述 $k$ 个等式，即模 $n$ 的同余类 $[x_0]$ 是方程的解。
 $$
 \begin{align}
 x_0=a_1c_1c^{-1}_1+a_2c_2c^{-1}_2+\dots+a_kc_kc^{-1}_k
@@ -180,12 +185,17 @@ $$
 解的唯一性：假设模 $n$ 的另一个同余类 $[x]$ 是方程的解，构造下列矛盾：
 $$
 \begin{align*}
-\forall i & \quad x \equiv a_i \equiv x_0 \pmod n \\
+\forall i & \quad x \equiv a_i \equiv x_0 \pmod{n_i} \\
 \forall i & \quad n_i~|~x-x_0 \\
 & n~|~x-x_0 \\
 x & \equiv x_0  \pmod n \\
 \end{align*}
 $$
+
+**欧拉定理、费马小定理与威尔逊定理**：记欧拉函数 $\varphi(n)$ 为 $[1, n]$ 中与 $n$ 互素的整数个数，由算术基本定理与容斥原理有 $\varphi(n) = n \prod_{p \mid n}\left(1 - \frac{1}{p}\right)$。
+
++ **欧拉定理**：若 $(a, n) = 1$，则 $a^{\varphi(n)} \equiv 1 \pmod n$（当 $n = p$ 为素数时退化为 **费马小定理** $a^{p-1} \equiv 1 \pmod p$，是 RSA 加解密正确性的直接基础，参见 [《密码学导论》](/Introduction-to-Cryptography/)）。
++ **威尔逊定理**：整数 $p > 1$ 为素数的充要条件是 $(p - 1)! \equiv -1 \pmod p$。
 
 ## 剩余 Residues
 
@@ -282,3 +292,105 @@ $$
 \left(\frac{q}{p}\right)\left(\frac{p}{q}\right)=(-1)^{\frac{p-1}{2} \cdot \frac{q-1}{2}}
 \end{align}
 $$
+
+## 素数分布与素数间隔
+
+记 **素数计数函数** $\pi(x)$ 为不超过 $x$ 的素数个数。欧几里得早已证明 $\lim_{x \to \infty} \pi(x) = \infty$，更深的问题在于：$\pi(x)$ 的增长阶是多少？相邻素数之间的间隔有多大？
+
+#### 素数数量的初等估计：切比雪夫界
+
+在动用复分析之前，仅靠组合数 $\binom{2n}{n}$ 的整除性质就能把 $\pi(x)$ 的增长阶精确锁定在 $\Theta\!\left(\frac{x}{\ln x}\right)$（Chebyshev, 1850）：
+
++ **下界**：由二项式展开 $(1+1)^{2n} = \sum_{k=0}^{2n}\binom{2n}{k}$ 及中心二项式系数最大，立得 $\binom{2n}{n} \ge \frac{4^n}{2n+1}$。对任意素数 $p \le 2n$，由勒让德公式，$p$ 在 $\binom{2n}{n} = \frac{(2n)!}{(n!)^2}$ 中的最高幂次为：
+  $$
+  v_p\!\left(\binom{2n}{n}\right) = \sum_{k=1}^{\lfloor \log_p(2n) \rfloor} \left(\left\lfloor \frac{2n}{p^k} \right\rfloor - 2\left\lfloor \frac{n}{p^k} \right\rfloor\right) \le \lfloor \log_p(2n) \rfloor
+  $$
+  因为括号内恒取 $0$ 或 $1$，故每个素数因子对 $\binom{2n}{n}$ 的贡献 $p^{v_p} \le 2n$。全部乘起来即得 $\frac{4^n}{2n+1} \le \binom{2n}{n} \le (2n)^{\pi(2n)}$，两边取对数立得：
+  $$
+  \pi(2n) \ge \frac{n \ln 4 - \ln(2n+1)}{\ln(2n)} \sim (\ln 2)\,\frac{2n}{\ln(2n)}
+  $$
++ **上界**：任意满足 $n < p \le 2n$ 的素数必然整除 $(2n)!$ 但不整除 $n!$，因此整除 $\binom{2n}{n} < 4^n$。于是 $n^{\pi(2n) - \pi(n)} < \prod_{n < p \le 2n} p \le \binom{2n}{n} < 4^n$，取对数并沿 dyadic 区间 $2n, n, n/2, \dots$ 累加即得 $\pi(x) \le c_2 \frac{x}{\ln x}$。
+
+将上述对 $\binom{2n}{n}$ 的素因子估计再精细一步，还能用纯初等方法证得 **伯特兰–切比雪夫定理（Bertrand's Postulate）**：对任意整数 $n \ge 1$，区间 $(n, 2n]$ 中至少存在一个素数。
+
+#### 素数定理、默滕斯定理与黎曼猜想
+
+切比雪夫确定了 $\pi(x) = \Theta(x / \ln x)$，但要将常数精确锁定为 $1$，则诞生了数论史上的核心定理——**素数定理（Prime Number Theorem, 1896）**：
+$$
+\pi(x) \sim \frac{x}{\ln x} \sim \text{Li}(x) = \int_2^{x} \frac{dt}{\ln t}
+$$
+其中对数积分 $\text{Li}(x)$ 对 $\pi(x)$ 的逼近远比 $x / \ln x$ 精确。关于素数定理的复分析证明框架，以及误差项的最优上界：
+$$
+\pi(x) = \text{Li}(x) + O\!\left(\sqrt{x}\ln x\right) \iff \text{黎曼猜想成立}
+$$
+已整理在 [《复数的宇宙》——黎曼猜想](/Universe-of-Complex/#黎曼猜想：复平面上的素数分布) 章节中，此处不再重复展开。
+
+此外，初等与解析数论中还有两组极其常用的分布定理：
++ **默滕斯定理（Mertens' Theorems）**：素数倒数和按双对数发散，且乘积满足渐近公式（这是推导埃氏筛 $O(n \log\log n)$ 复杂度的直接依据）：
+  $$
+  \sum_{p \le x} \frac{1}{p} = \ln\ln x + M + O\!\left(\frac{1}{\ln x}\right), \qquad \prod_{p \le x}\left(1 - \frac{1}{p}\right) \sim \frac{e^{-\gamma}}{\ln x}
+  $$
++ **狄利克雷等差数列素数定理**：若 $(a, d) = 1$，则等差数列 $\{a + kd\}_{k \ge 0}$ 中包含无穷多个素数，且它们在全体素数中的渐近密度均匀等于 $\frac{1}{\varphi(d)}$。
+
+#### 素数间隔（Prime Gaps）
+
+记第 $n$ 个素数为 $p_n$，定义相邻素数间隔 $g_n = p_{n+1} - p_n$。由素数定理可知，素数的平均间隔为 $\ln p_n$，但极端情况下的**最大间隔**与**最小间隔**展现出截然不同的深刻结构：
+
++ **极大间隔**：
+  + 下界：前文构造 $(k+1)!+2, \dots, (k+1)!+(k+1)$ 早已说明 $\limsup_{n\to\infty} g_n = \infty$；2014 年 Ford、Green、Konyagin、Maynard 与陶哲轩共同证明了目前最强的无条件下界：
+    $$
+    g_n \gg \frac{\ln p_n \cdot \ln\ln p_n \cdot \ln\ln\ln\ln p_n}{\ln\ln\ln p_n}
+    $$
+  + 上界：无条件最好上界为 Baker–Harman–Pintz（2001）的 $g_n \ll p_n^{0.525}$；在黎曼猜想成立下可缩至 $O(\sqrt{p_n}\ln p_n)$；而基于概率模型的 **Cramér 猜想** 预测真实最大间隔仅为 $O((\ln p_n)^2)$。
++ **极小间隔与孪生素数猜想**：
+  + 著名的 **孪生素数猜想** 断言 $\liminf_{n\to\infty} (p_{n+1} - p_n) = 2$。21 世纪解析数论在这一方向取得了历史性突破：
+  + **GPY（2005）**：Goldston–Pintz–Yıldırım 证明了 $\liminf_{n\to\infty} \frac{p_{n+1} - p_n}{\ln p_n} = 0$（存在任意小于平均间隔的素数对）；
+  + **张益唐（2013）**：首次打破无穷大壁垒，无条件证明 $\liminf_{n\to\infty} (p_{n+1} - p_n) < 7 \times 10^7$；
+  + **Maynard–Tao（2013）与 Polymath8b（2014）**：改用多维 Selberg 筛法大幅简化证明，将无条件上界推进至 **$\liminf_{n\to\infty} (p_{n+1} - p_n) \le 246$**（在广义 Elliott–Halberstam 猜想下可压至 $6$，但受限于筛法固有的 **奇偶性障碍（Parity Barrier）**，现有筛法尚无法直接跨越到 $2$）。
+
+## 素数筛法与亚线性素数计数
+
+当问题从“判断单个大数是否为素数”变为“批量筛出 $[1, n]$ 内的全部素数”，乃至“在 $n = 10^{11} \sim 10^{13}$ 下直接计算 $\pi(n)$ 或积性函数前缀和 $\sum_{i=1}^n f(i)$”时，算法演进呈现出从线性到亚线性的清晰脉络。
+
+#### 经典全量筛法：埃氏筛与欧拉线性筛
+
++ **埃拉托斯特尼筛（Eratosthenes）**：每找到一个素数 $p \le \sqrt{n}$，标记其所有倍数 $p^2, p^2 + p, \dots \le n$。由默滕斯定理，总操作次数为 $\sum_{p \le \sqrt{n}} \frac{n}{p} = O(n \log\log n)$。在工程实践中，结合 **分段筛（Segmented Sieve，按 CPU L1 Cache 大小逐段筛选，空间降至 $O(\sqrt{n})$）** 与 **轮式分解（Wheel Factorization，跳过 $2, 3, 5$ 的倍数）**，埃氏筛往往比理论复杂度更优的线性筛跑得更快。
++ **欧拉线性筛（Linear Sieve）**：维护已筛出的素数表，对每个数 $i$ 依次乘以素数 $p_j$ 标记合数 $i \cdot p_j$，并在 **`i % p_j == 0` 时立刻 `break`**。这保证了每个合数只被其**最小质因子**筛掉恰好一次，严格 $O(n)$；同时顺带可线性递推预处理任意积性函数（$\varphi(n), \mu(n), d(n), \sigma(n)$ 等）。
+
+#### Meissel–Lehmer 算法：组合容斥精确计算 π(n)
+
+素数指示函数 $\mathbb{I}_{p}$ 并非积性函数。历史上第一个突破 $O(n)$ 精确计算 $\pi(n)$ 的经典算法是 **Meissel–Lehmer 算法**：
+
+记 $\phi(x, a)$ 为 $[1, x]$ 中不被前 $a$ 个素数 $p_1, \dots, p_a$ 整除的整数个数，由容斥直接有递归：
+$$
+\phi(x, a) = \phi(x, a - 1) - \phi\!\left(\left\lfloor \frac{x}{p_a} \right\rfloor,\ a - 1\right)
+$$
+若取 $a = \pi(n^{1/3})$，则 $[1, n]$ 中不被前 $a$ 个素数整除的数只可能由 $1$、大于 $p_a$ 的素数、以及**恰好两个大于 $p_a$ 的素数之积**组成（不可能有三个及以上，否则乘积 $> n$）。因此：
+$$
+\pi(n) = \phi(n, a) + a - 1 - P_2(n, a), \qquad P_2(n, a) = \sum_{n^{1/3} < p \le n^{1/2}} \left(\pi\!\left(\left\lfloor \frac{n}{p} \right\rfloor\right) - \pi(p) + 1\right)
+$$
+通过把 $\phi(x, a)$ 的递归树拆成易直接查表的“普通叶”与“特殊叶”（Deleglise–Rivat 1996 进一步优化），时间复杂度达到 **$O\!\left(\frac{n^{2/3}}{\log^2 n}\right)$**，空间 $O(n^{1/3}\log^3 n)$，是迄今工程上精确计算超大 $\pi(n)$（目前已推进至 $\pi(10^{29})$）的主力算法。
+
+#### Lagarias–Odlyzko 解析计数算法
+
+彻底跳出组合筛法的另一条路线是 **Lagarias–Odlyzko 解析算法（1987）**：它直接利用数值围道积分计算黎曼 $\zeta(s)$ 与显式公式（衔接 [《复数的宇宙》](/Universe-of-Complex/#显式公式：零点如何控制素数分布？)），将精确计算 $\pi(n)$ 的理论时间复杂度推进至 **$O(n^{1/2 + \varepsilon})$**、空间 **$O(n^{1/4 + \varepsilon})$**；Platt（2015）完成了该算法的首个无条件高精度实现并算出了 $\pi(10^{24})$。尽管大常数使其在中等 $n$ 下不如 Meissel–Lehmer / Deleglise–Rivat，但在渐近复杂度上代表了当前素数计数的理论巅峰。
+
+#### 积性函数前缀和的亚线性筛法（OI/ICPC 路线）
+
+在算法竞赛（$n = 10^{10} \sim 10^{13}$）中，除了单纯求 $\pi(n)$，更常见的问题是亚线性求解任意积性函数的前缀和 $\sum_{i=1}^n f(i)$，主流演化出三条实用路线：
+
++ **杜教筛（$O(n^{2/3})$）**：利用 Dirichlet 卷积构造易求前缀和的辅助函数 $g$，通过 $g(1)S(n) = \sum (f*g)(i) - \sum_{d=2}^n g(d)S(\lfloor n/d \rfloor)$ 配合整除分块与前 $n^{2/3}$ 项线性筛预处理实现亚线性递推。
++ **Min_25 筛（$O(n^{3/4}/\log n)$）**：只需 $f(p)$ 可拆为若干完全积性函数的线性组合；第一阶段仅在 $2\sqrt n$ 个整除关键点上模拟埃氏筛 DP 求出所有素数前缀和（含 $\pi(n)$），第二阶段递归还原合数贡献，通用性极强。
++ **PN 筛（Powerful Number 筛，$O(\sqrt n) \sim O(n^{2/3})$）**：构造在素数处满足 $g(p)=f(p)$ 的拟合积性函数 $g$，则 $f = g * h$ 中的商函数 $h$ 仅在每个素因子幂次均 $\ge 2$ 的 Powerful Number（$[1, n]$ 内仅 $O(\sqrt n)$ 个）处非零，直接 DFS 枚举即可求和。
+
+> 以上三种亚线性筛法的完整公式推导、复杂度积分证明，以及 Dirichlet 前缀和、贝尔级数、万能欧几里得等竞赛向现代数论工具，已统一归档至 [《OI/ICPC 进阶算法整理》—— 亚线性筛法全景](/OI-ICPC-Advanced-Algorithms/#oi-sieves)。
+
+| 算法 | 时间复杂度 | 空间复杂度 | 适用场景与特点 |
+| :--- | :---: | :---: | :--- |
+| **埃氏筛（分段+轮式）** | $O(n \log\log n)$ | $O(\sqrt{n})$ | 列出全部素数；工程 Cache 友好，极快 |
+| **欧拉线性筛** | $O(n)$ | $O(n)$ | 列出全部素数 + 线性预处理任意积性函数 |
+| **Meissel–Lehmer / DR** | $O(n^{2/3} / \log^2 n)$ | $O(n^{1/3}\log^3 n)$ | 精确计算超大 $\pi(n)$ 的工程主力（至 $10^{29}$） |
+| **Lagarias–Odlyzko** | $O(n^{1/2+\varepsilon})$ | $O(n^{1/4+\varepsilon})$ | 解析围道积分法，精确求 $\pi(n)$ 的当前最佳理论复杂度 |
+| **杜教筛** | $O(n^{2/3})$ | $O(n^{2/3})$ | 积性函数前缀和，需构造简单卷积 $f*g$（[详解](/OI-ICPC-Advanced-Algorithms/#oi-sieves)） |
+| **Min_25 筛** | $O(n^{3/4} / \log n)$ | $O(\sqrt{n})$ | 通用性强：同时算 $\pi(n)$ 与多项式型积性函数前缀和（[详解](/OI-ICPC-Advanced-Algorithms/#oi-sieves)） |
+| **PN 筛** | $O(\sqrt{n}) \sim O(n^{2/3})$ | $O(\sqrt{n})$ | 拟合 $g(p)=f(p)$，只枚举 $O(\sqrt{n})$ 个 PN（[详解](/OI-ICPC-Advanced-Algorithms/#oi-sieves)） |
