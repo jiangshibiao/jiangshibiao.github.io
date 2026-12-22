@@ -2,7 +2,7 @@
 categories: Life
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Paris.jpg
 date: 2026-05-06 20:34:07
-description: 记录了 2025.4.9-4.11 婚假在法国巴黎的旅行。
+description: 记录了 2026.4.9-4.11 婚假在法国巴黎的旅行。
 tags: [Log, Journeys]
 title: 巴黎游记
 updated: 2026-05-06

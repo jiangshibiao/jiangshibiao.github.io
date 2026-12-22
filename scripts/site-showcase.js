@@ -693,7 +693,7 @@ hexo.extend.tag.register('footprint_app', function () {
     if (p.country) countries.add(p.country)
     if (regionCounts[p.region] !== undefined) regionCounts[p.region]++
     let album = photosByLabel.get(lbl) || []
-    if (!album.length && p.thumb) {
+    if (!album.length && p.thumb && p.photos !== 0) {
       album = [{ thumb: p.thumb, full: p.thumb, title: lbl, loc: lbl }]
     }
     regionPhotos.all += album.length
@@ -705,7 +705,7 @@ hexo.extend.tag.register('footprint_app', function () {
       label: lbl,
       region: p.region || 'china',
       date: p.date || '',
-      photos: p.photos || album.length,
+      photos: p.photos ?? album.length,
       lat: p.lat,
       lng: p.lng,
       url: p.url || '/',

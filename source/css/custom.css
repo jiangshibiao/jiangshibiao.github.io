@@ -2378,3 +2378,51 @@ code, pre, .highlight, .code-lang {
   border-color: var(--brand-accent);
   color: var(--brand-accent);
 }
+
+/* Travel timeline covers: cropped like the banner of an individual post */
+#article-container .travel-note-cover {
+  display: block;
+  aspect-ratio: 3 / 1;
+  margin: 0 0 16px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+#article-container .travel-note-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  object-fit: cover;
+  object-position: center;
+}
+
+#article-container .travel-note-cover .img-alt {
+  display: none !important;
+}
+
+#article-container .travel-note-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+#article-container .travel-note-cover-grid .travel-note-cover {
+  aspect-ratio: 2 / 1;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  #article-container .travel-note-cover {
+    aspect-ratio: 2.2 / 1;
+  }
+
+  #article-container .travel-note-cover-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #article-container .travel-note-cover-grid .travel-note-cover {
+    aspect-ratio: 2.4 / 1;
+  }
+}

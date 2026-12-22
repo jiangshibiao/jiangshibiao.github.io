@@ -85,7 +85,7 @@ places:
   - country: "冰岛"
     city: "雷克雅未克"
     region: europe
-    date: "2025.04"
+    date: "2026.04"
     photos: 24
     lat: 64.1466
     lng: -21.9426
@@ -95,7 +95,7 @@ places:
   - country: "冰岛"
     city: "维克镇 · 南岸"
     region: europe
-    date: "2025.04"
+    date: "2026.04"
     photos: 36
     lat: 63.4186
     lng: -19.006
@@ -105,7 +105,7 @@ places:
   - country: "冰岛"
     city: "斯奈山半岛"
     region: europe
-    date: "2025.04"
+    date: "2026.04"
     photos: 22
     lat: 64.8667
     lng: -23.7
@@ -115,7 +115,7 @@ places:
   - country: "法国"
     city: "巴黎"
     region: europe
-    date: "2025.04"
+    date: "2026.04"
     photos: 41
     lat: 48.8566
     lng: 2.3522
@@ -346,3 +346,146 @@ places:
     url: "/Travel-Notes-of-Sanya/"
     thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/thumbs/footprint/fp-35.jpg
     desc: "亚龙湾潜水、蜈支洲岛玻璃海与热带椰风毕业旅行。"
+  - country: "中国"
+    city: "宁波"
+    province: "浙江"
+    region: china
+    date: "2026.12"
+    photos: 0
+    lat: 29.8683
+    lng: 121.5440
+    url: "/Travel-Notes-of-All/#2026-12-宁波"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "宁波旅行照片与详细文字待整理。"
+  - country: "中国"
+    city: "南昌"
+    province: "江西"
+    region: china
+    date: "2026.05"
+    photos: 0
+    lat: 28.6820
+    lng: 115.8581
+    url: "/Travel-Notes-of-All/#2026-05-南昌"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "南昌旅行照片与详细文字待整理。"
+  - country: "中国"
+    city: "绍兴"
+    province: "浙江"
+    region: china
+    date: "2025.07"
+    photos: 0
+    lat: 30.0300
+    lng: 120.5800
+    url: "/Travel-Notes-of-All/#2025-07-绍兴"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "仓桥直街、小巷、荷花池与地方小吃的城市片段。"
+  - country: "中国"
+    city: "深圳"
+    province: "广东"
+    region: china
+    date: "2023.10"
+    photos: 0
+    lat: 22.5431
+    lng: 114.0579
+    url: "/Travel-Notes-of-All/#2023-10-深圳"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "中英街、华强北、欢乐港湾、深圳博物馆与深圳湾公园。"
+  - country: "中国"
+    city: "台州"
+    province: "浙江"
+    region: china
+    date: "2023.10"
+    photos: 0
+    lat: 28.6564
+    lng: 121.4208
+    url: "/Travel-Notes-of-All/#2023-10-台州"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "临海台州府城、紫阳街、温岭小箬岛与滨海绿道。"
+  - country: "中国"
+    city: "南京"
+    province: "江苏"
+    region: china
+    date: "2023.03"
+    photos: 0
+    lat: 32.0603
+    lng: 118.7969
+    url: "/Travel-Notes-of-All/#2023-03-南京"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "中山陵、明孝陵、玄武湖、夫子庙秦淮河与老门东。"
+  - country: "中国"
+    city: "湖州"
+    province: "浙江"
+    region: china
+    date: "2023.01"
+    photos: 0
+    lat: 30.8931
+    lng: 120.0880
+    url: "/Travel-Notes-of-All/#2023-01-湖州"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "太湖古镇、动物世界、烟花与《醉美太湖》等演出。"
+  - country: "中国"
+    city: "舟山"
+    province: "浙江"
+    region: china
+    date: "2022.07"
+    photos: 0
+    lat: 29.9169
+    lng: 122.3980
+    url: "/Travel-Notes-of-All/#2022-07-舟山"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "朱家尖东沙日出、南沙沙滩与大青山山海风光。"
+  - country: "中国"
+    city: "乌镇"
+    province: "浙江"
+    region: china
+    date: "2021.01"
+    photos: 0
+    lat: 30.7454
+    lng: 120.4850
+    url: "/Travel-Notes-of-All/#2021-01-乌镇"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "乌镇建筑、白日街景与夜色。"
+  - country: "中国"
+    city: "西安"
+    province: "陕西"
+    region: china
+    date: "2019.08"
+    photos: 0
+    lat: 34.3416
+    lng: 108.9398
+    url: "/Travel-Notes-of-All/#2019-08-西安"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "陕西历史博物馆、兵马俑与大唐不夜城。"
+  - country: "中国"
+    city: "千岛湖"
+    province: "浙江"
+    region: china
+    date: "2022.11"
+    photos: 0
+    lat: 29.6096
+    lng: 118.9920
+    url: "/Travel-Notes-of-All/#2022-11-千岛湖"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "湖景酒店、落日、无人机航拍与环岛骑行。"
+  - country: "中国"
+    city: "温州"
+    province: "浙江"
+    region: china
+    date: "2020.10"
+    photos: 0
+    lat: 27.9949
+    lng: 120.6661
+    url: "/Travel-Notes-of-All/#2020-10-雁荡山"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "雁荡山大龙湫、铁索桥、攀岩与三折瀑。"
+  - country: "中国"
+    city: "杭州"
+    province: "浙江"
+    region: china
+    date: "2023.01"
+    photos: 0
+    lat: 30.2741
+    lng: 120.1551
+    url: "/Travel-Notes-of-All/#2023-01-杭州"
+    thumb: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/cover.jpg
+    desc: "法喜寺、财神庙、北高峰与西湖游船。"

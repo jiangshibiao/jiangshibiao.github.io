@@ -2,7 +2,7 @@
 categories: Life
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Iceland.jpg
 date: 2026-05-06 20:34:22
-description: 记录了 2025.4.12-4.18 婚假在冰岛的旅行。
+description: 记录了 2026.4.12-4.18 婚假在冰岛的旅行。
 tags: [Log, Journeys]
 title: 冰岛游记
 updated: 2026-05-06
