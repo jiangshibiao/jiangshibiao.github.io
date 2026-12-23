@@ -1,5 +1,5 @@
 ---
-categories: Study
+categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Automated-Reasoning-in-Cloud.png
 date: 2025-01-07 21:49:18
 description: 本文将概述几篇云上形式化验证的论文。本文关注的重点方向包括：可满足性模理论的工程实践；AWS IAM Policy；AWS IAM Access；Analyzer 产品和背后用到的技术，特别是 AWS 的内部服务 Zelkova。

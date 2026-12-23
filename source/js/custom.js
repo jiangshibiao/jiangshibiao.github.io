@@ -118,9 +118,99 @@
     }
   }
 
+  function enhanceTravelNoteFolds() {
+    var container = document.getElementById('article-container');
+    if (!container) return;
+    var folds = Array.prototype.slice.call(container.querySelectorAll('details.travel-note-fold'));
+    if (!folds.length) return;
+    var covers = container.querySelectorAll('.travel-note-cover img');
+    var bulkToggling = false;
+
+    function syncCoverPriority() {
+      var priority = folds.some(function (f) { return f.open; }) ? 'low' : 'high';
+      covers.forEach(function (img) {
+        if (img.hasAttribute('data-lazy-src') || !img.complete) {
+          img.setAttribute('fetchpriority', priority);
+        }
+      });
+    }
+
+    var globalBtn = null;
+    function syncGlobalBtn() {
+      if (!globalBtn) return;
+      var allOpen = folds.every(function (f) { return f.open; });
+      globalBtn.textContent = allOpen ? '全部收起' : '全部展开';
+      globalBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+    }
+
+    folds.forEach(function (fold) {
+      if (fold.dataset.tnfBound) return;
+      fold.dataset.tnfBound = '1';
+
+      fold.addEventListener('toggle', function () {
+        if (fold.open && !bulkToggling) {
+          fold.querySelectorAll('img[data-lazy-src]').forEach(function (img) {
+            img.setAttribute('fetchpriority', 'high');
+            img.src = img.getAttribute('data-lazy-src');
+            img.removeAttribute('data-lazy-src');
+            img.classList.add('entered', 'loaded');
+          });
+        }
+        syncCoverPriority();
+        syncGlobalBtn();
+      });
+
+      var closeBtn = fold.querySelector('.tnf-collapse-btn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          fold.open = false;
+          var anchor = fold.previousElementSibling;
+          while (anchor && !/^H[23]$/.test(anchor.tagName)) anchor = anchor.previousElementSibling;
+          var target = anchor || fold;
+          if (target.getBoundingClientRect().top < 72) {
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - 84),
+              behavior: 'smooth'
+            });
+          }
+        });
+      }
+    });
+
+    if (folds.length >= 2 && !container.querySelector('.travel-fold-toolbar')) {
+      var toolbar = document.createElement('div');
+      toolbar.className = 'travel-fold-toolbar';
+      toolbar.innerHTML =
+        '<span class="travel-fold-toolbar-info"><i class="fas fa-layer-group" aria-hidden="true"></i>' +
+        '本页收录 ' + folds.length + ' 篇折叠完整游记，默认收起便于速览</span>';
+
+      globalBtn = document.createElement('button');
+      globalBtn.type = 'button';
+      globalBtn.className = 'travel-fold-all-btn';
+      globalBtn.textContent = '全部展开';
+      globalBtn.setAttribute('aria-pressed', 'false');
+      globalBtn.addEventListener('click', function () {
+        var openNext = !folds.every(function (f) { return f.open; });
+        bulkToggling = true;
+        folds.forEach(function (f) { f.open = openNext; });
+        if (openNext && window.lazyLoadInstance) window.lazyLoadInstance.update();
+        syncCoverPriority();
+        syncGlobalBtn();
+        setTimeout(function () { bulkToggling = false; }, 50);
+      });
+
+      toolbar.appendChild(globalBtn);
+      var firstH2 = container.querySelector('h2');
+      container.insertBefore(toolbar, firstH2 || container.firstChild);
+    }
+
+    syncCoverPriority();
+  }
+
   function initCustom() {
     bindLivePhotos();
     enhancePostToc();
+    enhanceTravelNoteFolds();
   }
 
   if (document.readyState === 'loading') {

@@ -170,20 +170,29 @@ hexo.extend.tag.register('explore_app', function () {
   const catCounts = {}
   const tagCounts = {}
   const yearCounts = {}
+  const rawBySlug = new Map()
+  const slugSet = new Set()
 
   if (postsCol) {
     postsCol.forEach((p) => {
+      const slug = String(p.slug || '').replace(/^.*\//, '')
       const cats = p.categories && p.categories.data ? p.categories.data.map((c) => c.name) : []
       const tags = p.tags && p.tags.data ? p.tags.data.map((t) => t.name) : []
       const dateStr = formatMoment(p.date)
       const updatedStr = formatMoment(p.updated) || dateStr
       const year = dateStr.slice(0, 4) || '2020'
       const cover = p.cover || ''
+      const series = p.series ? String(p.series).trim() : ''
       cats.forEach((c) => { catCounts[c] = (catCounts[c] || 0) + 1 })
       tags.forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1 })
       yearCounts[year] = (yearCounts[year] || 0) + 1
+      if (slug) {
+        slugSet.add(slug)
+        rawBySlug.set(slug, String(p.raw || p._content || ''))
+      }
 
       items.push({
+        slug,
         title: p.title || '',
         desc: p.description || '',
         url: '/' + String(p.path || '').replace(/^\/+/, ''),
@@ -191,11 +200,52 @@ hexo.extend.tag.register('explore_app', function () {
         updated: updatedStr,
         year,
         cat: cats[0] || 'Other',
+        series,
         tags,
         cover
       })
     })
   }
+
+  // Extract directed internal cross-links & series chain edges for the Knowledge Graph
+  const graphEdges = []
+  const linkSeen = new Set()
+  const linkRe = /(?:\]\(|href=["'])\/([A-Za-z0-9._-]+)(?:\/[^)"'#\s]*)?(?:#[^)"'\s]*)?[)"']/g
+  rawBySlug.forEach((rawText, srcSlug) => {
+    const cleaned = rawText
+      .replace(/```[\s\S]*?```/g, '')
+      .replace(/~~~[\s\S]*?~~~/g, '')
+    let m
+    linkRe.lastIndex = 0
+    while ((m = linkRe.exec(cleaned)) !== null) {
+      const dstSlug = m[1]
+      if (dstSlug && dstSlug !== srcSlug && slugSet.has(dstSlug)) {
+        const key = srcSlug + '->' + dstSlug
+        if (!linkSeen.has(key)) {
+          linkSeen.add(key)
+          graphEdges.push({ s: srcSlug, t: dstSlug, type: 'link' })
+        }
+      }
+    }
+  })
+
+  const seriesGroups = new Map()
+  items.forEach((it) => {
+    if (!it.series || !it.slug) return
+    if (!seriesGroups.has(it.series)) seriesGroups.set(it.series, [])
+    seriesGroups.get(it.series).push(it)
+  })
+  seriesGroups.forEach((list, seriesName) => {
+    list.sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
+    for (let i = 0; i < list.length - 1; i++) {
+      graphEdges.push({
+        s: list[i].slug,
+        t: list[i + 1].slug,
+        type: 'series',
+        label: seriesName
+      })
+    }
+  })
 
   // Sort default by updated desc, then date desc
   items.sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date) || b.date.localeCompare(a.date))
@@ -220,6 +270,7 @@ hexo.extend.tag.register('explore_app', function () {
       <div class="ex-seg" id="ex-view-seg">
         <button class="ex-seg-btn is-active" data-view="cards" type="button" title="卡片视图"><i class="fas fa-th-large"></i> 卡片</button>
         <button class="ex-seg-btn" data-view="list" type="button" title="时间轴目录"><i class="fas fa-list-ul"></i> 目录</button>
+        <button class="ex-seg-btn" data-view="graph" type="button" title="博客知识图谱"><i class="fas fa-project-diagram"></i> 图谱</button>
       </div>
     </div>
   </div>
@@ -261,18 +312,18 @@ hexo.extend.tag.register('explore_app', function () {
 <script>
 (function () {
   var POSTS = ${safeJson(items)};
+  var GRAPH_EDGES = ${safeJson(graphEdges)};
   var CATS = ${safeJson(sortedCats)};
   var YEARS = ${safeJson(sortedYears)};
   var TAGS = ${safeJson(sortedTags)};
   var CAT_COLORS = {
-    Life: '#10b981',
-    Study: '#3b82f6',
-    CS: '#6366f1',
-    Math: '#8b5cf6',
-    Lang: '#ec4899',
-    Algo: '#f59e0b',
+    Travel: '#10b981',
     Dev: '#06b6d4',
-    Fun: '#ef4444'
+    AI: '#3b82f6',
+    Algo: '#f59e0b',
+    Math: '#8b5cf6',
+    Fun: '#ef4444',
+    Life: '#ec4899'
   };
 
   var state = {
@@ -282,17 +333,22 @@ hexo.extend.tag.register('explore_app', function () {
     tags: [],
     sort: 'updated',
     view: 'cards',
-    showAllTags: false
+    showAllTags: false,
+    graphLinks: true,
+    graphSeries: true,
+    graphConnectedOnly: false
   };
 
-  // Support URL query params (?cat=...&tag=...&year=...&q=...)
+  var graphCtrl = null;
+
+  // Support URL query params (?cat=...&tag=...&year=...&q=...&view=cards|list|graph)
   try {
     var sp = new URLSearchParams(window.location.search);
     if (sp.get('cat')) state.cat = sp.get('cat');
     if (sp.get('year')) state.year = sp.get('year');
     if (sp.get('tag')) state.tags = [sp.get('tag')];
     if (sp.get('q')) state.q = sp.get('q');
-    if (sp.get('view') === 'list') state.view = 'list';
+    if (sp.get('view') === 'list' || sp.get('view') === 'graph') state.view = sp.get('view');
   } catch (e) {}
 
   var searchInput = document.getElementById('ex-search-input');
@@ -311,6 +367,11 @@ hexo.extend.tag.register('explore_app', function () {
   if (state.q && searchInput) {
     searchInput.value = state.q;
     if (searchClear) searchClear.style.display = 'inline-flex';
+  }
+  if (viewSeg) {
+    viewSeg.querySelectorAll('button[data-view]').forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.view === state.view);
+    });
   }
 
   function activeYear(p) {
@@ -409,6 +470,783 @@ hexo.extend.tag.register('explore_app', function () {
     tagEl.innerHTML = tagsHtml;
   }
 
+  function destroyGraph() {
+    if (graphCtrl && typeof graphCtrl.destroy === 'function') {
+      graphCtrl.destroy();
+    }
+    graphCtrl = null;
+  }
+
+  function renderGraphView(filtered) {
+    var matchSlugs = {};
+    filtered.forEach(function (p) { if (p.slug) matchSlugs[p.slug] = true; });
+    var hasFilter = !!(state.q || state.cat !== 'all' || state.year !== 'all' || state.tags.length);
+
+    if (graphCtrl && graphCtrl.root && resultsEl.contains(graphCtrl.root)) {
+      graphCtrl.updateFilter(matchSlugs, hasFilter);
+      return;
+    }
+
+    destroyGraph();
+
+    var linkTotal = GRAPH_EDGES.filter(function (e) { return e.type === 'link'; }).length;
+    var seriesTotal = GRAPH_EDGES.filter(function (e) { return e.type === 'series'; }).length;
+
+    var stage = document.createElement('div');
+    stage.className = 'ex-graph-stage';
+    stage.innerHTML =
+      '<div class="ex-graph-bar">' +
+        '<div class="ex-graph-metrics" id="ex-graph-metrics">' +
+          '<span><i class="fas fa-circle-nodes"></i> <strong id="ex-gm-nodes">' + POSTS.length + '</strong> 节点</span>' +
+          '<span><i class="fas fa-link"></i> <strong id="ex-gm-links">' + linkTotal + '</strong> 正文互链</span>' +
+          '<span><i class="fas fa-layer-group"></i> <strong id="ex-gm-series">' + seriesTotal + '</strong> 系列串联</span>' +
+        '</div>' +
+        '<div class="ex-graph-toggles">' +
+          '<label class="ex-g-check"><input type="checkbox" id="ex-gt-links"' + (state.graphLinks ? ' checked' : '') + '> <span>正文互链</span></label>' +
+          '<label class="ex-g-check"><input type="checkbox" id="ex-gt-series"' + (state.graphSeries ? ' checked' : '') + '> <span>同系列串联</span></label>' +
+          '<label class="ex-g-check"><input type="checkbox" id="ex-gt-conn"' + (state.graphConnectedOnly ? ' checked' : '') + '> <span>隐去孤立点</span></label>' +
+        '</div>' +
+        '<div class="ex-graph-btns">' +
+          '<button type="button" class="ex-g-btn" data-gact="zoom-in" title="放大"><i class="fas fa-plus"></i></button>' +
+          '<button type="button" class="ex-g-btn" data-gact="zoom-out" title="缩小"><i class="fas fa-minus"></i></button>' +
+          '<button type="button" class="ex-g-btn" data-gact="reset-view" title="重置视角"><i class="fas fa-crosshairs"></i></button>' +
+          '<button type="button" class="ex-g-btn" data-gact="relayout" title="重新排布"><i class="fas fa-sync-alt"></i></button>' +
+          '<button type="button" class="ex-g-btn" data-gact="fullscreen" title="全屏浏览"><i class="fas fa-expand"></i></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ex-graph-canvas-wrap">' +
+        '<canvas class="ex-graph-canvas" id="ex-graph-canvas"></canvas>' +
+        '<div class="ex-graph-hint">拖拽节点 · 滚轮缩放 · 单击锁定详情 · 双击阅读全文</div>' +
+        '<aside class="ex-graph-card" id="ex-graph-card" hidden></aside>' +
+      '</div>' +
+      '<div class="ex-graph-legend" id="ex-graph-legend"></div>';
+
+    resultsEl.innerHTML = '';
+    resultsEl.appendChild(stage);
+
+    var canvas = stage.querySelector('#ex-graph-canvas');
+    var wrap = stage.querySelector('.ex-graph-canvas-wrap');
+    var cardEl = stage.querySelector('#ex-graph-card');
+    var legendEl = stage.querySelector('#ex-graph-legend');
+    var gmNodes = stage.querySelector('#ex-gm-nodes');
+    var gmLinks = stage.querySelector('#ex-gm-links');
+    var gmSeries = stage.querySelector('#ex-gm-series');
+    var ctx = canvas.getContext('2d');
+
+    // Deterministic seeded PRNG for stable initial positions
+    var seed = 20261222;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    var catList = CATS.map(function (c) { return c[0]; });
+    var catAnchors = {};
+    catList.forEach(function (c, idx) {
+      var ang = (idx / Math.max(catList.length, 1)) * Math.PI * 2 - Math.PI / 2;
+      catAnchors[c] = { x: Math.cos(ang) * 265, y: Math.sin(ang) * 205 };
+    });
+
+    var nodeBySlug = {};
+    var nodes = POSTS.map(function (p) {
+      var anc = catAnchors[p.cat] || { x: 0, y: 0 };
+      var n = {
+        slug: p.slug,
+        post: p,
+        color: CAT_COLORS[p.cat] || '#64748b',
+        x: anc.x + (rand() - 0.5) * 190,
+        y: anc.y + (rand() - 0.5) * 160,
+        vx: 0,
+        vy: 0,
+        inDeg: 0,
+        outDeg: 0,
+        seriesDeg: 0,
+        deg: 0,
+        r: 6
+      };
+      nodeBySlug[p.slug] = n;
+      return n;
+    });
+
+    var allEdges = [];
+    GRAPH_EDGES.forEach(function (e) {
+      var sn = nodeBySlug[e.s];
+      var tn = nodeBySlug[e.t];
+      if (!sn || !tn) return;
+      allEdges.push({ s: sn, t: tn, type: e.type, label: e.label || '' });
+    });
+
+    var activeEdges = [];
+    var adjMap = {};
+    var visibleNodes = [];
+
+    function recomputeTopology() {
+      activeEdges = allEdges.filter(function (e) {
+        if (e.type === 'link' && !state.graphLinks) return false;
+        if (e.type === 'series' && !state.graphSeries) return false;
+        return true;
+      });
+      nodes.forEach(function (n) {
+        n.inDeg = 0; n.outDeg = 0; n.seriesDeg = 0; n.deg = 0;
+        adjMap[n.slug] = { out: [], inLinks: [], series: [] };
+      });
+      var lCnt = 0, sCnt = 0;
+      activeEdges.forEach(function (e) {
+        if (e.type === 'link') {
+          lCnt++;
+          e.s.outDeg++; e.t.inDeg++;
+          e.s.deg++; e.t.deg++;
+          adjMap[e.s.slug].out.push(e.t);
+          adjMap[e.t.slug].inLinks.push(e.s);
+        } else {
+          sCnt++;
+          e.s.seriesDeg++; e.t.seriesDeg++;
+          e.s.deg++; e.t.deg++;
+          adjMap[e.s.slug].series.push(e.t);
+          adjMap[e.t.slug].series.push(e.s);
+        }
+      });
+      nodes.forEach(function (n) {
+        n.r = Math.min(18, 5.4 + Math.sqrt(n.deg) * 2.55);
+      });
+      visibleNodes = state.graphConnectedOnly
+        ? nodes.filter(function (n) { return n.deg > 0; })
+        : nodes.slice();
+
+      if (gmNodes) gmNodes.textContent = visibleNodes.length;
+      if (gmLinks) gmLinks.textContent = lCnt;
+      if (gmSeries) gmSeries.textContent = sCnt;
+    }
+
+    function renderLegend() {
+      legendEl.innerHTML =
+        '<span class="ex-gl-edge"><i class="ex-gl-line is-solid"></i>正文互链</span>' +
+        '<span class="ex-gl-edge"><i class="ex-gl-line is-dashed"></i>同系列串联</span>' +
+        '<span class="ex-gl-sep"></span>' +
+        CATS.map(function (c) {
+          var name = c[0];
+          var dot = CAT_COLORS[name] || '#64748b';
+          var active = state.cat === name;
+          return '<button type="button" class="ex-gl-cat' + (active ? ' is-active' : '') + '" data-gcat="' + esc(name) + '">' +
+            '<i style="background:' + dot + '"></i>' + esc(name) + '</button>';
+        }).join('');
+    }
+
+    var filterMatch = matchSlugs;
+    var filterActive = hasFilter;
+
+    // Viewport camera state
+    var cam = { x: 0, y: 0, k: 0.92 };
+    var width = 800, height = 600, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var hoverNode = null;
+    var pinnedNode = null;
+    var dragNode = null;
+    var isPanning = false;
+    var panStart = { x: 0, y: 0, cx: 0, cy: 0 };
+    var dragMoved = false;
+    var simAlpha = 1.0;
+    var rafId = null;
+    var destroyed = false;
+
+    function resizeCanvas() {
+      if (!wrap) return;
+      var rect = wrap.getBoundingClientRect();
+      width = Math.max(320, Math.floor(rect.width));
+      height = Math.max(420, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      draw();
+    }
+
+    function screenToWorld(sx, sy) {
+      return {
+        x: (sx - width / 2) / cam.k + cam.x,
+        y: (sy - height / 2) / cam.k + cam.y
+      };
+    }
+
+    function worldToScreen(wx, wy) {
+      return {
+        x: (wx - cam.x) * cam.k + width / 2,
+        y: (wy - cam.y) * cam.k + height / 2
+      };
+    }
+
+    function findNodeAt(sx, sy) {
+      var pt = screenToWorld(sx, sy);
+      var hit = null;
+      var bestD = Infinity;
+      for (var i = visibleNodes.length - 1; i >= 0; i--) {
+        var n = visibleNodes[i];
+        var dx = pt.x - n.x;
+        var dy = pt.y - n.y;
+        var rad = n.r + 5 / cam.k;
+        var d2 = dx * dx + dy * dy;
+        if (d2 <= rad * rad && d2 < bestD) {
+          bestD = d2;
+          hit = n;
+        }
+      }
+      return hit;
+    }
+
+    function getNeighborSet(node) {
+      var set = {};
+      if (!node) return set;
+      set[node.slug] = true;
+      var a = adjMap[node.slug];
+      if (!a) return set;
+      a.out.forEach(function (x) { set[x.slug] = true; });
+      a.inLinks.forEach(function (x) { set[x.slug] = true; });
+      a.series.forEach(function (x) { set[x.slug] = true; });
+      return set;
+    }
+
+    function renderInspector(node) {
+      if (!node) {
+        cardEl.hidden = true;
+        cardEl.innerHTML = '';
+        return;
+      }
+      var p = node.post;
+      var a = adjMap[node.slug] || { out: [], inLinks: [], series: [] };
+      cardEl.hidden = false;
+      cardEl.innerHTML = '';
+
+      if (p.cover) {
+        var coverBox = document.createElement('div');
+        coverBox.className = 'ex-gc-cover';
+        var img = document.createElement('img');
+        img.className = 'no-lightbox';
+        img.src = p.cover;
+        img.alt = p.title;
+        img.loading = 'lazy';
+        coverBox.appendChild(img);
+        cardEl.appendChild(coverBox);
+      }
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'ex-gc-close';
+      closeBtn.setAttribute('aria-label', '关闭详情');
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', function () {
+        pinnedNode = null;
+        hoverNode = null;
+        renderInspector(null);
+        draw();
+      });
+      cardEl.appendChild(closeBtn);
+
+      var body = document.createElement('div');
+      body.className = 'ex-gc-body';
+
+      var metaHtml =
+        '<div class="ex-gc-meta">' +
+          '<span class="ex-gc-cat" style="--cat-c:' + node.color + '">' + esc(p.cat) + '</span>' +
+          (p.series ? '<span class="ex-gc-series"><i class="fas fa-layer-group"></i> ' + esc(p.series) + '</span>' : '') +
+          '<span class="ex-gc-date">' + esc(p.updated || p.date) + '</span>' +
+        '</div>' +
+        '<h4 class="ex-gc-title">' + esc(p.title) + '</h4>' +
+        (p.desc ? '<p class="ex-gc-desc">' + esc(p.desc) + '</p>' : '') +
+        '<div class="ex-gc-counts">' +
+          '<span><i class="fas fa-arrow-right"></i> 引用 ' + a.out.length + ' 篇</span>' +
+          '<span><i class="fas fa-arrow-left"></i> 被引 ' + a.inLinks.length + ' 篇</span>' +
+          (a.series.length ? '<span><i class="fas fa-link"></i> 同系列相邻 ' + a.series.length + ' 篇</span>' : '') +
+        '</div>';
+
+      // Collect unique neighbors to display as quick jump pills
+      var seenNb = {};
+      var nbList = [];
+      a.out.forEach(function (x) { if (!seenNb[x.slug]) { seenNb[x.slug] = 1; nbList.push({ node: x, kind: '引用' }); } });
+      a.inLinks.forEach(function (x) { if (!seenNb[x.slug]) { seenNb[x.slug] = 1; nbList.push({ node: x, kind: '被引' }); } });
+      a.series.forEach(function (x) { if (!seenNb[x.slug]) { seenNb[x.slug] = 1; nbList.push({ node: x, kind: '系列' }); } });
+
+      var nbHtml = '';
+      if (nbList.length) {
+        nbHtml = '<div class="ex-gc-neighbors">' +
+          nbList.slice(0, 6).map(function (it) {
+            return '<button type="button" class="ex-gc-nb" data-focus-slug="' + esc(it.node.slug) + '">' +
+              '<i style="background:' + it.node.color + '"></i>' + esc(it.node.post.title) + '</button>';
+          }).join('') +
+          (nbList.length > 6 ? '<span class="ex-gc-more">+' + (nbList.length - 6) + '</span>' : '') +
+          '</div>';
+      }
+
+      body.innerHTML = metaHtml + nbHtml +
+        '<a class="ex-gc-read" href="' + esc(p.url) + '">阅读全文 <i class="fas fa-arrow-right"></i></a>';
+      cardEl.appendChild(body);
+    }
+
+    cardEl.addEventListener('click', function (e) {
+      var nb = e.target.closest('button[data-focus-slug]');
+      if (!nb) return;
+      var target = nodeBySlug[nb.dataset.focusSlug];
+      if (!target) return;
+      pinnedNode = target;
+      cam.x = target.x;
+      cam.y = target.y;
+      if (cam.k < 1.05) cam.k = 1.12;
+      renderInspector(pinnedNode);
+      draw();
+    });
+
+    function stepPhysics() {
+      var N = visibleNodes.length;
+      if (!N) return;
+      var kRepel = 2750;
+      var centerPull = 0.007;
+      var catPull = 0.01;
+
+      for (var i = 0; i < N; i++) {
+        var a = visibleNodes[i];
+        // Center + category constellation gravity
+        var anc = catAnchors[a.post.cat] || { x: 0, y: 0 };
+        a.vx += (-a.x * centerPull + (anc.x - a.x) * catPull) * simAlpha;
+        a.vy += (-a.y * centerPull + (anc.y - a.y) * catPull) * simAlpha;
+
+        for (var j = i + 1; j < N; j++) {
+          var b = visibleNodes[j];
+          var dx = a.x - b.x;
+          var dy = a.y - b.y;
+          var dist2 = dx * dx + dy * dy + 36;
+          var dist = Math.sqrt(dist2);
+          var minD = a.r + b.r + 32;
+          var f = kRepel / dist2;
+          if (dist < minD) f += (minD - dist) * 0.14;
+          var fx = (dx / dist) * Math.min(f, 20) * simAlpha;
+          var fy = (dy / dist) * Math.min(f, 20) * simAlpha;
+          a.vx += fx; a.vy += fy;
+          b.vx -= fx; b.vy -= fy;
+        }
+      }
+
+      // Edge springs
+      for (var k = 0; k < activeEdges.length; k++) {
+        var e = activeEdges[k];
+        var s = e.s, t = e.t;
+        if (state.graphConnectedOnly && (s.deg === 0 || t.deg === 0)) continue;
+        var dx2 = t.x - s.x;
+        var dy2 = t.y - s.y;
+        var d = Math.sqrt(dx2 * dx2 + dy2 * dy2) || 1;
+        var targetLen = e.type === 'link' ? 122 : 90;
+        var strength = e.type === 'link' ? 0.02 : 0.028;
+        var force = (d - targetLen) * strength * simAlpha;
+        var ux = dx2 / d, uy = dy2 / d;
+        s.vx += ux * force; s.vy += uy * force;
+        t.vx -= ux * force; t.vy -= uy * force;
+      }
+
+      var maxSpeed = 0;
+      for (var m = 0; m < N; m++) {
+        var n = visibleNodes[m];
+        if (n === dragNode) {
+          n.vx = 0; n.vy = 0;
+          continue;
+        }
+        n.vx *= 0.84;
+        n.vy *= 0.84;
+        n.x += n.vx;
+        n.y += n.vy;
+        var spd = Math.abs(n.vx) + Math.abs(n.vy);
+        if (spd > maxSpeed) maxSpeed = spd;
+      }
+
+      simAlpha *= 0.991;
+      if (simAlpha < 0.012 && maxSpeed < 0.06 && !dragNode) {
+        simAlpha = 0;
+      }
+    }
+
+    function draw() {
+      if (destroyed) return;
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle dot grid background
+      ctx.fillStyle = isDark ? 'rgba(148, 163, 184, 0.09)' : 'rgba(100, 116, 139, 0.11)';
+      var step = Math.max(22, 32 * cam.k);
+      var ox = ((width / 2 - cam.x * cam.k) % step + step) % step;
+      var oy = ((height / 2 - cam.y * cam.k) % step + step) % step;
+      for (var gx = ox; gx < width; gx += step) {
+        for (var gy = oy; gy < height; gy += step) {
+          ctx.fillRect(gx, gy, 1.3, 1.3);
+        }
+      }
+
+      ctx.translate(width / 2, height / 2);
+      ctx.scale(cam.k, cam.k);
+      ctx.translate(-cam.x, -cam.y);
+
+      var focusNode = hoverNode || pinnedNode;
+      var focusSet = focusNode ? getNeighborSet(focusNode) : null;
+
+      // 1. Draw edges
+      for (var i = 0; i < activeEdges.length; i++) {
+        var e = activeEdges[i];
+        var s = e.s, t = e.t;
+        if (state.graphConnectedOnly && (s.deg === 0 || t.deg === 0)) continue;
+
+        var isHighlighted = focusNode && (s === focusNode || t === focusNode);
+        var isFilterMatch = !filterActive || (filterMatch[s.slug] && filterMatch[t.slug]);
+        var alpha;
+        if (focusNode) {
+          alpha = isHighlighted ? 0.88 : 0.07;
+        } else if (filterActive) {
+          alpha = isFilterMatch ? 0.52 : 0.07;
+        } else {
+          alpha = e.type === 'link' ? 0.32 : 0.28;
+        }
+
+        var dx = t.x - s.x;
+        var dy = t.y - s.y;
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        // Slight quadratic curve to separate bidirectional links cleanly
+        var bend = e.type === 'link' ? Math.min(22, dist * 0.12) : 0;
+        var mx = (s.x + t.x) / 2 - (dy / dist) * bend;
+        var my = (s.y + t.y) / 2 + (dx / dist) * bend;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        if (bend) ctx.quadraticCurveTo(mx, my, t.x, t.y);
+        else ctx.lineTo(t.x, t.y);
+
+        if (e.type === 'series') {
+          ctx.setLineDash([4 / cam.k, 4 / cam.k]);
+          ctx.strokeStyle = isHighlighted
+            ? s.color
+            : (isDark ? 'rgba(148, 163, 184,' + alpha + ')' : 'rgba(100, 116, 139,' + alpha + ')');
+          ctx.lineWidth = (isHighlighted ? 2.1 : 1.15) / cam.k;
+        } else {
+          ctx.strokeStyle = isHighlighted
+            ? (s === focusNode ? '#3b82f6' : '#10b981')
+            : (isDark ? 'rgba(148, 163, 184,' + alpha + ')' : 'rgba(71, 85, 105,' + alpha + ')');
+          ctx.lineWidth = (isHighlighted ? 2.1 : 1.1) / cam.k;
+        }
+        ctx.stroke();
+
+        // Directional arrowhead for link edges
+        if (e.type === 'link' && alpha > 0.14) {
+          var tAng = Math.atan2(t.y - my, t.x - mx);
+          var tipX = t.x - Math.cos(tAng) * (t.r + 3 / cam.k);
+          var tipY = t.y - Math.sin(tAng) * (t.r + 3 / cam.k);
+          var headLen = (isHighlighted ? 8.5 : 5.8) / cam.k;
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.moveTo(tipX, tipY);
+          ctx.lineTo(tipX - headLen * Math.cos(tAng - 0.42), tipY - headLen * Math.sin(tAng - 0.42));
+          ctx.lineTo(tipX - headLen * Math.cos(tAng + 0.42), tipY - headLen * Math.sin(tAng + 0.42));
+          ctx.closePath();
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 2. Draw nodes
+      for (var j = 0; j < visibleNodes.length; j++) {
+        var n = visibleNodes[j];
+        var inFocus = !focusNode || focusSet[n.slug];
+        var inFilter = !filterActive || filterMatch[n.slug];
+        var dimmed = (focusNode && !inFocus) || (!focusNode && filterActive && !inFilter);
+        var isMain = (n === focusNode);
+
+        ctx.save();
+        ctx.globalAlpha = dimmed ? 0.16 : 1;
+
+        if (isMain || (filterActive && inFilter && !focusNode)) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + 5 / cam.k, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.globalAlpha = dimmed ? 0.05 : 0.22;
+          ctx.fill();
+          ctx.globalAlpha = dimmed ? 0.16 : 1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.fill();
+
+        ctx.lineWidth = (isMain ? 2.6 : 1.4) / cam.k;
+        ctx.strokeStyle = isMain
+          ? (isDark ? '#f8fafc' : '#0f172a')
+          : (isDark ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255, 255, 255, 0.92)');
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Draw labels with 2D bounding-box de-overlap (highest-degree / focused first)
+      var fontSize = Math.max(9.5, Math.min(13, 11.5 / Math.sqrt(cam.k)));
+      ctx.font = '600 ' + fontSize + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+
+      var labelOrder = visibleNodes.slice().sort(function (a, b) {
+        if (a === focusNode) return -1;
+        if (b === focusNode) return 1;
+        return b.deg - a.deg;
+      });
+      var placedBoxes = [];
+      var padX = 5 / cam.k;
+      var padY = 3 / cam.k;
+
+      for (var l = 0; l < labelOrder.length; l++) {
+        var nd = labelOrder[l];
+        var showLabel = false;
+        if (focusNode) {
+          showLabel = !!focusSet[nd.slug];
+        } else if (filterActive) {
+          showLabel = !!filterMatch[nd.slug] && filtered.length <= 28;
+        } else {
+          showLabel = (nd.deg >= 4) || (cam.k >= 1.25 && nd.deg >= 2) || (cam.k >= 1.75);
+        }
+        if (!showLabel) continue;
+
+        var label = nd.post.title;
+        if (label.length > 14 && nd !== focusNode) label = label.slice(0, 13) + '…';
+        var tw = ctx.measureText(label).width;
+        var th = fontSize * 1.2;
+        var ly = nd.y + nd.r + 4 / cam.k;
+        var box = { x1: nd.x - tw / 2 - padX, x2: nd.x + tw / 2 + padX, y1: ly - padY, y2: ly + th + padY };
+
+        if (nd !== focusNode) {
+          var collides = false;
+          for (var pb = 0; pb < placedBoxes.length; pb++) {
+            var o = placedBoxes[pb];
+            if (box.x1 < o.x2 && box.x2 > o.x1 && box.y1 < o.y2 && box.y2 > o.y1) {
+              collides = true;
+              break;
+            }
+          }
+          if (collides) continue;
+        }
+        placedBoxes.push(box);
+
+        ctx.save();
+        ctx.lineWidth = 3.2 / cam.k;
+        ctx.strokeStyle = isDark ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.92)';
+        ctx.strokeText(label, nd.x, ly);
+        ctx.fillStyle = nd === focusNode
+          ? (isDark ? '#ffffff' : '#0f172a')
+          : (isDark ? '#e2e8f0' : '#1e293b');
+        ctx.fillText(label, nd.x, ly);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function loop() {
+      if (destroyed) return;
+      if (simAlpha > 0) {
+        stepPhysics();
+        draw();
+        rafId = requestAnimationFrame(loop);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function kickSim(alphaVal) {
+      simAlpha = Math.max(simAlpha, alphaVal || 0.75);
+      if (!rafId && !destroyed) rafId = requestAnimationFrame(loop);
+    }
+
+    function fitView() {
+      if (!visibleNodes.length) return;
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      visibleNodes.forEach(function (n) {
+        if (n.x < minX) minX = n.x;
+        if (n.x > maxX) maxX = n.x;
+        if (n.y < minY) minY = n.y;
+        if (n.y > maxY) maxY = n.y;
+      });
+      var pad = 64;
+      var spanX = Math.max(120, maxX - minX + pad * 2);
+      var spanY = Math.max(120, maxY - minY + pad * 2);
+      cam.x = (minX + maxX) / 2;
+      cam.y = (minY + maxY) / 2;
+      cam.k = Math.max(0.45, Math.min(1.4, Math.min(width / spanX, height / spanY)));
+      draw();
+    }
+
+    // Pointer interactions
+    function getPos(ev) {
+      var rect = canvas.getBoundingClientRect();
+      return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+      var pos = getPos(e);
+      var hit = findNodeAt(pos.x, pos.y);
+      dragMoved = false;
+      if (hit) {
+        dragNode = hit;
+        canvas.setPointerCapture(e.pointerId);
+        kickSim(0.35);
+      } else {
+        isPanning = true;
+        panStart = { x: pos.x, y: pos.y, cx: cam.x, cy: cam.y };
+        canvas.setPointerCapture(e.pointerId);
+      }
+    });
+
+    canvas.addEventListener('pointermove', function (e) {
+      var pos = getPos(e);
+      if (dragNode) {
+        var wp = screenToWorld(pos.x, pos.y);
+        if (Math.hypot(wp.x - dragNode.x, wp.y - dragNode.y) > 2) dragMoved = true;
+        dragNode.x = wp.x;
+        dragNode.y = wp.y;
+        kickSim(0.3);
+        draw();
+        return;
+      }
+      if (isPanning) {
+        var dx = pos.x - panStart.x;
+        var dy = pos.y - panStart.y;
+        if (Math.hypot(dx, dy) > 3) dragMoved = true;
+        cam.x = panStart.cx - dx / cam.k;
+        cam.y = panStart.cy - dy / cam.k;
+        draw();
+        return;
+      }
+      var hit = findNodeAt(pos.x, pos.y);
+      if (hit !== hoverNode) {
+        hoverNode = hit;
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        if (!pinnedNode) renderInspector(hoverNode);
+        draw();
+      }
+    });
+
+    canvas.addEventListener('pointerup', function (e) {
+      if (dragNode) {
+        if (!dragMoved) {
+          pinnedNode = (pinnedNode === dragNode) ? null : dragNode;
+          renderInspector(pinnedNode || hoverNode);
+          draw();
+        }
+        dragNode = null;
+      } else if (isPanning) {
+        if (!dragMoved && pinnedNode) {
+          pinnedNode = null;
+          renderInspector(hoverNode);
+          draw();
+        }
+        isPanning = false;
+      }
+      try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    canvas.addEventListener('dblclick', function (e) {
+      var pos = getPos(e);
+      var hit = findNodeAt(pos.x, pos.y);
+      if (hit && hit.post && hit.post.url) {
+        window.location.href = hit.post.url;
+      }
+    });
+
+    canvas.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var pos = getPos(e);
+      var before = screenToWorld(pos.x, pos.y);
+      var factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+      cam.k = Math.max(0.35, Math.min(3.0, cam.k * factor));
+      var after = screenToWorld(pos.x, pos.y);
+      cam.x += before.x - after.x;
+      cam.y += before.y - after.y;
+      draw();
+    }, { passive: false });
+
+    // Toolbar toggles & actions
+    stage.querySelector('#ex-gt-links').addEventListener('change', function (e) {
+      state.graphLinks = e.target.checked;
+      recomputeTopology();
+      kickSim(0.6);
+      draw();
+    });
+    stage.querySelector('#ex-gt-series').addEventListener('change', function (e) {
+      state.graphSeries = e.target.checked;
+      recomputeTopology();
+      kickSim(0.6);
+      draw();
+    });
+    stage.querySelector('#ex-gt-conn').addEventListener('change', function (e) {
+      state.graphConnectedOnly = e.target.checked;
+      recomputeTopology();
+      kickSim(0.65);
+      fitView();
+    });
+
+    stage.querySelectorAll('button[data-gact]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var act = btn.dataset.gact;
+        if (act === 'zoom-in') { cam.k = Math.min(3.0, cam.k * 1.25); draw(); }
+        else if (act === 'zoom-out') { cam.k = Math.max(0.35, cam.k / 1.25); draw(); }
+        else if (act === 'reset-view') { fitView(); }
+        else if (act === 'relayout') {
+          nodes.forEach(function (n) {
+            var anc = catAnchors[n.post.cat] || { x: 0, y: 0 };
+            n.x = anc.x + (Math.random() - 0.5) * 180;
+            n.y = anc.y + (Math.random() - 0.5) * 150;
+            n.vx = 0; n.vy = 0;
+          });
+          kickSim(1.0);
+        } else if (act === 'fullscreen') {
+          stage.classList.toggle('is-fullscreen');
+          var ico = btn.querySelector('i');
+          if (ico) ico.className = stage.classList.contains('is-fullscreen') ? 'fas fa-compress' : 'fas fa-expand';
+          setTimeout(function () { resizeCanvas(); fitView(); }, 50);
+        }
+      });
+    });
+
+    legendEl.addEventListener('click', function (e) {
+      var cb = e.target.closest('button[data-gcat]');
+      if (!cb) return;
+      state.cat = state.cat === cb.dataset.gcat ? 'all' : cb.dataset.gcat;
+      renderAll();
+    });
+
+    var onResize = function () { resizeCanvas(); };
+    window.addEventListener('resize', onResize);
+
+    var themeObs = new MutationObserver(function () { draw(); });
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    // Initial topology, warm-up ticks so frame 1 is already well-organized
+    recomputeTopology();
+    renderLegend();
+    for (var w = 0; w < 90; w++) stepPhysics();
+    resizeCanvas();
+    fitView();
+    kickSim(0.45);
+
+    graphCtrl = {
+      root: stage,
+      updateFilter: function (mSlugs, active) {
+        filterMatch = mSlugs;
+        filterActive = active;
+        renderLegend();
+        draw();
+      },
+      destroy: function () {
+        destroyed = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        window.removeEventListener('resize', onResize);
+        themeObs.disconnect();
+      }
+    };
+  }
+
   function renderResults() {
     var filtered = POSTS.filter(function (p) { return matchesBase(p, null); });
     filtered.sort(function (a, b) {
@@ -427,6 +1265,13 @@ hexo.extend.tag.register('explore_app', function () {
     state.tags.forEach(function (t) { pills.push('<span class="ex-active-pill">#' + esc(t) + '</span>'); });
     if (state.q) pills.push('<span class="ex-active-pill">关键词: ' + esc(state.q) + '</span>');
     activeEl.innerHTML = pills.join('');
+
+    if (state.view === 'graph') {
+      renderGraphView(filtered);
+      return;
+    }
+
+    destroyGraph();
 
     if (!filtered.length) {
       resultsEl.innerHTML =
@@ -715,13 +1560,24 @@ hexo.extend.tag.register('footprint_app', function () {
     }
   })
 
+  const postsCol = hexo.locals.get('posts')
+  let travelNoteCount = 23
+  if (postsCol) {
+    let cnt = 0
+    postsCol.forEach((p) => {
+      const slug = String(p.slug || '').replace(/^.*\//, '')
+      if (slug.startsWith('Travel-Notes-of-') && slug !== 'Travel-Notes-of-All') cnt++
+    })
+    if (cnt > 0) travelNoteCount = cnt
+  }
+
   return `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
 
 <div class="showcase-hero">
   <div class="showcase-stats">
     <div class="showcase-stat"><strong>${places.length}</strong><span>已点亮城市</span></div>
     <div class="showcase-stat"><strong>${countries.size}</strong><span>足迹国家</span></div>
-    <div class="showcase-stat"><strong>23</strong><span>深度游记</span></div>
+    <div class="showcase-stat"><strong>${travelNoteCount}</strong><span>深度游记</span></div>
     <div class="showcase-stat"><strong>${regionPhotos.all}</strong><span>精选光影</span></div>
   </div>
   <button class="showcase-cta fp-slideshow-btn" id="fp-slideshow-btn" type="button">

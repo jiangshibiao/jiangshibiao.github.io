@@ -3,6 +3,7 @@ categories: Algo
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/oi-early-archive.jpg
 date: 2026-12-16 19:20:00
 description: 2014–2016 中学 OI 阶段的题解、刷题清单与算法笔记归档。
+series: OI / ICPC 竞赛笔记
 tags: [Collection, OI/ICPC, Competition]
 title: 中学 OI 刷题归档
 updated: 2026-12-16

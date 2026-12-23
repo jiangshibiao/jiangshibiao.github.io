@@ -1,8 +1,9 @@
 ---
-categories: Study
+categories: AI
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Coding-Agent-Handbook.jpg
 date: 2026-08-07 00:40:46
 description: 本文将围绕 Claude Code、Codex、Kimi Code 三家产品进行功能对比。
+series: 前沿 AI 与大模型
 tags: [Review, Coding, LLM]
 title: Coding Agent 速查手册
 updated: 2026-08-07
@@ -21,18 +22,30 @@ updated: 2026-08-07
 | 源码开放 |                             闭源                             |                          Apache-2.0                          |                             MIT                              |
 |   语言   |                              —                               |                             Rust                             |                          TypeScript                          |
 
-# 安装与启动
+## 安装与启动
 
+{% tabs install-cli %}
+<!-- tab Claude Code -->
 ```bash
-# Claude Code（官方推荐 native installer；npm 亦可，需 Node.js 22+）
+# 官方推荐 native installer；npm 亦可（需 Node.js 22+，npm 包安装的同样是 native binary）
 curl -fsSL https://claude.ai/install.sh | bash
+```
+<!-- endtab -->
 
-# Codex（macOS 也可 Homebrew）
+<!-- tab Codex -->
+```bash
+# npm 全局安装（macOS 也可通过 Homebrew 安装）
 npm i -g @openai/codex
+```
+<!-- endtab -->
 
-# Kimi Code（脚本发行版无需预装 Node；npm 包需 Node.js 22.19+）
+<!-- tab Kimi Code -->
+```bash
+# 脚本发行版无需预装 Node；npm 包需 Node.js 22.19+
 curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
 ```
+<!-- endtab -->
+{% endtabs %}
 
 | 场景         | Claude Code                  | Codex                            | Kimi Code                |
 | ------------ | ---------------------------- | -------------------------------- | ------------------------ |
@@ -46,11 +59,12 @@ curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
 | 自检         | `/doctor`（别名 `/checkup`） | `codex doctor` / `/debug-config` | `kimi doctor`            |
 | 项目初始化   | `/init` 生成 `CLAUDE.md`     | `/init` 生成 `AGENTS.md`         | `/init` 生成 `AGENTS.md` |
 
-注意：
-
+{% note info flat %}
+**安装与迁移细节**：
 - Claude 的 npm 包如今安装的也是同一个 native binary，不再由 Node 启动。
 - Kimi 改 `KIMI_CODE_HOME` 时，配置、会话、日志、凭据和 Kimi 专属 Skills 会一起迁移。
 - Kimi 新版的继续会话简写已经是小写 `-c`，不是旧资料里的大写 `-C`。
+{% endnote %}
 
 指令文件的组织方式三家各不相同：
 
@@ -58,23 +72,27 @@ curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
 - Codex 按 global → repo root → 当前目录逐层合并 `AGENTS.md`；
 - Kimi 依次读取 `$KIMI_CODE_HOME/AGENTS.md`、通用 `~/.agents/AGENTS.md`、项目 `.kimi-code/AGENTS.md` 或 `AGENTS.md`。
 
-# Agent 权限管理
+## Agent 权限管理
 
 Agent 权限管理包含审批（*Approval/Permission*）和沙箱（*OS Sandbox*）独立的维度：
 
 - **审批（要不要问你）**：某次工具调用是否弹窗确认。进阶是"自动审核"，由分类器（*Classifier*）替人把关。
 - **沙箱（能碰到什么）**：操作系统层强制限制进程可写的目录和能否联网，即使上层判断错了也生效。
 
+{% tabs permission-modes %}
+<!-- tab Claude Code -->
 **Claude Code** 把成熟度都投在了审批侧：权限模式与交互整合最细密，沙箱则是可选的附加层。
 
-- 审批：六档 *permission modes*——`default/manual`（逐个确认）、`acceptEdits`（自动接受文件编辑）、`plan`（只读规划）、`auto`（独立安全分类器自动把关，[分析文见此](/Claude-Product-Insights/)）、`dontAsk`、`bypassPermissions`（跳过检查）。会话内 `Shift+Tab` 循环，或用 `/permissions` 管理 allow/ask/deny 规则。
-- 沙箱：没有档位，是一个开关。`/sandbox` 或 settings 启用后，Bash 子进程被限制在当前目录和 session 临时目录，可配置网络 allowlist、代理与凭据保护；注意它只罩 Bash，Read/Edit 等文件工具仍归 permission system 管。实现为 macOS Seatbelt、Linux/WSL2 bubblewrap+socat（原生 Windows 不支持）。
+- **审批**：六档 *permission modes*——`default/manual`（逐个确认）、`acceptEdits`（自动接受文件编辑）、`plan`（只读规划）、`auto`（独立安全分类器自动把关，[分析文见此](/Claude-Product-Insights/)）、`dontAsk`、`bypassPermissions`（跳过检查）。会话内 `Shift+Tab` 循环，或用 `/permissions` 管理 allow/ask/deny 规则。
+- **沙箱**：没有档位，是一个开关。`/sandbox` 或 settings 启用后，Bash 子进程被限制在当前目录和 session 临时目录，可配置网络 allowlist、代理与凭据保护；注意它只罩 Bash，Read/Edit 等文件工具仍归 permission system 管。实现为 macOS Seatbelt、Linux/WSL2 bubblewrap+socat（原生 Windows 不支持）。
+<!-- endtab -->
 
+<!-- tab Codex -->
 **Codex** 是三家中唯一把两个旋钮都做成明确档位的，默认姿态也最保守（workspace-write + 通常禁网）。
 
-- 审批：三档 *approval_policy*：`untrusted`（只有已知安全命令自动放行，其余都问）、`on-request`（默认，沙箱内自动执行，越界才请求批准）、`never`（从不弹窗，供受控自动化，但沙箱依然生效）。此外还有 Auto-review：把越界审批交给独立 reviewer agent 按策略裁决，`/approve` 可对最近一次拒绝单次重试。
-- 沙箱：三档 *sandbox_mode*。底层为 macOS Seatbelt、Linux/WSL2 bubblewrap 和 Windows sandbox。
-- 组合：`/permissions` 打开预设选择器（`Shift+Tab` 只切 default/Plan），三档预设即两个旋钮的组合。长期组合可写成 `config.toml` 的命名 profile，用 `codex --profile <名字>` 激活。
+- **审批**：三档 *approval_policy*：`untrusted`（只有已知安全命令自动放行，其余都问）、`on-request`（默认，沙箱内自动执行，越界才请求批准）、`never`（从不弹窗，供受控自动化，但沙箱依然生效）。此外还有 Auto-review：把越界审批交给独立 reviewer agent 按策略裁决，`/approve` 可对最近一次拒绝单次重试。
+- **沙箱**：三档 *sandbox_mode*。底层为 macOS Seatbelt、Linux/WSL2 bubblewrap 和 Windows sandbox。
+- **组合**：`/permissions` 打开预设选择器（`Shift+Tab` 只切 default/Plan），三档预设即两个旋钮的组合。长期组合可写成 `config.toml` 的命名 profile，用 `codex --profile <名字>` 激活。
 
 | `sandbox_mode`            | 行为                                                         |
 | :------------------------ | :----------------------------------------------------------- |
@@ -87,8 +105,10 @@ Agent 权限管理包含审批（*Approval/Permission*）和沙箱（*OS Sandbox
 | Read Only      | `read-only`                                                  |
 | Auto           | `workspace-write` + `on-request`                             |
 | Full Access    | `danger-full-access` + `never` + 网络开启。网络侧有 domain allow/deny、代理、DNS rebinding 检查、local binding 与 Unix socket 策略，是三家里最细的。 |
+<!-- endtab -->
 
-**Kimi Code** 没有沙箱维度，工具规则和白/黑名单只是审批层配置，隔离要靠容器、VM 或受限账号等外部环境。 会话内 Plan 用 `Shift+Tab` 切换，权限用 `/permission` 切换，或用`/auto`、`/yolo` 快捷转到目标分组。
+<!-- tab Kimi Code -->
+**Kimi Code** 没有沙箱维度，工具规则和白/黑名单只是审批层配置，隔离要靠容器、VM 或受限账号等外部环境。会话内 Plan 用 `Shift+Tab` 切换，权限用 `/permission` 切换，或用 `/auto`、`/yolo` 快捷转到目标分组。
 
 |                | `manual`     | `/yolo`                          | `/auto`          |
 | -------------- | ------------ | -------------------------------- | ---------------- |
@@ -96,8 +116,10 @@ Agent 权限管理包含审批（*Approval/Permission*）和沙箱（*OS Sandbox
 | Agent 向你提问 | 会           | 仍会（需求不清时停下问你）       | 不会，完全自治   |
 | Plan 退出审批  | 需确认       | 不跳过                           | 全程无需人工     |
 | 适用           | 日常谨慎把关 | 信任目录里的批量操作，保留对话权 | 无人值守长任务   |
+<!-- endtab -->
+{% endtabs %}
 
-# 常规功能
+## 常规功能
 
 |   标准功能    |     Claude Code      |        Codex        |            Kimi Code             |
 | :-----------: | :------------------: | :-----------------: | :------------------------------: |
@@ -123,7 +145,7 @@ Agent 权限管理包含审批（*Approval/Permission*）和沙箱（*OS Sandbox
 |   定时执行   |   Workflows / schedule    |   Cloud / 外部自动化   |    内置 cron 工具     |
 | 停止全部后台 |      `Ctrl+X Ctrl+K`      |        `/stop`         |       `/tasks`        |
 
-# 会话和编辑
+## 会话和编辑
 
 |    输入框     |                    Claude Code                     |                Codex                 |                   Kimi Code                    |
 | :-----------: | :------------------------------------------------: | :----------------------------------: | :--------------------------------------------: |
@@ -167,17 +189,18 @@ Agent 权限管理包含审批（*Approval/Permission*）和沙箱（*OS Sandbox
 |    导出/复制    |         `/export`、`/copy`          |              `/copy`              |     `/export-md`、`/export-debug-zip`     |
 |    退出会话     |          空输入 `Ctrl+D`×2          |        `Ctrl+C` / `/quit`         |             空输入 `Ctrl+D`×2             |
 
-对话回退是一个非常 trick 的功能：
-
+{% note warning flat %}
+**对话回退是一个非常 tricky 的功能**：
 - Claude 的 [checkpointing](https://code.claude.com/docs/en/checkpointing) 是唯一支持文件回滚的功能。用户每次的 prompt 会自动保存，并保留最近 100 个 checkpoint；使用 `/rewind` 可以只恢复代码、只恢复对话、两者一起恢复，也可以从某点生成摘要。但这个功能无法替代 Git，像 Bash、后台 subagent、外部程序和 symlink 指向的文件等可能无法完整恢复。
-- Codex 的 `Esc Esc` 很聪明，语义是"编辑上一条用户消息，从那个对话点 fork"，不是文件回滚。
-- Kimi 的 `/undo` 会回滚上下文、todo 和 Plan 状态，但明确写着"不回滚代码改动"。
+- Codex 的 `Esc Esc` 很聪明，语义是“编辑上一条用户消息，从那个对话点 fork”，不是文件回滚。
+- Kimi 的 `/undo` 会回滚上下文、todo 和 Plan 状态，但明确写着“不回滚代码改动”。
+{% endnote %}
 
 Codex 有一些专有命令，如 `/archive` 表示归档会话并退出，`/delete` 表示永久删除会话。
 
 Claude 2.1.212 后改过 `/fork` 的语义：它会把当前对话复制成 [agent view](https://code.claude.com/docs/en/agent-view) 里的后台 session，当前会话继续留在原地；`/branch` 才是切入一个副本，`/subtask` 则适合派出结果最终回到当前对话的支线任务。
 
-# 生态与扩展
+## 生态与扩展
 
 三家都支持项目指令、Skills、MCP、Hooks 和 Plugins，差异主要在界面形态和生态接入面。下列这张表按"运行形态 → 生态接入 → 指令与记忆 → 扩展点 → 界面定制"的顺序排列。
 
@@ -212,7 +235,7 @@ Codex 接入面包括 TypeScript SDK、App Server、桌面 App 和 Cloud，自�
 
 Kimi Code 接入面包括 ACP（可接 Zed、JetBrains 等）、Klient，以及 `kimi web` 暴露的 REST/WebSocket API；`kimi vis` 用于检查本地 session。模型侧支持 Kimi、Anthropic、OpenAI、Google/Vertex 等多供应商；Web 工具除 Search / Fetch 外另有 `kimi web`。ACP、MCP、plugins、Skills 和自定义 Agent 是主要扩展入口。
 
-# 资料整理
+## 资料整理
 
 [Claude Code: Interactive mode](https://code.claude.com/docs/en/interactive-mode)：TUI 交互、运行中 Enter 排队等行为的官方口径。
 

@@ -1,5 +1,5 @@
 ---
-categories: Lang
+categories: Dev
 date: 2020-01-16 14:38:48
 description: 记录了我 2019.9-2020.1 在浙江大学上的《程序设计方法学》这门课的知识点。
 tags: [Course, Java]

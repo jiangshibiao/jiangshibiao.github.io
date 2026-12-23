@@ -3,6 +3,7 @@ categories: Algo
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Selection-of-Approximation-Algorithm.jpg
 date: 2020-04-19 23:23:20
 description: 我在大三春夏学期上了张国川老师的《应用运筹学基础》这门课。张国川老师坚持板书讲解，课上干货满满，这篇文章是三分之一的课程笔记。
+series: 应用运筹学
 tags: [Course, Computer Theory]
 title: 应用运筹学-近似算法选讲
 updated: 2023-07-27

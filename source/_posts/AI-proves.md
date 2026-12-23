@@ -1,8 +1,9 @@
 ---
-categories: Study
+categories: AI
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/AI-proves.jpg
 date: 2026-10-27 21:51:06
 description: 本文将收集主要由 AI 完成的数学和计算机科学领域的命题证明。
+series: 前沿 AI 与大模型
 tags: [Review, Math, LLM]
 title: AI 证明时刻
 updated: 2026-12-14

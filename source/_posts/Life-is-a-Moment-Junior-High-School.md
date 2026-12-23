@@ -3,6 +3,7 @@ categories: Life
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Life-is-a-Moment-Junior-High-School.jpg
 date: 2020-04-21 23:55:15
 description: 记录了初中校园生活的记忆片段。
+series: 朝花夕拾
 tags: [Log, Memories]
 title: 朝花夕拾·漫谈初中
 updated: 2023-07-27

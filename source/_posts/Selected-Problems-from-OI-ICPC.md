@@ -3,6 +3,7 @@ categories: Algo
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/selected-problems-icpc.jpg
 date: 2020-07-28 20:59:59
 description: 精选灵动、短码、重在灵光一现的 OI/ICPC 算法趣题，去其琐碎、留其精髓，望博君一笑。
+series: 趣题摘记
 tags: [Collection, OI/ICPC]
 title: 趣题摘记-算法题精选
 updated: 2026-12-18

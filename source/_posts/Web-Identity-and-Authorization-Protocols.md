@@ -1,8 +1,9 @@
 ---
-categories: Study
+categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Web-Identity-and-Authorization-Protocols.jpg
 date: 2026-01-04 20:15:06
 description: 本文将概述 OAuth/SAML 等经典 Web 认证和授权协议，以及它们的现代扩展。
+series: 密码学与安全协议
 tags: [Review, Web, Protocols]
 title: Web 认证和授权协议
 updated: 2026-03-17
@@ -23,25 +24,21 @@ updated: 2026-03-17
 
 OAuth 2.0 是一个“授权协议”，用于让客户端在不掌握用户凭证的前提下，受控地访问资源服务器上的资源。
 
-```
- +--------+                               +---------------+
- |        |--(A)- Authorization Request ->|   Resource    |
- |        |                               |     Owner     |
- |        |<-(B)-- Authorization Grant ---|               |
- |        |                               +---------------+
- |        |
- |        |                               +---------------+
- |        |--(C)-- Authorization Grant -->| Authorization |
- | Client |                               |     Server    |
- |        |<-(D)----- Access Token -------|               |
- |        |                               +---------------+
- |        |
- |        |                               +---------------+
- |        |--(E)----- Access Token ------>|    Resource   |
- |        |                               |     Server    |
- |        |<-(F)--- Protected Resource ---|               |
- +--------+                               +---------------+
-```
+{% mermaid %}
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant RO as Resource Owner
+    participant AS as Authorization Server
+    participant RS as Resource Server
+
+    C->>RO: (A) Authorization Request
+    RO-->>C: (B) Authorization Grant
+    C->>AS: (C) Authorization Grant
+    AS-->>C: (D) Access Token
+    C->>RS: (E) Access Token
+    RS-->>C: (F) Protected Resource
+{% endmermaid %}
 
 整个过程中的参与方如下：
 
@@ -80,34 +77,23 @@ OAuth 2.0 是一个“授权协议”，用于让客户端在不掌握用户凭�
 4. Client 收到 Authorization Code 后，**在后台** 向 Authorization Server 申请 Access Token。
 5. Authorization Server 核对 Authorization Code 和 redirection URI 并向 Client 发送 Access Token。
 
-```
- +----------+
- | Resource |
- |   Owner  |
- |          |
- +----------+
-	  ^
-	  |
-	 (B)
- +----|-----+          Client Identifier      +---------------+
- |         -+----(A)-- & redirection URI ---->|               |
- |  User-   |                                 | Authorization |
- |  Agent  -+----(B)-- User authenticates --->|     Server    |
- |          |                                 |               |
- |         -+----(C)-- Authorization Code ---<|               |
- +-|----|---+                                 +---------------+
-   |    |                                         ^      v
-  (A)  (C)                                        |      |
-   |    |                                         |      |
-   ^    v                                         |      |
- +---------+                                      |      |
- |         |>---(D)-- Authorization Code ---------'      |
- |  Client |          & redirection URI                  |
- |         |                                             |
- |         |<---(E)----- Access Token -------------------'
- +---------+       (w/ Optional Refresh Token)
+{% mermaid %}
+sequenceDiagram
+    autonumber
+    participant RO as Resource Owner
+    participant UA as User-Agent (Browser)
+    participant C as Client (Backend)
+    participant AS as Authorization Server
 
-```
+    C->>UA: (A) Redirect with client_id & redirect_uri
+    UA->>AS: (A) Authorization Request
+    AS->>RO: (B) Authenticate & Consent (via User-Agent)
+    RO-->>AS: (B) Approve Authorization
+    AS-->>UA: (C) Redirect with Authorization Code
+    UA->>C: (C) Deliver Authorization Code
+    C->>AS: (D) Exchange Code + redirect_uri (Back-channel)
+    AS-->>C: (E) Access Token (+ Optional Refresh Token)
+{% endmermaid %}
 
 第一步中，Client 向 Authorization Server 发送的参数如下：
 

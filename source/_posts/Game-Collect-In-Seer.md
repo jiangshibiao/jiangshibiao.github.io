@@ -3,6 +3,7 @@ categories: Fun
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Game-Collect-In-Seer.png
 date: 2022-11-20 16:43:55
 description: 系统性地整理了《赛尔号》近几年每周活动中的决策类游戏。
+series: 赛尔号专栏
 tags: [Collection, Game, Seer]
 title: 赛尔号决策类游戏收集
 updated: 2025-11-16

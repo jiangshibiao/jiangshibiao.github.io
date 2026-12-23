@@ -1,8 +1,9 @@
 ---
-categories: Study
+categories: AI
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Large-Language-Models.jpg
 date: 2023-12-02 15:31:36
 description: 大语言模型（LLM）全栈技术综述：涵盖热门趣味概念、Transformer 架构、缩放法则、预训练与万卡并行、后训练与强化学习、推理与量化、Agent 上下文工程、具身智能与世界模型，以及主流算力硬件。
+series: 前沿 AI 与大模型
 tags: [Review, Machine Learning, LLM]
 title: 大模型调研
 updated: 2026-12-18

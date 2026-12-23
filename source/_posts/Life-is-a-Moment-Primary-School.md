@@ -3,6 +3,7 @@ categories: Life
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Life-is-a-Moment-Primary-School.png
 date: 2020-03-31 22:05:15
 description: 记录了幼儿园和小学的校园生活的记忆片段。
+series: 朝花夕拾
 tags: [Log, Memories]
 title: 朝花夕拾·童年
 updated: 2021-10-10

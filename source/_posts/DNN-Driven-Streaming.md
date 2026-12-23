@@ -1,5 +1,5 @@
 ---
-categories: Study
+categories: AI
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/DNN-Driven-Streaming.png
 description: 记录了我 2020.7-2020.8 在芝加哥大学暑研时，对 Server-Driven Video Streaming for Deep Learning Inference 的论文解读。
 date: 2020-07-23 15:41:30

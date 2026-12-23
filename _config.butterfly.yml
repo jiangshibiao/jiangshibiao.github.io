@@ -48,6 +48,7 @@ social:
   fab fa-github: https://github.com/jiangshibiao || Github
   fas fa-envelope: mailto:jiangshibiao1999@gmail.com || Email
   fab fa-weixin: https://u.wechat.com/MMOFXmMIbxx2LV_lVEow1EY || Weixin
+  fas fa-rss: /atom.xml || RSS
 
 # --------------------------------------
 # Image Settings
@@ -335,11 +336,11 @@ aside:
   card_post_series:
     enable: true
     # The title shows the series name
-    series_title: false
+    series_title: true
     # Order by title or date
     orderBy: 'date'
     # Sort of order. 1, asc for ascending; -1, desc for descending
-    order: -1
+    order: 1
   card_webinfo:
     enable: true
     post_count: true
@@ -458,7 +459,7 @@ math:
 
   katex:
     # Enable the copy KaTeX formula
-    copy_tex: false
+    copy_tex: true
 
 # --------------------------------------
 # Search
@@ -617,14 +618,22 @@ twikoo:
 
 # Giscus
 # https://giscus.app/
+# 启用步骤：1) 在 GitHub 仓库 Settings -> Features 开启 Discussions 并安装 giscus app；
+# 2) 在 https://giscus.app/ 获取 category_id 填入下方；3) 将上方 comments.use 设为 Giscus
 giscus:
-  repo:
-  repo_id:
+  repo: jiangshibiao/jiangshibiao.github.io
+  repo_id: R_kgDOOD4EKQ
   category_id:
   light_theme: light
-  dark_theme: dark
+  dark_theme: dark_dimmed
   js:
   option:
+    data-mapping: pathname
+    data-strict: 0
+    data-reactions-enabled: 1
+    data-emit-metadata: 0
+    data-input-position: top
+    data-lang: zh-CN
 
 # Remark42
 # https://remark42.com/docs/configuration/frontend/
@@ -900,7 +909,7 @@ lightbox: fancybox
 series:
   enable: true
   # Order by title or date
-  orderBy: 'title'
+  orderBy: 'date'
   # Sort of order. 1, asc for ascending; -1, desc for descending
   order: 1
   number: true

@@ -1,5 +1,5 @@
 ---
-categories: Life
+categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Hengdian.jpg
 date: 2021-09-21 19:39:51
 description: 记录了 2021.9.19-9.20 在横店的旅程。

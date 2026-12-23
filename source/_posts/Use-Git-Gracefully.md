@@ -3,6 +3,7 @@ categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Use-Git-Gracefully.jpg
 date: 2021-07-25 20:49:13
 description: 记录了我对 Git 的系统性学习。
+series: 工程效率工具
 tags: [Digest, Git]
 title: 优雅地使用 Git
 updated: 2023-08-23

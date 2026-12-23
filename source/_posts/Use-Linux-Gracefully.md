@@ -3,6 +3,7 @@ categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Use-Linux-Gracefully.jpg
 date: 2021-05-04 10:39:39
 description: 记录了我对 Linux 的系统性学习。
+series: 工程效率工具
 tags: [Digest, Linux]
 title: 优雅地在 Linux 下工作
 updated: 2023-08-23

@@ -1,5 +1,5 @@
 ---
-categories: CS
+categories: AI
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Data-Mining.jpg
 date: 2020-05-11 14:38:48
 description: 最初用来记录我 2020.4-2020.6 在浙江大学上的《数据挖掘导论》这门课的知识点。此后，我将在此篇博文里整理经典机器学习（不包含深度学习）的知识。

@@ -1,5 +1,5 @@
 ---
-categories: Lang
+categories: Dev
 date: 2019-06-28 14:38:51
 description: 记录了我 2019.3-2019.6 在浙江大学上的《面向对象程序设计》这门课的知识点。
 tags: [Course, C++]

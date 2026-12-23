@@ -1,5 +1,5 @@
 ---
-categories: Life
+categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Chengdu.jpg
 date: 2025-11-01 12:33:56
 description: 记录了 2025.10.25-10.27 忙里偷闲在成都的旅程。

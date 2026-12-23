@@ -1,5 +1,5 @@
 ---
-categories: Life
+categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Jingdezhen.jpg
 date: 2025-08-15 21:46:30
 description: 记录了 2025.8.9-8.10 在景德镇的旅程。

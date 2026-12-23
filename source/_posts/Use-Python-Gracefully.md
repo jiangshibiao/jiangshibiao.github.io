@@ -1,8 +1,9 @@
 ---
-categories: Lang
+categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Python-Programming.jpg
 date: 2023-08-23 23:13:40
 description: 记录了我对 Python 的系统性学习。
+series: 工程效率工具
 tags: [Digest, Python]
 title: 优雅地使用 Python
 updated: 2025-09-09

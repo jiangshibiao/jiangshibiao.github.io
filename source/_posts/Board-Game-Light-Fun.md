@@ -3,6 +3,7 @@ categories: Fun
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Board-Game-Light-Fun.jpg
 date: 2024-01-03 21:30:31
 description: 本文会为我玩过的轻中度桌游进行排序和打分，并给予详细评价。
+series: 桌游推荐
 tags: [Collection, Board Game]
 title: 轻度桌游推荐
 updated: 2026-12-09

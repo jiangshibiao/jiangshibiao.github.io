@@ -1,8 +1,9 @@
 ---
-categories: Study
+categories: AI
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Claude-Product-Insights.jpg
 date: 2026-07-08 00:40:17
 description: 系统梳理 2026 年 Anthropic 的 Claude 模型演进、安全治理与可解释性前沿、产品矩阵与开发生态，以及 Agent 工程实践复盘。
+series: 前沿 AI 与大模型
 tags: [Review, LLM]
 title: Claude 产品洞察
 updated: 2026-12-11

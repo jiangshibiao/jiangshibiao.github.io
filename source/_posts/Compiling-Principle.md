@@ -1,5 +1,5 @@
 ---
-categories: CS
+categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Compiling-Principle.png
 date: 2020-04-06 10:39:45
 description: 记录了我 2020.3-2020.6 在浙江大学上的《编译原理》这门课的知识点。

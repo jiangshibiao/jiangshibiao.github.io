@@ -3,6 +3,7 @@ categories: Math
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Multi-Party-ECDSA-Threshold-Signatures.png
 date: 2025-07-14 23:53:32
 description: 从秘密分享、DKG 与 MtA 出发，系统梳理 ECDSA 门限签名的核心原理，以及 GG18、GG20、CMP20 到 CGCMP 的协议演进与安全攻防。
+series: 密码学与安全协议
 tags: [Digest, Cryptography]
 title: 多方计算之 ECDSA 门限签名
 updated: 2026-12-16

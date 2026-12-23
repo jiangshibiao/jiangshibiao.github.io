@@ -1,5 +1,5 @@
 ---
-categories: Life
+categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Wuhan.jpg
 date: 2023-08-13 13:32:48
 description: 记录了 2023.8.5-8.8 在武汉的旅程。遭遇了演唱会的门票风波后，陶醉在武汉的美食和博物馆中。

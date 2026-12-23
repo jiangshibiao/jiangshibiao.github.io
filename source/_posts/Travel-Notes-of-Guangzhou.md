@@ -1,5 +1,5 @@
 ---
-categories: Life
+categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Guangzhou.jpg
 date: 2026-07-07 21:47:06
 description: 记录了 2026.6.13-6.15 在广州的旅行。

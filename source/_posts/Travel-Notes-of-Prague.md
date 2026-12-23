@@ -1,8 +1,9 @@
 ---
-categories: Life
+categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Prague.jpg
 date: 2026-10-19 20:54:57
 description: 记录了 2026.10.3-10.4 在捷克布拉格的旅行。
+series: 欧洲旅行笔记
 tags: [Log, Journeys]
 title: 布拉格游记
 updated: 2026-10-19

@@ -3,6 +3,7 @@ categories: Algo
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/oi-icpc-knowledge.jpg
 date: 2021-09-17 22:54:21
 description: 系统梳理 OI/ICPC 进阶算法知识体系、经典模型与近年演化的现代技术，涵盖数据结构、树上问题、动态规划、图论网络流、字符串、数论、多项式、线性代数、博弈论、概率期望与计算几何。
+series: OI / ICPC 竞赛笔记
 tags: [Digest, OI/ICPC, Competition]
 title: OI/ICPC 进阶算法整理
 updated: 2026-12-18

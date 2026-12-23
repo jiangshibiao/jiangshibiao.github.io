@@ -1,8 +1,9 @@
 ---
-categories: Life
+categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Europe-Travel-Guide.jpg
 date: 2026-07-17 19:40:58
 description: 本文记录了我 2026 年两次赴欧（4 月法意冰、9-10 月奥克捷）的实用攻略，以及对欧洲各地的总体印象。
+series: 欧洲旅行笔记
 tags: [Journeys]
 title: 欧洲旅游建议
 updated: 2026-12-10
@@ -718,16 +719,22 @@ flybus 车票并不抢手，提前 $1 \sim 3$ 天预订或线下购买即可。
 | RegioJet 机场大巴 | $100$ | 微信小程序可购票，停靠 *Hradčanská*，需换乘地铁 A 线，带大箱不太方便 |
 | **59 路公交 + 地铁 A 线** | 单次 $50$ / 24h $150$ | **最省钱**：停留约一天且往返机场直接买 $24\text{h}$ 通票，上车前记得机器打孔 |
 
+{% note info flat %}
 **乘车提醒**：AE 和 RegioJet 大巴都在 **Terminal 1** 乘车，申根区内航班落地的是 Terminal 2，不要在 T2 门口等候。
+{% endnote %}
 
 ### 布拉格城堡与景点
 
 **主环线联票**：城堡室外区域免费，经典主环线联票 $450$ CZK（有效期两天，含圣维特大教堂、旧皇宫、圣乔治大殿、黄金巷）；大南塔登顶另收 $200$ CZK（城堡本身地势已较高，非必登）。
 
+{% note warning flat %}
 **圣维特大教堂周日安排**：**周日上午教堂有礼拜，游客延迟至 $12:00$ 才开放入内**，规划午餐预约和动线时注意错开。
+{% endnote %}
 
 **纪念品店铺**：常去的高性价比店铺包括城堡星巴克过道的 *Discover Prague Castle*、城堡西边的 *Rocking Horse Toy Shop*、老城 *Palladium* 负一楼星巴克旁的小店、哈维尔集市里的 *Hračky U Krtečka*，以及老城区的 *Old Prague souvenir*。
 
 ### 非申根航班离境提醒
 
+{% note warning flat %}
 布拉格机场自助边检仅识别欧洲护照，人工通道偏少且排队容易拥堵；此外，**非申根区的安检分散设在各个登机口前**，每个安检口仅配单机单通道，同航班旅客集中到达时通行很慢。非申根航班离境建议**至少提前 $3$ 小时抵达机场**，出关后不要在免税区停留过久，尽早前往登机口排队过安检。
+{% endnote %}
