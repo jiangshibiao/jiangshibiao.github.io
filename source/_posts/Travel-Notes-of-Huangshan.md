@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Huangshan.jpg
 date: 2025-04-30 22:16:29
 description: 记录了 2025.4.18-4.19 在黄山的旅程。
-tags: [Log, Journeys]
+tags: [Travelogue, China]
 title: 黄山游记
 updated: 2025-04-30
 ---

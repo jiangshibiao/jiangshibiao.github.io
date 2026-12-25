@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Web-Identity-a
 date: 2026-01-04 20:15:06
 description: 本文将概述 OAuth/SAML 等经典 Web 认证和授权协议，以及它们的现代扩展。
 series: 密码学与安全协议
-tags: [Review, Web, Protocols]
+tags: [Review, Web, Crypto]
 title: Web 认证和授权协议
 updated: 2026-03-17
 ---

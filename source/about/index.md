@@ -110,6 +110,38 @@ top_img: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home3.jpg
     <div class="about-link-head"><span class="about-link-name">Lilian Weng</span></div>
     <div class="about-link-desc">大模型、RL 与深度学习长文</div>
   </a>
+  <a class="about-link-card is-tech" href="https://cameronrwolfe.substack.com/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Cameron R. Wolfe</span></div>
+    <div class="about-link-desc">大模型专题深挖与论文串讲</div>
+  </a>
+  <a class="about-link-card is-tech" href="https://karpathy.github.io/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Andrej Karpathy</span></div>
+    <div class="about-link-desc">第一性原理与极简模型实现</div>
+  </a>
+  <a class="about-link-card is-tech" href="https://magazine.sebastianraschka.com/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Sebastian Raschka</span></div>
+    <div class="about-link-desc">开源模型架构对比与训练剖析</div>
+  </a>
+  <a class="about-link-card is-tech" href="https://www.interconnects.ai/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Nathan Lambert</span></div>
+    <div class="about-link-desc">后训练、RL 与开源模型生态</div>
+  </a>
+  <a class="about-link-card is-tech" href="https://simonwillison.net/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Simon Willison</span></div>
+    <div class="about-link-desc">大模型实测与 Agent 工程笔记</div>
+  </a>
+  <a class="about-link-card is-tech" href="https://thezvi.substack.com/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Zvi Mowshowitz</span></div>
+    <div class="about-link-desc">AI 周报、评测与安全深度评述</div>
+  </a>
+  <a class="about-link-card is-tech" href="https://jalammar.github.io/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Jay Alammar</span></div>
+    <div class="about-link-desc">Transformer 与大模型直观图解</div>
+  </a>
+  <a class="about-link-card is-tech" href="https://huyenchip.com/" target="_blank" rel="noopener">
+    <div class="about-link-head"><span class="about-link-name">Chip Huyen</span></div>
+    <div class="about-link-desc">AI 工程架构与生产级 Agent</div>
+  </a>
   <div class="about-link-card is-tech is-multi">
     <div class="about-link-head">
       <span class="about-link-name">Elegia</span>

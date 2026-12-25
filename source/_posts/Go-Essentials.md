@@ -3,7 +3,7 @@ categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Go-Essentials.jpg
 date: 2026-07-16 21:06:33
 description: 记录了我对 Go 语言的系统性学习。
-tags: [Digest, Go]
+tags: [Digest, Lang]
 title: Go 基础语法
 updated: 2026-07-26
 ---

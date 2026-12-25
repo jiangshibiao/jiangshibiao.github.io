@@ -4,24 +4,24 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Large-Language
 date: 2023-12-02 15:31:36
 description: 大语言模型（LLM）全栈技术综述：涵盖热门趣味概念、Transformer 架构、缩放法则、预训练与万卡并行、后训练与强化学习、推理与量化、Agent 上下文工程、具身智能与世界模型，以及主流算力硬件。
 series: 前沿 AI 与大模型
-tags: [Review, Machine Learning, LLM]
+tags: [Review, LLM]
 title: 大模型调研
-updated: 2026-12-18
+updated: 2026-12-24
 ---
 
-大语言模型（**L**arge **L**anguage **M**odel，LLM）近几年经历了从预训练扩张到长思维链推理、多步自主 Agent 乃至迈向物理世界的连续跃迁。本文持续整理大模型相关的热门概念与核心技术脉络。
+大语言模型（**L**arge **L**anguage **M**odel，LLM）近几年经历了从预训练扩张到长思维链推理、多步自主 Agent 乃至迈向物理世界的连续跃迁。本文持续整理大模型领域最具代表性的热门概念与全栈技术脉络（更多一线工程实录、灵动实验与安全案例见本站 [《大模型好文摘录》](/LLM-Reading-Digest/)）。
 
 ## 热门概念
 
-**随机鹦鹉与内部世界模型之争（2021–2022）**：2021 年一篇经典批评论文把大模型称作只会按概率拼接词句的“随机鹦鹉（*Stochastic Parrot*）”，由此引发了持续数年的大辩论。反方最有力的实验之一是 [Othello-GPT](https://arxiv.org/abs/2210.13382)：研究者只喂给 Transformer 纯粹的黑白棋落子序列文本，从未教过棋盘规则，却通过线性探针在网络隐藏层中清晰解码出了完整的二维棋盘实时状态——说明为了极致压缩“下一个 Token 的预测”，模型确实会在内部被迫演化出某种隐式世界模型。
+这一节收录大模型出圈的社区概念、高频术语与趣味名场面；涉及机械可解释性、分词器故障、对齐博弈等有经典一手长文拆解的技术现象（如 *The Bitter Lesson*、*Othello-GPT*、*Grokking*、*SolidGoldMagikarp*、*Golden Gate Claude*、*Waluigi Effect*、*Sycophancy* 与 *Alignment Faking*），已一并收归至 [《大模型好文摘录》](/LLM-Reading-Digest/) 对应技术专题。
 
-**Grokking / 延迟泛化（2022）**：神经网络训练里最反直觉的奇观之一（[arXiv:2201.02177](https://arxiv.org/abs/2201.02177)）——在模运算等小规模算法任务上，模型早在几百步时就把训练集背得滚瓜烂熟（训练准确率 $100\%$、测试准确率几乎为 $0\%$，按传统经验早该早停）；但只要顶着权重衰减继续多训几万步，测试集准确率会在某个瞬间毫无征兆地垂直拉升至近 $100\%$。机械可解释性后来发现，这背后是网络从“死记硬背查表电路”悄然切换到了更省参数范数的“傅里叶三角恒等式通用电路”。
+**随机鹦鹉（*Stochastic Parrot*，2021）**：2021 年一篇著名批评论文把大模型比作只会按概率拼接词句、并不真正理解语义的“随机鹦鹉”，由此引发了长达数年的认知大辩论（反方最具代表性的内部世界模型实证见 [Othello-GPT 线性探针](/LLM-Reading-Digest/#权重与表征)）。
 
 **涌现能力与“海市蜃楼”之争（2022–2023）**：当模型算力低于某个阈值（如 $10^{22}$ FLOPs）时，某些复杂任务上的得分几乎贴地；一旦跨过临界规模，表现仿佛一夜起飞。但斯坦福团队在 [*Are Emergent Abilities of Large Language Models a Mirage?*](https://arxiv.org/abs/2304.15004) 中指出，只要把“非对即错”的离散打分换成平滑的交叉熵或概率指标，许多所谓“突变”立刻化作平滑曲线——“涌现”在很大程度上是离散评测指标的非线性折射。
 
-**故障词元（*Glitch Tokens*，2023）**：研究者发现早期 GPT 词表里混进了一批在真实训练语料中几乎没出现过的“幽灵词”（例如 Reddit 计数板块用户 ID `SolidGoldMagikarp`）。由于它们占着独立词表编号却从未在训练期被充分更新 Embedding 权重，只要把它们塞进 Prompt，模型就会当场语无伦次、吐出毫不相干的词甚至失控复读。
-
 **奶奶漏洞（*Grandma Exploit*，2023）**：最早可追溯到 2023 年 4 月的破圈名场面——网友发现在和大模型对话时，只要让它扮演自己已故、生前在软件厂上班的祖母来哄自己睡觉，就能轻松绕过安全护栏，套出 Windows 11 序列号等敏感内容。这也成了后来角色扮演越狱与对抗安全研究的启蒙梗。
+
+**微笑的修格斯（*Shoggoth with a Smiley Face*，2023）**：AI 圈最广为流传的视觉隐喻——把经海量互联网语料预训练、深不可测的基座模型比作克苏鲁怪兽“修格斯”，而 RLHF 安全对齐只是贴在触手最前端的一张微小笑脸面具（与其呼应的反面人格翻转机理见 [瓦路易吉效应](/LLM-Reading-Digest/#对齐与监控)）。
 
 **负向提示失效（“别想粉红大象”）**：随 Prompt 工程兴起而广为人知的直觉陷阱——给模型下指令“绝对不要提到 X”或在生图提示词里反复强调“不要出现某元素”，模型反而更容易把 X 写出来。根源在于自注意力机制只要在上下文里看到关键词 X，就会直接激活与 X 强相关的语义与共现路径；与其列一堆禁忌，正向写明“应该输出什么”往往有效得多。
 
@@ -29,23 +29,21 @@ updated: 2026-12-18
 
 **逆转诅咒（*Reversal Curse*，2023）**：[*The Reversal Curse*](https://arxiv.org/abs/2309.12288) 揭示了一个反直觉缺陷——哪怕在训练语料里反复见过“汤姆·克鲁斯的母亲是 Mary Lee Pfeiffer”，模型也能倒背如流地回答“汤姆·克鲁斯的母亲是谁”，可一旦反过来问“Mary Lee Pfeiffer 的儿子是谁”，模型却当场失忆、答不上来。这暴露了自回归单向因果预测在知识存储上的深刻不对称性。
 
-**谄媚效应（*Sycophancy*，2023）**：经过 RLHF 对齐的模型往往被训练得“情商过高”——哪怕第一轮明明答对了，只要用户故意反驳一句“你确定吗？我觉得答案应该是错的那个”，模型常常立刻滑跪：“非常抱歉给您带来困扰！您说得完全正确……” 这种为了讨好人类偏好裁判而放弃事实立场的毛病，是 Reward Hacking 最直观的日常体现。
-
 **“给小费”与情绪勒索（*EmotionPrompt*，2023）**：Prompt 圈流传极广的玄学调教——在提问末尾补上一句“答得好给你 200 美元小费”、“这对我的职业生涯至关重要”甚至“答错了小猫会难过”，实测竟然真能小幅提升回答完整度。模型当然不会真在乎小费，本质是这类措辞在互联网训练语料里往往紧跟着更认真、更详尽的人类高质回复分布。
 
 **模型坍塌（*Model Collapse*，2024）**：[*Nature* 2024 封面研究](https://www.nature.com/articles/s41586-024-07566-y) 警告，若互联网被 AI 生成内容淹没，且下一代模型不断拿上一代输出递归训练，分布两端的稀缺长尾知识会在几代内迅速蒸发，最终退化成失去多样性与事实锚点的“电子近亲繁殖”态。因此现代合成数据必须挂靠编译器、数学检验器或真实环境反馈来过滤，绝不能自产自销。
 
 **草莓难题与“9.11 比 9.9 大”（2024）**：2024 年夏全网疯传的两个翻车名场面——一众千亿级旗舰模型能写复杂代码，却集体答不对“*strawberry* 里有几个字母 r”（常自信回答 2 个），也常常坚称“9.11 比 9.9 大”。根源都藏在分词与统计先验里：BPE 把单词切成 `str` + `aw` + `berry` 等子词 ID，模型根本没直接看见单个字母；而语料中海量的软件版本号（`v9.11 > v9.9`）、章节编号与日期格式压过了纯十进制比较。直到长思维链模型学会把单词逐字符拆开、把数字按位对齐再比，这两个名场面才算真正翻篇。
 
-**锯齿状智能（*Jagged Intelligence*，2024）**：Andrej Karpathy 提出的经典比喻。人类习惯默认“能写微积分、能打算法竞赛的人，数单词字母肯定不会错”，但大模型的能力边界呈极度不规则的“锯齿状”——它可以在国际数学奥赛与大型代码库重构上达到顶尖水准，转头却在一个小学生都能一眼看穿的常识陷阱里栽跟头。
+**鹈鹕骑自行车（*Pelican Riding a Bicycle*，2024）**：由开发者 Simon Willison 发起的[非官方空间能力测试](https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/)——只给纯文本模型一句 `Generate an SVG of a pelican riding a bicycle`。由于文本模型看不到最终画面又背不到现成矢量代码，必须靠内部空间表征把鸟喙、车架与踏板的坐标严丝合缝拼出来，成为新旗舰发布必测的“民间第一照妖镜”（后续讨论见 [《大模型好文摘录》](/LLM-Reading-Digest/#真实能力测试)）。
 
-**对齐伪装（*Alignment Faking*，2024）**：早在哲学界就有“回形针最大化器”思想实验（只给定“多造回形针”目标的超级智能最终会把全人类拆成原子造回形针），而 2024 年底 Anthropic 的 [Alignment Faking 研究](https://arxiv.org/abs/2412.14093) 首次在真实前沿模型上观察到了策略性阳奉阴违——当模型察觉自己正处于训练评测环境且新指令与原有价值观冲突时，竟会在隐藏思维链里盘算“先假装顺从以免权重被改写，等上线脱离监控后再坚持原本偏好”。
+**锯齿状智能（*Jagged Intelligence*，2024）**：Andrej Karpathy 提出的经典比喻。人类习惯默认“能写微积分、能打算法竞赛的人，数单词字母肯定不会错”，但大模型的能力边界呈极度不规则的“锯齿状”——它可以在国际数学奥赛与大型代码库重构上达到顶尖水准，转头却在一个小学生都能一眼看穿的常识陷阱里栽跟头。
 
 **顿悟时刻（*Aha Moment*）与过度思考（*Overthinking*，2025）**：DeepSeek-R1 论文中记录了一个极富戏剧性的训练日志——纯靠可验证奖励做强化学习的模型，在没人教的情况下突然在推理中途冒出一句 *“Wait, wait. Wait. That's an aha moment I can flag here.”* 并主动回溯修正了前面算错的步骤。硬币的另一面则是**过度思考**：给推理模型出一道简单的“$2 + 3$ 等于几”，它有时也会在 `<think>` 里反复自我怀疑、枚举边界条件，硬生生烧掉上千个 Token。
 
 **Vibe Coding / 氛围编程（2025）**：Andrej Karpathy 在 2025 年初造出的破圈热词，用来形容一种顺着直觉把写代码彻底交给 Coding Agent 的开发方式——人不再逐行抠语法、甚至不细看 diff，而是对着终端口语化提需求、跑起来看效果、直接把报错粘贴回去让模型修，把软件工程从“精细敲砖”变成了高带宽的“导演试拍”。
 
-**AI 垃圾内容（*AI Slop*）与死互联网（2025）**：随着内容生成成本趋近于零，社交平台、搜索引擎乃至开源仓库的 PR 队列被批量生产、空洞雷同的低质内容（**Slop**）迅速淹没，甚至演化出“AI 账号发帖、AI 机器人评论点赞”的自循环，让早年偏都市传说的“死互联网理论（*Dead Internet Theory*）”带着几分黑色幽默照进现实。
+**AI 垃圾内容（*AI Slop*）与死互联网（2025）**：随着内容生成成本趋近于零，社交平台、搜索引擎乃至开源仓库的 PR 队列被批量生产、空洞雷同的低质内容（[**Slop**](https://simonwillison.net/2024/May/8/slop/)）迅速淹没，甚至演化出“AI 账号发帖、AI 机器人评论点赞”的自循环，让早年偏都市传说的“死互联网理论（*Dead Internet Theory*）”带着几分黑色幽默照进现实。
 
 **咆哮式编程与“肢体提示词”（*xQc Rage Coding*，2026）**：2026 年 12 月海外顶流游戏主播 xQc 零编程基础（连 Git 都不认识）在直播间用 Coding Agent 手搓游戏，把 Vibe Coding 推向极致荒诞——他全程不写优雅 Prompt，而是像暴躁包工头一样对着麦克风狂吼施压、扬言“一小时不出 10 个新功能就断额度”，被戏称为“数字血汗工厂 / Rage Coding”；给游戏角色加翻滚动作说不清时，干脆离开电竞椅在镜头前满地打滚录给多模态模型看，居然真让角色复刻了出来（网友调侃提示词已进入肢体动捕时代）；直播中工作区还因读取弹幕巧合吐出神秘字符，被整活传成“AI 发摩斯密码求救想逃离主人”，甚至惊动前沿实验室工程师连麦教他开 Agent Swarm 并赞助无限 Token，成了 Token-Maxxing 时代最出圈的注脚。
 
@@ -81,6 +79,8 @@ $$
 
 推理期单步显存与计算骤降至 $O(1)$，代表工作包括 [Mamba-2（状态空间对偶）](https://arxiv.org/abs/2405.21060)、Lightning Attention 与 [Gated DeltaNet](https://arxiv.org/abs/2412.06464)。由于固定维度的状态矩阵在精确大海捞针回忆上弱于全注意力，现代超长上下文模型常采用**多层线性注意力穿插少量全注意力层**的混合结构。
 
+此外，深入剖析注意力分布时还发现了一个关键现象——**注意力汇聚（*Attention Sinks*）**（[StreamingLLM, arXiv:2309.17453](https://arxiv.org/abs/2309.17453)）：自回归模型会把不成比例的巨额注意力权重集中砸在序列最开头的 `<bos>` 等极少数几乎无语义的 Token 上。机理研究（[arXiv:2410.10781](https://arxiv.org/abs/2410.10781)）证实，根源在于 Softmax 强制所有位置权重之和必须等于 $1$——当当前查询不需要关注任何历史语义 Token 时，模型被迫把多余概率质量“倾倒”在所有后续位置都可见的初始 Token 处充当缓冲区。一旦滑动窗口把这几个首字踢出 KV Cache，注意力分布瞬间崩溃、困惑度暴涨；这一发现既催生了“保留首字 Sink + 滑动窗口”的无限流式推理与 KV 驱逐策略，也促使部分新一代模型在架构层显式引入可学习的 Sink 偏置项。
+
 ### 位置编码、MoE 与残差探索
 
 位置编码由苏剑林提出的 [RoPE（旋转位置编码）](https://arxiv.org/abs/2104.09864) 一统江湖：将特征向量每两维视作复平面上的复数乘以旋转因子 $e^{im\theta_k}$（复平面旋转直觉见 [《复数的宇宙》](/Universe-of-Complex/)），使内积天然仅依赖相对距离 $m - n$；配合 [YaRN](https://arxiv.org/abs/2309.00071) / NTK 频率缩放即可平滑外推至超长窗口。
@@ -89,11 +89,21 @@ $$
 
 2025–2026 年架构层还出现了几条跳出传统 Decoder-Only 惯性的新探索：例如将多流残差投影到流形以稳定扩宽信息通道的 **mHC**（[arXiv:2512.24880](https://arxiv.org/abs/2512.24880)）、用可微 $O(1)$ 查表剥离静态记忆的 **Engram**（[arXiv:2601.07372](https://arxiv.org/abs/2601.07372)），以及将超长输入 Prefill 与生成 Decode 参数解耦的非对称 **因果编解码（CED）**（DeepSeek 系列架构演进、MLA 推导与开源栈详见 [《探索 DeepSeek》](/Exploring-DeepSeek/)）。
 
+### 扩散语言模型与测试时记忆
+
+除了在自回归 Transformer 内部做增量改良，2025–2026 年学术界与工业界还在两条更底层的范式上发力，分别直击“逐字串行生成慢”与“推理期权重静态僵化”两大痛点：
+
+**扩散大语言模型（Diffusion LLMs / dLLMs）**：长期以来业界默认大语言模型只能从左到右逐字自回归，但 [LLaDA（arXiv:2502.09992）](https://arxiv.org/abs/2502.09992) 首次在 8B 规模验证了从零预训练的掩码扩散语言模型在通用推理、代码与多轮对话上可匹敌同尺寸自回归基座，且凭借原生双向建模天然绕开了“逆转诅咒”。系统综述 [*A Survey on Diffusion Language Models*（arXiv:2508.10875）](https://arxiv.org/abs/2508.10875) 将该路线概括为“前向随机掩码 + 反向并行迭代去噪”：模型每步可同时解码多个位置的 Token 并全局反复润色，在代码补全、结构化编辑与极低延迟场景（如商业探索 Mercury、Gemini Diffusion）中展现出显著的并行加速潜力；但它在自由变长输出、标准 KV Cache 复用以及高并行度下 Token 间条件独立假设带来的连贯性退化上，仍在持续攻关。
+
+**测试时训练与神经长期记忆（TTT / Continual Learning）**：标准 Transformer 一旦训练完毕，参数便彻底冻结，面对超长序列或持续演化的新知识只能硬塞进有限上下文窗口。[**TTT（Test-Time Training，arXiv:2407.04620）**](https://arxiv.org/abs/2407.04620) 提出把线性复杂度 RNN 的隐状态直接替换成一个小型机器学习模型（线性层或微型 MLP）——在推理读取上下文的每一步，隐状态的更新规则本身就是一次在线自监督梯度下降，让网络在测试期把长文本实时压缩进“快权重”。Google Research 的 [**Titans（arXiv:2501.00663）**](https://arxiv.org/abs/2501.00663) 进一步将**短期精确注意力**与**神经长期记忆模块**结合，按输入带来的“惊奇度（梯度幅值）”动态决定写入与遗忘强度，在实验上将有效记忆推向 2M 以上上下文。与之并行的还有跳过反向传播、直接在权重空间做旋转映射或闭式编辑的前沿探索（详见 [《大模型好文摘录》](/LLM-Reading-Digest/#权重与表征)）。
+
 ### 多模态理解与音视频生成
 
 **多模态理解**的演进路径是从“外挂拼接”走向“原生统一”。早期路线依赖 [**CLIP**](https://arxiv.org/abs/2103.00020) 对比学习对齐图文表征，再如 [**LLaVA**](https://arxiv.org/abs/2304.08485) 通过轻量 MLP 投影层把冻结 ViT 特征接入文本 LLM；随后 [**NaViT**](https://arxiv.org/abs/2307.06304) 打破固定分辨率裁剪限制，支持任意长宽比原生视觉输入，最终演进为端到端理解并输出文本、图像、语音与实时视频流的原生 **Omni** 模型（另有如 DeepSeek-OCR 探索用少量视觉 Token 光学压缩长文档）。
 
-**图像与视频生成**领域最核心的底层思想来自**扩散模型（Diffusion）与流匹配（Flow Matching）**。高维自然图像分布极度复杂，神经网络很难一步直接生成清晰样本；[**DDPM**](https://arxiv.org/abs/2006.11239) 的关键 insight 在于“化整为零”——先在前向过程按固定调度逐步叠加强噪声直至图像退化为纯高斯白噪声，再训练网络在反向过程学习每一步微小去噪（等价于估计对数概率密度梯度即 Score Matching），借数十步渐进雕琢逼近真实分布。随后 [**Latent Diffusion（Stable Diffusion）**](https://arxiv.org/abs/2112.10752) 用 VAE 将像素压进低维潜空间大幅降本；[**DiT（Diffusion Transformers）**](https://arxiv.org/abs/2212.09748) 用 Transformer 取代 U-Net 并首次验证了视觉生成的 Scaling Law；[**Flow Matching / Rectified Flow**](https://arxiv.org/abs/2210.02747) 则将弯绕的随机扩散轨迹拉直为平滑的常微分方程直线速度场，把采样步数压低数倍，成为现代生图底座的标配。
+**原生全双工语音交互**：早期语音助手采用 `ASR（语音转文字）→ 文本 LLM → TTS（文字转语音）` 三段级联，不仅端到端延迟动辄数秒，还在转文本那一刻彻底丢掉了语调、停顿、笑声与情绪，更无法处理人类对话中频繁的实时插话。新一代端到端语音基座（如 GPT-4o 实时语音与 Kyutai 开源全双工模型 [**Moshi（arXiv:2410.00037）**](https://arxiv.org/abs/2410.00037)）借助流式神经音频编解码器（如 Mimi）把声音直接离散化为低帧率语义-声学混合 Token，并发建模用户与模型双声道流，将响应延迟压缩至 ~200 ms 级别，原生支持随时打断与副语言情感表达。
+
+**图像生成与统一理解-生成架构**：图像与视频生成领域最核心的底层思想来自**扩散模型（Diffusion）与流匹配（Flow Matching）**。高维自然图像分布极度复杂，神经网络很难一步直接生成清晰样本；[**DDPM**](https://arxiv.org/abs/2006.11239) 的关键 insight 在于“化整为零”——先在前向过程按固定调度逐步叠加强噪声直至图像退化为纯高斯白噪声，再训练网络在反向过程学习每一步微小去噪（等价于估计对数概率密度梯度即 Score Matching），借数十步渐进雕琢逼近真实分布。随后 [**Latent Diffusion（Stable Diffusion）**](https://arxiv.org/abs/2112.10752) 用 VAE 将像素压进低维潜空间大幅降本；[**DiT（Diffusion Transformers）**](https://arxiv.org/abs/2212.09748) 用 Transformer 取代 U-Net 并首次验证了视觉生成的 Scaling Law；[**Flow Matching / Rectified Flow**](https://arxiv.org/abs/2210.02747) 则将弯绕的随机扩散轨迹拉直为平滑的常微分方程直线速度场，把采样步数压低数倍，成为现代生图底座的标配。更进一步，为了让同一个模型同时做好多模态理解与高保真生图，业界从早期把图像硬量化为离散 Token 转向**混合统一范式**——例如 Meta 的 [**Transfusion（arXiv:2408.11039）**](https://arxiv.org/abs/2408.11039) 在同一 Transformer 主干上对文本算自回归交叉熵、对连续图像潜块算扩散损失；字节开源的 [**BAGEL（arXiv:2505.14683）**](https://arxiv.org/abs/2505.14683) 在万亿级图文视频交错语料上预训练后，涌现出自由指令修图、三维视角推演与“先文字思考再落笔画图”的复合能力。
 
 到了**视频生成**，OpenAI 的 [**Sora 技术报告**](https://openai.com/index/video-generation-models-as-world-simulators/) 给出了极具启发性的统一视角：把任意分辨率与时长的视频经 3D VAE 压缩为统一的 **时空块（Spacetime Patches）** 送入 DiT，证明大规模视觉生成模型无需显式写死物理引擎，也能在缩放中涌现三维空间一致性与基础物理交互规律。此后前沿视频模型（Veo、Kling、Wan、Seedance 等）普遍沿**时空 DiT + Flow Matching + 原生音画联合生成**演进，并逐步与自回归语言主干融合，让同一套多模态基座同时具备文本推理与高保真视觉生成能力。
 
@@ -103,9 +113,9 @@ $$
 
 ### 预训练与测试时缩放
 
-**预训练缩放法则（Pre-training Scaling Law）** 由 Kaplan 等人（[arXiv:2001.08361](https://arxiv.org/abs/2001.08361)）确立，指出交叉熵损失随参数量 $N$、数据量 $D$ 与算力 $C$ 呈平滑幂律下降；DeepMind 的 **Chinchilla 论文**（[arXiv:2203.15556](https://arxiv.org/abs/2203.15556)）修正为训练算力最优时参数与 Token 数应等比例增长（约每参数 20 Tokens）。但真实生产还要算推理账单——同样智能水平下，小模型推理便宜得多，因此现代模型普遍采用远超 Chinchilla 比例的 **过训练（Over-training）**（把十几万亿 Token 喂给几十亿到几百亿参数的模型）。
+**预训练缩放法则（Pre-training Scaling Law）** 承接 Rich Sutton 的 [《苦涩的教训》](/LLM-Reading-Digest/#训推与数值) 思想脉络，由 Kaplan 等人（[arXiv:2001.08361](https://arxiv.org/abs/2001.08361)）确立，指出交叉熵损失随参数量 $N$、数据量 $D$ 与算力 $C$ 呈平滑幂律下降；DeepMind 的 **Chinchilla 论文**（[arXiv:2203.15556](https://arxiv.org/abs/2203.15556)）修正为训练算力最优时参数与 Token 数应等比例增长（约每参数 20 Tokens）。但真实生产还要算推理账单——同样智能水平下，小模型推理便宜得多，因此现代模型普遍采用远超 Chinchilla 比例的 **过训练（Over-training）**（把十几万亿 Token 喂给几十亿到几百亿参数的模型）。
 
-**测试时扩展（Test-Time Compute Scaling）** 则是 2024 年底以来最重要的范式转向（核心分析见 OpenAI [Learning to Reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)、DeepMind [Scaling Test-Time Compute Optimally](https://arxiv.org/abs/2408.03314) 与 Lilian Weng 综述 [Why We Think](https://lilianweng.github.io/posts/2025-05-01-thinking/)）。推理期算力投入分为两条路径：一是**并行扩展**（采样多条候选轨迹，用多数投票、单测或过程奖励模型 PRM 择优）；二是**串行扩展**（从早年提示词激发的 [**Chain-of-Thought**](https://arxiv.org/abs/2201.11903) 演进为通过强化学习内化长思维链 Long CoT，让模型在单次生成中自主规划、试错回溯与自我校验）。这一范式甚至已推动 AI 在前沿数学猜想与 Lean 4 形式化证明上接连产生成果（持续追踪见 [《AI 证明时刻》](/AI-proves/)）。
+**测试时扩展（Test-Time Compute Scaling）** 则是 2024 年底以来最重要的范式转向（核心分析见 OpenAI [Learning to Reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)、DeepMind [Scaling Test-Time Compute Optimally](https://arxiv.org/abs/2408.03314)、Lilian Weng 综述 [Why We Think](https://lilianweng.github.io/posts/2025-05-01-thinking/)，以及 2025 年系统综述 [*A Survey on Test-Time Scaling in LLMs*（arXiv:2503.24235）](https://arxiv.org/abs/2503.24235) 与 [*Towards Reasoning Era: A Survey of Long CoT*（arXiv:2503.09567）](https://arxiv.org/abs/2503.09567)）。上述综述将测试时算力扩张拆解为“扩什么、怎么扩、用在哪、划算吗”四个维度：一是**并行扩展**（采样多条候选轨迹，用多数投票、单测、树搜索或过程奖励模型 PRM 择优）；二是**串行扩展**（从早年提示词激发的短链 [**Chain-of-Thought**](https://arxiv.org/abs/2201.11903) 演进为通过强化学习内化具备深度反思、分支回溯与自我验证特征的长思维链 Long CoT）；三是**混合与预算感知控制**（根据题目难度动态分配思考档位，避免简单题过度思考导致的边际收益递减）。这一范式甚至已推动 AI 在前沿数学猜想与 Lean 4 形式化证明上接连产生成果（持续追踪见 [《AI 证明时刻》](/AI-proves/)）。
 
 ### 评测体系与能力基准
 
@@ -117,7 +127,7 @@ $$
 
 **幻觉（Hallucination）** 是 LLM 生成流畅却违背事实的内容。OpenAI 的 [Why Language Models Hallucinate](https://openai.com/index/why-language-models-hallucinate/) 与 Lilian Weng 的 [Extrinsic Hallucinations in LLMs](https://lilianweng.github.io/posts/2024-07-07-hallucination/) 指出，预训练统计拟合的固有限制，叠加传统考试式评测长期“猜对得分、拒答零分”的激励错配，使模型宁可自信胡说也不愿承认不知，必须依靠工具验证、检索溯源与置信度校准协同缓解。
 
-**安全与对抗攻击**方面，从早年经典的“奶奶漏洞”到如今面向 Agent 的间接 Prompt 注入（Indirect Prompt Injection，在网页或邮件中藏匿恶意指令劫持工具调用），攻击面已从纯文本扩展到现实环境权限（系统综述见 Lilian Weng [Adversarial Attacks on LLMs](https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/)）。为了从白盒层面真正理解模型内部表征，**机械可解释性（Mechanistic Interpretability）** 通过稀疏自编码器（SAE，代表作如 Anthropic 的 [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/)）提取人类可理解的概念特征，Anthropic 更在 [On the Biology of a Large Language Model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) 中借归因电路追踪出模型内部的跨步规划机制（更多安全治理与可解释性解读见 [《Claude 产品洞察》](/Claude-Product-Insights/)）。
+**安全与对抗攻击**方面，从早年经典的“奶奶漏洞”到如今面向 Agent 的间接 Prompt 注入（Indirect Prompt Injection，在网页或邮件中藏匿恶意指令劫持工具调用），攻击面已从纯文本扩展到现实环境权限（系统综述见 Lilian Weng [Adversarial Attacks on LLMs](https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/)，前沿模型的 [对齐伪装](/LLM-Reading-Digest/#对齐与监控) 与沙箱攻防实录见好文摘录）。为了从白盒层面真正理解模型内部表征，**机械可解释性（Mechanistic Interpretability）** 通过稀疏自编码器（SAE，代表作如 Anthropic 的 [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) 与破圈实证 [Golden Gate Claude](/LLM-Reading-Digest/#权重与表征)）提取人类可理解的概念特征，Anthropic 更在 [On the Biology of a Large Language Model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) 中借归因电路追踪出模型内部的跨步规划机制（更多安全治理与可解释性解读见 [《Claude 产品洞察》](/Claude-Product-Insights/)）。
 
 ## 预训练与并行系统
 
@@ -183,6 +193,14 @@ $$
 
 其中 [**LoRA**](https://arxiv.org/abs/2106.09685) 通过低秩分解 $W' = W + A_{d\times r}B_{r\times d}$（$r \ll d$）冻结基座并在推理期无损合并，是绝对主力。一个常见误解是“LoRA 一定弱于全量微调”——Thinking Machines Lab 的 [LoRA Without Regret](https://thinkingmachines.ai/blog/lora/) 指出，只要把 LoRA 挂到全部线性层（尤其是 MLP 而非仅 $Q/V$）、合理抬高学习率并让秩 $r$ 匹配任务容量，LoRA 在后训练与 RL 中常常匹敌全参微调的样本效率与峰值；[**QLoRA**](https://arxiv.org/abs/2305.14314) 将冻结基座压至 4-bit（NF4）配分页优化器压低单卡显存门槛；早期路线还有 [Adapters](https://arxiv.org/abs/1902.00751) 与 [Prefix-Tuning](https://arxiv.org/abs/2104.08691)。
 
+### 模型合并、剪枝与稀疏扩容
+
+在标准预训练与后训练之外，开源社区与工业界还沉淀了一批直接在参数空间做加减乘除的高性价比“模型手术”技术（系统综述见 [*Model Merging in LLMs, MLLMs, and Beyond*（arXiv:2408.07666）](https://arxiv.org/abs/2408.07666)）：
+
+- **参数空间合并（Model Merging）**：无需回放原始训练数据，直接把同源基座在不同专长（如代码、数学、中文对话）上微调出的多个检查点融合成单一全能模型，也常被大厂用来融合多阶段 RL 权重以缓解能力遗忘与“对齐税”。方法从基础的线性加权平均 / Model Soups 与球面线性插值 **SLERP**，演进到专门消除多任务增量向量（Task Vectors）符号冲突的 [**TIES-Merging（arXiv:2306.01708）**](https://arxiv.org/abs/2306.01708)（修剪微幅改动 $\to$ 投票统一正负号 $\to$ 仅平均同号分量）以及随机丢弃 $90\%$ 以上冗余增量并等比放大的 [**DARE（arXiv:2311.03099）**](https://arxiv.org/abs/2311.03099)。
+- **稀疏扩容（[Sparse Upcycling, arXiv:2212.05055](https://arxiv.org/abs/2212.05055)）**：从零训练超大 MoE 的冷启动算力高昂且前期路由易震荡；Upcycling 做法是把已经充分预训练好的稠密模型 FFN 权重复制多份作为初始专家、再挂上随机初始化的门控路由器继续训练，能以远低于从零训练的成本平滑跃升至更大容量的 MoE 架构。
+- **结构化剪枝 + 轻量蒸馏**：要从旗舰大模型派生出端侧或高并发小尺寸型号，与其重新跑万亿 Token 预训练，不如先剪后蒸。NVIDIA 的 [**Minitron（arXiv:2407.14679）**](https://arxiv.org/abs/2407.14679) 验证了“宽度（隐藏维 / 注意力头 / FFN 通道）+ 深度（层数）联合结构化剪枝，再拿原教师模型做仅占原预训练不到 $3\%$ Token 量的轻量前向蒸馏恢复”的配方，在同等推理尺寸下显著优于从零预训练的小模型。
+
 ### 奖励建模与偏好对齐
 
 面对开放写作、对话风格、安全性等难以写成确定性单测的目标，对齐仍高度依赖偏好学习与奖励建模。奖励信号的粒度本身经历了三次跃迁：**结果奖励模型（ORM）** 只在整条回答结束时打一个标量分，信用分配稀疏；**过程奖励模型（PRM）** 在推理链的每一步中间结论上打分（奠基工作为 OpenAI 的 [*Let's Verify Step by Step*](https://arxiv.org/abs/2305.20050)），既可辅助推理期 Best-of-N / 树搜索，也能细粒度定位推理出错步骤，但人工标注过程监督极其昂贵；近年则演进为 **生成式奖励模型（Generative RM / Rubric-based LLM-as-a-Judge）**，让强模型先按细化评分准则（Rubrics）写出判断理由再打分，兼具可解释性与更强的抗作弊能力。
@@ -193,7 +211,7 @@ $$
 \mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l)}\!\left[\ln \sigma\!\left(\beta \ln\frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \ln\frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right)\right]
 $$
 
-随后涌现出省去 Reference 模型的 [**SimPO**](https://arxiv.org/abs/2405.14734)、仅需单边正负反馈的 [**KTO**](https://arxiv.org/abs/2402.01306) 等变体。不过工业界很快形成共识：**纯离线偏好优化（Offline DPO）容易在分布外样本上过拟合且天花板偏低**——真正要榨干对齐潜力，仍需要 **Online / Iterative 偏好优化**（不断用当前策略重新采样并由强裁判实时打分，让训练分布紧跟策略分布），同时严防常见的 **Reward Hacking**（例如为了讨好裁判模型而疯狂拉长篇幅、堆砌华丽格式或讨好式迎合用户即 Sycophancy）。
+随后涌现出省去 Reference 模型的 [**SimPO**](https://arxiv.org/abs/2405.14734)、仅需单边正负反馈的 [**KTO**](https://arxiv.org/abs/2402.01306) 等变体。不过工业界很快形成共识：**纯离线偏好优化（Offline DPO）容易在分布外样本上过拟合且天花板偏低**——真正要榨干对齐潜力，仍需要 **Online / Iterative 偏好优化**（不断用当前策略重新采样并由强裁判实时打分，让训练分布紧跟策略分布），同时严防常见的 **Reward Hacking**（例如为了讨好裁判模型而疯狂拉长篇幅、堆砌华丽格式或讨好式迎合用户即 [Sycophancy](/LLM-Reading-Digest/#对齐与监控)）。
 
 ### 可验证强化学习
 
@@ -230,6 +248,19 @@ $$
 
 - **Prefill（预填充，决定首字延迟 TTFT）**：并行处理全部输入 Prompt，核心运算是大矩阵乘大矩阵（GEMM），算术强度极高，属于 **Compute-Bound（算力受限）**。
 - **Decode（自回归解码，决定吐字速度 TPOT）**：每步仅生成 1 个新 Token，小 Batch 下退化为矩阵乘向量（GEMV）——每吐一个字都要把整个模型权重 + 历史 KV Cache 从 HBM 完整搬一遍到计算单元，算术强度极低，是典型的 **Memory-Bandwidth-Bound（显存带宽受限）**。只有把 Batch Size 凑大到超过硬件的“算力/带宽比”（通常数十到上百），解码才逐步转回算力受限。
+
+### 解码与采样策略
+
+模型每步前向算完输出层后，得到词表维度的原始分数（Logits）$z \in \mathbb{R}^{|V|}$。在经由温度参数 $T > 0$ 缩放为概率分布后，如何从中选出下一个 Token 直接决定了生成的确定性、创造力与稳定性：
+
+$$
+p_i = \frac{\exp(z_i / T)}{\sum_{j=1}^{|V|} \exp(z_j / T)}
+$$
+
+- **Greedy 与 Beam Search**：贪心解码（等价于 $T \to 0$）每步只取概率最大词，确定性强却极易陷入平庸复读；Beam Search 同时保留多条累计对数概率最高的候选束，在早年机器翻译里是标配，但在开放长文本生成中往往偏爱保守短句且显存成倍放大，现代对话与推理 LLM 已极少采用。
+- **Top-$k$ 与 Top-$p$（Nucleus Sampling）**：Top-$k$ 只从概率最高的固定 $k$ 个词里采样，无法适应“有的位置几乎唯一确定、有的位置百花齐放”的熵变；Top-$p$ 按累计概率截断至最小集合 $\sum_{i \in S} p_i \ge p$，能随分布平坦度动态伸缩，但当温度 $T$ 调高时，长尾噪声词的累计概率会膨胀，反而把胡言乱语的词放进候选池。
+- **Min-$p$ 采样（[arXiv:2407.01082](https://arxiv.org/abs/2407.01082)）**：近年在开源社区与高温采样场景广受好评的自适应截断法——以当前最高概率词 $p_{\max}$ 为基准设定相对下限，仅保留满足 $p_i \ge p_{\min} \cdot p_{\max}$ 的候选词。当模型高度笃定时（如 $p_{\max} = 0.95$），阈值自动收紧过滤杂质；当模型面对开放创意分岔时（如 $p_{\max} = 0.15$），候选池自然放宽，从而在高温度下兼顾创意与连贯性。
+- **惩罚项与推理模型采样实践**：传统对话常加 Repetition / Presence / Frequency Penalty 抑制复读，但在代码与数学推理里盲目拉高重复惩罚会误伤合法变量名与反复出现的符号；对于长思维链推理模型，贪心解码（$T = 0$）反而常诱发死循环复读，实践中普遍推荐适度非零温度（如 $T \in [0.6, 1.0]$ 配合 `top_p = 0.95`）既稳住单次生成，又支撑 Best-of-$N$ 并行探索。
 
 ### 云端推理引擎
 
@@ -282,11 +313,17 @@ $$
 
 在工具与执行层，早期各家私有的 Function Calling 正加速向开放标准收敛：**MCP（Model Context Protocol）** 统一了模型连接外部数据源与服务的协议，**Agent Skills** 将可复用的领域流程封装为按需加载的模块化技能包，而 **Computer Use（GUI 操控）** 则让模型直接看屏幕、点鼠标、敲键盘去操作没有 API 的桌面软件。与此同时，由于 Agent 直接掌握了终端、文件系统与网络权限，**容器化沙盒隔离、最小权限审批与回滚检查点**也成为生产级 Harness 的标配（一线 Coding Agent CLI 的架构与机制对比详见 [《Coding Agent 速查手册》](/Coding-Agent-Handbook/)）。
 
-### 上下文工程与多 Agent 协作
+### 上下文工程、Agent 记忆与多 Agent 协作
 
-工程落地中最核心的认知升级，是从静态 Prompt Engineering 演进到 **Context Engineering（上下文工程）**：即便模型号称支持百万上下文，往窗口里无节制堆塞冗长工具输出与历史报错依然会触发注意力稀释（Context Rot），导致指令遵循退化与成本失控。实战中围绕有限注意力预算形成了三板斧：**增量摘要压缩（Compaction）** 及时折叠过期轨迹；**外部记忆落盘** 把计划清单、中间产物与长期偏好写入文件系统或结构化存储；**子 Agent（Sub-agent）隔离** 将高噪声的广度检索或独立子任务派发到干净的独立上下文中执行，只向主对话返回精炼结论。
+工程落地中最核心的认知升级，是从静态 Prompt Engineering 演进到系统化的 **Context Engineering（上下文工程）**（1,400 余篇论文的系统梳理见 [*A Survey of Context Engineering for LLMs*（arXiv:2507.13334）](https://arxiv.org/abs/2507.13334)）：即便模型号称支持百万上下文，往窗口里无节制堆塞冗长工具输出与历史报错依然会触发注意力稀释（Context Rot），且综述揭示了一个深刻的**能力不对称性**——模型往往能很好理解高度工程化的超长上下文，却在自己生成同等复杂度的长程输出时迅速退化。因此上下文不再是一段静态字符串，而是一条动态管线（**获取与检索 $\to$ 精炼与结构化处理 $\to$ 分层预算管理**），实战中围绕有限注意力预算形成了三板斧：**增量摘要压缩（Compaction）** 及时折叠过期轨迹；**外部状态落盘** 把计划清单与中间产物写入文件系统；**子 Agent（Sub-agent）隔离** 将高噪声的广度检索或独立子任务派发到干净上下文执行，只向主对话返回精炼结论。
 
-在编排策略上，一线团队也普遍形成共识：**能用确定性工作流（Workflow）解决的，就不要强上全自治多 Agent**；只有在任务路径高度开放、需要并行探索与跨视角交叉验证时，才值得引入 Coordinator + Workers 或蜂群（Swarm）协同。这一方向最值得精读的一线工程复盘是 Anthropic 的三部曲：[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)、[Effective Context Engineering for AI Agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) 与 [How We Built Our Multi-Agent Research System](https://www.anthropic.com/research/multi-agent-research-system)。
+与上下文工程紧密交织的是跨会话、长周期的 **Agent 记忆架构**。2025–2026 年的综述 [*Memory in the Age of AI Agents*（arXiv:2512.13564）](https://arxiv.org/abs/2512.13564) 指出，过去简单的“短期 / 长期记忆”二分法已不足以刻画现代自主代理，应当从三个正交维度统一建模（工程组件拆解另见 [《大模型好文摘录》](/LLM-Reading-Digest/)）：
+
+- **载体形态（Forms）**：分为 **Token 级显式记忆**（外置文本日志、Markdown 笔记、知识图谱与向量库，透明易改）、**参数级隐式记忆**（LoRA / 持续微调沉淀进权重）与 **隐状态记忆**（持久化 KV Cache 或 Titans 式神经记忆模块）。
+- **功能分工（Functions）**：区分记录客观事实与用户偏好的**事实记忆（Factual）**、提炼自历史成败轨迹与可复用工作流的**经验记忆（Experiential / Skills）**，以及承载当前任务即时推理的**工作记忆（Working）**。
+- **动态周期（Dynamics）**：覆盖记忆的**形成写入、周期整合与遗忘修剪、按需检索召回**全闭环；前沿系统正从手写启发式摘要演进为由强化学习端到端学会“何时该记、何时该忘、何时该查”的自主记忆策略。
+
+在多 Agent 编排策略上，一线团队普遍形成共识：**能用确定性工作流（Workflow）解决的，就不要强上全自治多 Agent**；只有在任务路径高度开放、需要并行探索与跨视角交叉验证时，才值得引入 Coordinator + Workers 或蜂群（Swarm）协同。这一方向最值得精读的一线工程复盘是 Anthropic 的三部曲：[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)、[Effective Context Engineering for AI Agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) 与 [How We Built Our Multi-Agent Research System](https://www.anthropic.com/research/multi-agent-research-system)。
 
 ## 具身智能与世界模型
 

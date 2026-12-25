@@ -3,7 +3,7 @@ categories: AI
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/CoSQL.png
 date: 2020-04-27 21:02:41
 description: 记录了我 2020.3-2020.6 在浙江大学上的《机器学习》这门课的知识点。
-tags: [Course, Machine Learning, Competition]
+tags: [Course, ML, Contest]
 title: CoSQL 数据集
 updated: 2023-07-27
 ---

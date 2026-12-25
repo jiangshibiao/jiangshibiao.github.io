@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Interesting-Pr
 date: 2020-06-07 16:41:36
 description: 记录了数学和计算机领域，通过小小思考后能豁然开朗的趣题。
 series: 趣题摘记
-tags: [Collection, Insights]
+tags: [Collection, PureMath]
 title: 趣题摘记-奇思妙想
 updated: 2023-07-27
 ---

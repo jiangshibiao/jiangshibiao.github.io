@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Xiamen.jpg
 date: 2025-04-09 22:59:00
 description: 记录了 2025.3.29-3.30 在厦门的旅程。
-tags: [Log, Journeys]
+tags: [Travelogue, China]
 title: 厦门游记
 updated: 2025-04-10
 ---

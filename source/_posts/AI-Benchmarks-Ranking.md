@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/AI-Benchmarks-
 date: 2026-11-30 10:30:00
 description: 基于 54 项公开评测构建 17 款主流前沿大模型综合能力排名，详述 Huber-IRT 聚合算法与多组敏感性实验。
 series: 前沿 AI 与大模型
-tags: [Review, LLM, Statistics]
+tags: [Review, LLM, Benchmark, Probability]
 title: 大模型通用能力排名
 updated: 2026-12-17
 ---

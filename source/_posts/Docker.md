@@ -3,7 +3,7 @@ categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Docker.png
 description: 记录了 Docker 相关的工程知识。
 date: 2022-05-04 10:41:10
-tags: [Tutorial, Docker]
+tags: [Guide, Systems, DevTools]
 title: Docker
 updated: 2023-07-27
 ---

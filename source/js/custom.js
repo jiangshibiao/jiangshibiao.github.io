@@ -28,9 +28,21 @@
     var tocRoot = card.querySelector('.toc-content > .toc');
     if (!tocRoot) return;
 
-    // Collect 2nd-level (and deeper) items that have nested sub-items
     var deepParents = [];
     var secondLevelItems = tocRoot.querySelectorAll(':scope > .toc-item > .toc-child > .toc-item');
+
+    function setOpen(li, open) {
+      li.classList.toggle('toc-open', open);
+      var b = li.querySelector(':scope > .toc-deep-toggle');
+      if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function closeOthers(keep) {
+      deepParents.forEach(function (item) {
+        if (item !== keep) setOpen(item, false);
+      });
+    }
+
     secondLevelItems.forEach(function (li) {
       var childList = li.querySelector(':scope > .toc-child');
       if (!childList || !childList.children.length) return;
@@ -48,21 +60,13 @@
         e.stopPropagation();
         if (card.classList.contains('toc-expand-all')) {
           card.classList.remove('toc-expand-all');
-          deepParents.forEach(function (item) {
-            if (item !== li) {
-              item.classList.add('toc-open');
-              var b = item.querySelector(':scope > .toc-deep-toggle');
-              if (b) b.setAttribute('aria-expanded', 'true');
-            }
-          });
-          li.classList.remove('toc-open');
-          btn.setAttribute('aria-expanded', 'false');
+          deepParents.forEach(function (item) { setOpen(item, item !== li); });
           syncGlobalBtn();
           return;
         }
-        var opened = li.classList.toggle('toc-open');
-        btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
-        syncGlobalBtn();
+        var willOpen = !li.classList.contains('toc-open');
+        if (willOpen) closeOthers(li);
+        setOpen(li, willOpen);
       });
       li.insertBefore(btn, childList);
     });
@@ -70,16 +74,36 @@
     if (!deepParents.length) return;
     card.dataset.tocEnhanced = '1';
 
+    // Accordion on level-1 / level-2 TOC links unless "expand all" is active
+    tocRoot.addEventListener('click', function (e) {
+      if (card.classList.contains('toc-expand-all')) return;
+      var link = e.target.closest('a.toc-link');
+      if (!link || !tocRoot.contains(link)) return;
+      var li = link.parentElement;
+      if (!li || !li.classList.contains('toc-item')) return;
+      // Clicking a level-3+ (####) item inside an open branch: keep branch open
+      var parentList = li.parentElement;
+      var isTopLevel = parentList === tocRoot;
+      var isSecondLevel = parentList && parentList.parentElement && parentList.parentElement.parentElement === tocRoot;
+      if (!isTopLevel && !isSecondLevel) return;
+
+      if (li.classList.contains('toc-has-deep')) {
+        closeOthers(li);
+        setOpen(li, true);
+      } else {
+        closeOthers(null);
+      }
+    });
+
     var headline = card.querySelector('.item-headline');
     var pct = headline && headline.querySelector('.toc-percentage');
     var globalBtn = null;
 
     function syncGlobalBtn() {
       if (!globalBtn) return;
-      var allOpen = card.classList.contains('toc-expand-all') ||
-        deepParents.every(function (item) { return item.classList.contains('toc-open'); });
-      globalBtn.textContent = allOpen ? '收起子项' : '展开子项';
-      globalBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+      var expanded = card.classList.contains('toc-expand-all');
+      globalBtn.textContent = expanded ? '收起子项' : '展开子项';
+      globalBtn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
     }
 
     if (headline) {
@@ -91,23 +115,9 @@
       globalBtn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        var allOpen = card.classList.contains('toc-expand-all') ||
-          deepParents.every(function (item) { return item.classList.contains('toc-open'); });
-        if (allOpen) {
-          card.classList.remove('toc-expand-all');
-          deepParents.forEach(function (item) {
-            item.classList.remove('toc-open');
-            var b = item.querySelector(':scope > .toc-deep-toggle');
-            if (b) b.setAttribute('aria-expanded', 'false');
-          });
-        } else {
-          card.classList.add('toc-expand-all');
-          deepParents.forEach(function (item) {
-            item.classList.add('toc-open');
-            var b = item.querySelector(':scope > .toc-deep-toggle');
-            if (b) b.setAttribute('aria-expanded', 'true');
-          });
-        }
+        var expandNext = !card.classList.contains('toc-expand-all');
+        card.classList.toggle('toc-expand-all', expandNext);
+        deepParents.forEach(function (item) { setOpen(item, expandNext); });
         syncGlobalBtn();
       });
       if (pct) {

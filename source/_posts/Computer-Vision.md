@@ -2,7 +2,7 @@
 categories: AI
 date: 2020-01-13 14:38:48
 description: 记录了我 2019.9-2020.1 在浙江大学上的《计算机视觉》这门课的知识点。
-tags: [Course, Vision]
+tags: [Course, ML, Vision]
 title: 《计算机视觉》知识整理
 updated: 2020-06-30
 ---

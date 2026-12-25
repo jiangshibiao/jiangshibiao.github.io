@@ -2,7 +2,7 @@
 categories: Algo
 date: 2020-01-12 14:38:51
 description: 记录了我 2019.9-2020.1 在浙江大学上的《计算理论》这门课的知识点。
-tags: [Course, Computer Theory]
+tags: [Course, Theory]
 title: 《计算理论》知识整理
 updated: 2021-08-25
 ---

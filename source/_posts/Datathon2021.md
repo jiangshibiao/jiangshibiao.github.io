@@ -3,7 +3,7 @@ categories: Algo
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Datathon2021.jpg
 date: 2021-09-09 07:03:03
 description: 记录了我 2021.9 获得数智马拉松一等奖的比赛历程。
-tags: [Log, Competition]
+tags: [Log, Contest, Optimization]
 title: 2021 数智马拉松大赛
 updated: 2023-07-27
 ---

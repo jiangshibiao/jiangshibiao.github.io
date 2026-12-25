@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/HongKong.jpg
 date: 2024-01-15 23:14:42
 description: 记录了 2024.1.13-1.16 在香港的旅程。主要就是三件事：买金，办卡和吃喝玩乐。
-tags: [Log, Journeys]
+tags: [Travelogue, China]
 title: 香港游记
 updated: 2024-01-16
 ---

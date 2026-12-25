@@ -2,7 +2,7 @@
 categories: AI
 date: 2020-03-31 21:54:26
 description: 记录了我 2020.7-2021.3 在加州大学洛杉矶分校暑研时，对几何问题求解做的调研。
-tags: [Review, Vision, Machine Learning]
+tags: [Review, ML, Vision]
 title: 解几何题调研
 updated: 2020-07-16
 ---

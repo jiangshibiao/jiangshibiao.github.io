@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Zero-Knowledge
 date: 2025-07-15 00:23:32
 description: 从算术电路、R1CS 与 QAP 出发，结合 KEA 与双线性配对拆解 zk-SNARK 的数学核心，并梳理 Groth16、PLONK 与 zk-STARK 的演进脉络。
 series: 密码学与安全协议
-tags: [Digest, Cryptography]
+tags: [Digest, Crypto]
 title: 零知识证明
 updated: 2026-12-16
 ---

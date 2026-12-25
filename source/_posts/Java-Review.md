@@ -3,7 +3,7 @@ categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Java-Review.jpg
 date: 2021-08-22 16:20:20
 description: 系统整理 Java 核心语法、面向对象、泛型反射、容器、I/O、并发编程、JDBC、函数式流、设计模式、构建工具以及 Java 17/21/25 LTS 现代特性。
-tags: [Digest, Java]
+tags: [Digest, Java, Lang]
 title: Java 语法与现代特性
 updated: 2026-12-16
 ---

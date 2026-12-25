@@ -3,7 +3,7 @@ categories: Math
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Elementary-Number-Theory.jpg
 date: 2024-06-23 19:19:01
 description: 系统整理初等数论核心框架：整除、素数与素性检验、同余、二次剩余与互反律，并延伸至素数分布、素数间隔及亚线性素数计数（Meissel–Lehmer 与解析方法）。
-tags: [Digest, Number Theory]
+tags: [Digest, PureMath]
 title: 初等数论
 updated: 2026-12-16
 ---

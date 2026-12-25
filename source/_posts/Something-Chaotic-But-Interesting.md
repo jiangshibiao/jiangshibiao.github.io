@@ -2,7 +2,7 @@
 categories: Fun
 date: 2023-07-12 21:25:06
 description: 这里将记录我学到的各种奇奇怪怪的知识。
-tags: [Collection, Insights]
+tags: [Collection, Trivia]
 title: 杂乱而有趣的冷知识合集
 updated: 2025-03-05
 ---

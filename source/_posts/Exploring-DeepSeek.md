@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/DeepSeek.png
 date: 2025-03-03 23:15:52
 description: 系统梳理 DeepSeek 自创立以来的主力模型与架构演进（DeepSeekMoE/V2/V3/R1/V3.2/V4/V4.1-Flash）、开源基建与 Agent 生态（开源周、DeepInfer、TileKernels、dsh），以及 MLA 数学原理与 DeepEP 源码笔记。
 series: 前沿 AI 与大模型
-tags: [Review, Machine Learning, LLM]
+tags: [Review, LLM, Systems]
 title: 探索 DeepSeek
 updated: 2026-12-16
 ---

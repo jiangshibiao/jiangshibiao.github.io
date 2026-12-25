@@ -9,6 +9,16 @@
 
 'use strict'
 
+const CATEGORY_COLORS = {
+  Travel: '#10b981',
+  Dev: '#06b6d4',
+  AI: '#3b82f6',
+  Algo: '#f59e0b',
+  Math: '#8b5cf6',
+  Fun: '#ef4444',
+  Life: '#ec4899'
+}
+
 const escHtml = (str = '') =>
   String(str)
     .replace(/&/g, '&amp;')
@@ -24,12 +34,18 @@ const safeJson = (obj) =>
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026')
 
+const moment = require('moment-timezone')
+
 function formatMoment(val) {
   if (!val) return ''
-  if (typeof val.format === 'function') return val.format('YYYY-MM-DD')
+  const tz = (hexo && hexo.config && hexo.config.timezone) || 'Asia/Shanghai'
+  if (typeof val.valueOf === 'function') {
+    const ms = val.valueOf()
+    if (!Number.isNaN(ms)) return moment.tz(ms, tz).format('YYYY-MM-DD')
+  }
   const d = new Date(val)
   if (Number.isNaN(d.getTime())) return String(val).slice(0, 10)
-  return d.toISOString().slice(0, 10)
+  return moment.tz(d.getTime(), tz).format('YYYY-MM-DD')
 }
 
 /**
@@ -157,6 +173,27 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   return html.replace(
     /(<div[^>]*\bid="recent-posts"[^>]*>)/i,
     `$1\n${sectionHtml}`
+  )
+})
+
+/**
+ * 1b. Promote colored category pill to the left of post titles on all index-style post lists
+ */
+hexo.extend.filter.register('after_render:html', function (html) {
+  if (!html || html.indexOf('recent-post-info') === -1) return html
+  const catBlockRe = /<span class="article-meta">(?:<span class="article-meta-separator">\|<\/span>)?<i class="fas fa-inbox"><\/i><a class="article-meta__categories" href="([^"]+)">([^<]+)<\/a>(?:<i class="fas fa-angle-right article-meta-link"><\/i><i class="fas fa-inbox"><\/i><a class="article-meta__categories"[^>]*>[^<]+<\/a>)*<\/span>/
+  return html.replace(
+    /(<div class="recent-post-info(?:\s+[^"]*)?">)(<a class="article-title"[\s\S]*?<\/a>)(<div class="article-meta-wrap">[\s\S]*?<\/div>)/g,
+    (full, openDiv, titleHtml, metaHtml) => {
+      const m = metaHtml.match(catBlockRe)
+      if (!m) return full
+      const catHref = m[1]
+      const catName = m[2].trim()
+      const color = CATEGORY_COLORS[catName] || '#64748b'
+      const newMeta = metaHtml.replace(catBlockRe, '')
+      const catPill = `<a class="home-post-cat" href="${catHref}" style="--cat-c:${color}" title="分类：${escAttr(catName)}">${escHtml(catName)}</a>`
+      return `${openDiv}<div class="home-post-title-row">${catPill}${titleHtml}</div>${newMeta}`
+    }
   )
 })
 
@@ -316,15 +353,7 @@ hexo.extend.tag.register('explore_app', function () {
   var CATS = ${safeJson(sortedCats)};
   var YEARS = ${safeJson(sortedYears)};
   var TAGS = ${safeJson(sortedTags)};
-  var CAT_COLORS = {
-    Travel: '#10b981',
-    Dev: '#06b6d4',
-    AI: '#3b82f6',
-    Algo: '#f59e0b',
-    Math: '#8b5cf6',
-    Fun: '#ef4444',
-    Life: '#ec4899'
-  };
+  var CAT_COLORS = ${safeJson(CATEGORY_COLORS)};
 
   var state = {
     q: '',
@@ -1342,18 +1371,17 @@ hexo.extend.tag.register('explore_app', function () {
       var tHtml = p.tags.slice(0, 4).map(function (t) {
         return '<button type="button" class="ex-inline-tag' + (state.tags.indexOf(t) !== -1 ? ' is-selected' : '') + '" data-inline-tag="' + esc(t) + '">#' + esc(t) + '</button>';
       }).join('');
-      var dateLabel = state.sort === 'updated' && p.updated && p.updated !== p.date
-        ? ('更新于 ' + p.updated)
-        : p.date;
 
       body.innerHTML =
-        '<div class="ex-card-meta">' +
+        '<div class="ex-card-head">' +
           '<button type="button" class="ex-tl-cat" data-inline-cat="' + esc(p.cat) + '" style="--cat-c:' + color + '">' + esc(p.cat) + '</button>' +
-          '<span class="ex-card-date">' + esc(dateLabel) + '</span>' +
+          '<a class="ex-card-title" href="' + esc(p.url) + '">' + esc(p.title) + '</a>' +
         '</div>' +
-        '<a class="ex-card-title" href="' + esc(p.url) + '">' + esc(p.title) + '</a>' +
-        (p.desc ? '<p class="ex-card-desc">' + esc(p.desc) + '</p>' : '') +
-        '<div class="ex-card-tags">' + tHtml + '</div>';
+        '<div class="ex-card-date-row">' +
+          '<span class="ex-card-date"><i class="far fa-calendar-alt"></i>Created ' + esc(p.date) + '</span>' +
+        '</div>' +
+        (tHtml ? '<div class="ex-card-tags">' + tHtml + '</div>' : '') +
+        (p.desc ? '<p class="ex-card-desc">' + esc(p.desc) + '</p>' : '');
       card.appendChild(body);
       frag.appendChild(card);
     });

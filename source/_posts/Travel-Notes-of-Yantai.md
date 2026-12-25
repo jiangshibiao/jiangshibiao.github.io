@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Yantai.jpg
 date: 2025-05-12 22:32:19
 description: 记录了 2025.5.4-5.6 在威海和烟台的错峰旅游。
-tags: [Log, Journeys]
+tags: [Travelogue, China]
 title: 烟台威海游记
 updated: 2025-05-12
 ---

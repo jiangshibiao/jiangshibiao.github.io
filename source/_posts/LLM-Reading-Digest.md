@@ -4,12 +4,12 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/LLM-Reading-Di
 date: 2026-12-24 00:00:00
 description: 持续摘录泛大模型领域值得反复翻阅的技术博客、工程复盘与灵动实验，涵盖模型与原理、Agent 与应用、评测与验证与安全与对齐四大主题。
 series: 前沿 AI 与大模型
-tags: [Digest, LLM, Insights]
+tags: [Collection, LLM, Agent]
 title: 大模型好文摘录
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
-本文持续摘录泛大模型领域值得留存的优质文章，聚焦趣味知识、实用技巧与重要工程复盘，涵盖[模型与原理](#模型与原理)、[Agent 与应用](#Agent-与应用)、[评测与验证](#评测与验证)与[安全与对齐](#安全与对齐)四大主题。选材以原创技术博客与一线工程实录为主，少量收录高质量的 X 帖子与一手深度文章。
+本文持续摘录泛大模型领域值得留存的优质文章，聚焦趣味知识、实用技巧与工程复盘，涵盖[模型与原理](#模型与原理)、[Agent 与应用](#Agent-与应用)、[评测与验证](#评测与验证)与[安全与对齐](#安全与对齐)四大主题。选材以原创技术博客与一线工程实录为主，少量收录高质量论坛或社交媒体帖文。
 
 ---
 
@@ -23,11 +23,15 @@ updated: 2026-12-24
 
 承接斯坦福 [*Plato's Key*](#2026-11-25｜Plato’s-Key：只用一次旋转与缩放，把一个模型的念头换进另一个模型) 的脑洞再往前推了一大步：能否把小模型上做完的一次权重修改，**零梯度步**直接搬到放大几十倍的大模型里？作者先让 Agent 修好 Qwen3.5-0.8B 的数学死循环，再通过隐藏状态旋转矩阵把这份“变化量”直接映射并写入 2B 乃至 34 倍大的 27B 模型权重中——零步微调就让 2B 在 MATH-500 上从 67.7% 跃升至 86.9%，甚至连故意植入的假规则也能一起迁过去。低成本小模型修补、一键广播给大模型的设想既灵动又极具想象力。
 
+![Qwen3.5-2B 在 MATH-500 上应用旋转权重编辑各组成部分前后的答题完成率与陷入循环比例对比](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/weight-edit-transfer.png)
+
 #### 2026.11.26｜Neural Core War：两个大模型在共享权重里打“核心战争”
 
 > **原文**：[IQuest Research & Oxford](https://bigaidream.github.io/neural-corewar/) · 2026-11-26
 
 把 1984 年经典黑客游戏 *Core War* 搬进了大模型的神经网络权重里：蓝红两个彼此隔绝、无法对话的 Agent，共用同一个 Qwen3.5-0.8B 模型的 43,008 列 MLP 权重作为“内存环”，每轮各自微调至多 8 列参数，目标是在保持模型日常问答流畅的前提下，让对手的禁忌词（`cow` vs `rat`）先在 32 场对话里脱口而出。页面带可交互 3D 权重波峰图，能亲眼看见双方在 15–19 层拉锯争夺、翻盘，甚至演化出顾及对方目标的奇特动态，是近期最灵动的人工生命式实验。
+
+![Neural Core War 中蓝方在单轮内通过漂移扫描与词法透镜定位并翻转 8 个关键 MLP 列的机制示意图](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/neural-corewar-flip.png)
 
 #### 2026.11.25｜Plato's Key：只用一次旋转与缩放，把一个模型的念头换进另一个模型
 
@@ -52,6 +56,8 @@ updated: 2026-12-24
 > **原文**：[MIT CSAIL · Rikiya Takehi et al.](https://rikiyat.github.io/blog/weight-space-programming/) · 2026-11-02
 
 引爆“权重空间编程（Weight-Space Programming）”浪潮的开篇神文。MIT CSAIL 团队发现，前沿大模型竟能不靠任何梯度下降或训练循环，像程序员读改源码一样直接理解并外科手术式编辑神经网络权重：仅凭扫一眼 17,253 个裸权重，GPT-6 Astra 就能以 99% 置信度认出该网络是在打《打砖块》；无环境反馈直接手写的小游戏网络，能反杀用 PPO 训了 1 亿步的策略。最出圈的是对 **Qwen3.5-0.8B** 的实验——要求在不做训练的情况下提升其数学能力，Astra 自行定位到官方模型卡也警告过的推理死循环根源，在 Python 会话里直接改写了仅 **0.016%** 的权重，同采样配置下便把 MATH-500 从 **7.9% 拉升至 48.1%**，且零样本泛化把指令遵循 IFEval 推高了 3 倍。
+
+![Astra 权重空间编程三大能力概览：裸读权重识别打砖块（99% 置信度）、单次改写 3.5% 权重修好控制策略，以及免训练改写 Qwen3.5-0.8B 权重将 MATH-500 从 7.9% 提至 48.1%](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/weight-space-programming.png)
 
 #### 2026.10.15｜You Could Have Invented Transformers from Memory
 
@@ -89,6 +95,32 @@ updated: 2026-12-24
 
 用“神经生物学显微镜”（归因图 / Circuit Tracing）实拍 Claude 3.5 Haiku 大脑内部运转的奇观级长文：原来模型写押韵诗并不是写到行尾临时凑词，而是**在落笔前就已经提前选好下一行的韵脚再倒推造句**；多语言概念共享同一套跨语种抽象思想空间；加法走的是多条并行粗细估算路径而非人类竖式；甚至能亲眼抓到它先凑结论再编造看似合理的 CoT“事后找补”。把黑箱内部拍出了纪录片质感。
 
+![Anthropic 归因电路图：左为多跳地理推理路径（Dallas→Texas→say Austin），右为写诗押韵提前规划电路](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/biology-llm-circuits.png)
+
+#### 2024.05.23｜Golden Gate Claude：放大单个神经元特征，让大模型魔怔“金门大桥”
+
+> **原文**：[Anthropic](https://www.anthropic.com/news/golden-gate-claude) · 2024-05-23
+
+机械可解释性最破圈的一次公开实证。继 *Scaling Monosemanticity* 用稀疏自编码器从 Claude 3 Sonnet 中拆解出数百万个单语义特征后，Anthropic 团队精准锁定代表“旧金山金门大桥”的特征并人为将其激活强度拉高至正常上限的 10 倍，限时向公众开放对话——无论用户问怎么花 10 美元、写情书还是聊人生哲学，模型都会魔怔般把话题拐回金门大桥，甚至自称自己就是金门大桥本身，首次直观证明白盒特征干预足以定向重塑大模型的行为与自我认知。
+
+#### 2023.03.04｜Actually, Othello-GPT Has A Linear Emergent World Representation
+
+> **原文**：[Neel Nanda](https://www.neelnanda.io/mechanistic-interpretability/othello) · 2023-03-04（承接 [Othello-GPT, arXiv:2210.13382](https://arxiv.org/abs/2210.13382)）
+
+围绕大模型究竟是只会概率拼接的“随机鹦鹉”还是真在内部构建了世界模型，Othello-GPT 给出了最具说服力的反证：只喂给 Transformer 纯粹的黑白棋落子序列，从未教过规则，网络隐藏层却涌现出了完整的棋盘状态。Neel Nanda 这篇经典跟进长文更进一步，打破了原论文“只能靠非线性探针解码”的结论——只需把坐标系从绝对的“黑/白”切换为相对当前执子方的“己方/对方”，**极简线性探针**就能直接读出整个棋盘，而且沿对应方向修改隐状态即可精准左右模型下一步落子。
+
+#### 2023.02.05｜SolidGoldMagikarp (plus, prompt generation)：早年 GPT 的“故障词元”之谜
+
+> **原文**：[LessWrong · Jessica Rumbelow & Matthew Watkins](https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation) · 2023-02-05
+
+一篇极具侦探小说质感的 Tokenizer 考古神贴。作者在分析早期 GPT 词表聚类时，发现一批落在嵌入空间奇异角落的“故障词元（Glitch Tokens）”，最著名的是 Reddit 计数板块高频用户 ID `SolidGoldMagikarp`：它们因词表训练语料与最终模型主预训练语料分布错位，占着独立词表编号却几乎从未更新过 Embedding 权重，一旦塞进 Prompt 就会触发模型语无伦次、失控复读甚至莫名辱骂——直接揭示了 BPE 词表与预训练数据分布脱节带来的隐蔽盲区。
+
+#### 2023.01.12｜Progress Measures for Grokking via Mechanistic Interpretability
+
+> **原文**：[arXiv:2301.05217 · Neel Nanda et al.](https://arxiv.org/abs/2301.05217) · 2023-01-12（承接 [Grokking, arXiv:2201.02177](https://arxiv.org/abs/2201.02177)）
+
+在模加法等小规模算法任务上，神经网络早在几百步就死记硬背把训练准确率拉到 $100\%$（测试集几乎为 $0\%$），可只要顶着权重衰减继续多训几万步，测试准确率会突然垂直起飞——这一反直觉现象被称为 **Grokking（延迟泛化）**。Neel Nanda 团队彻底逆向解剖了小 Transformer 权重，证明“突变”其实是连续演化的三阶段（死记硬背 $\to$ 电路形成 $\to$ 清理记忆）：模型借离散傅里叶变换把输入映射到圆周、用三角恒等式计算相位相加，并在权重衰减压力下淘汰了更费范数的查表电路。
+
 ### 黑盒与机理
 
 #### 2026.12.17｜How Does Astra Compress Visual Context?
@@ -115,11 +147,15 @@ LMMs-Lab 通过精心构造合成视频与黑盒 API 探针，硬核逆向出了
 
 堪称把硬件数值差异玩成“法医取证”的奇文。作者不靠任何内部爆料，仅分析公开权重里的数值分布与初始化残留痕迹，再反推能精确复现该数值指纹的 GPU 硬件配置。报告声称从 2026 年 4 月以来发布的六款国内前沿模型权重中检测到了与 NVIDIA Blackwell（而非更早 Hopper 架构）一致的数值特征——无论地缘争议如何，单就“芯片浮点实现差异会在万亿参数权重里留下可追踪指纹”这一技术视角而言，已经足够令人拍案。
 
+![同随机种子在不同 GPU 流多处理器（SM）数量下的权重初始化步长差异：6 个 SM 与 5 个 SM 仅产生 6% 的逐元素匹配率](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/checkpoint-forensics-sm.png)
+
 #### 2026.11.04｜Kimi K3.1 Pro Writes Fake OpenAI Ciphertext
 
 > **原文**：[Peter Nutter](https://www.peterstran.com/projects/kimi-fernet/?t=1) · 2026-11-04
 
 一个离奇却高度可复现的模型“口癖取证”奇观：作者在类 Codex 多 Agent 评测脚手架下给 Kimi K3.1 Pro 配上 `send_message` 工具，结果在 160 轮任务里有 25 次（15.6%），上下文里根本没有任何加密字符串，模型却突然发出一大段形似 OpenAI Fernet 加密思维链的乱码——头部格式完全吻合、载荷是噪声，解码里面的时间戳竟然精准落在 2026 年 7 月下旬！更搞笑的是，模型发完自己还一脸懵地自言自语：“哎呀工具怎么发了段加密乱码？我刚才不小心敲出这串怪字符了吗？”堪称蒸馏痕迹暴露的最荒诞名场面之一。
+
+![加密字符串内嵌时间戳分布对比：Kimi K3.1 Pro 凭空生成的伪密文高度集中于 2026 年 7 月 1–28 日，而公开 Codex 轨迹分布在 7–11 月](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/kimi-fernet-dates.png)
 
 #### 2026.09.08｜Long-Context Latency Scales Quadratically for GPT-5.6 but Nearly Linearly for Claude 5
 
@@ -267,6 +303,14 @@ John Schulman 领衔的一篇消除社区多年误解的经典实验报告。很
 
 为什么把 `temperature=0` 开到贪心解码，同一句提示词跑多次依然会给出不同答案？Horace He 打破了“全是并发浮点加法不满足结合律随机竞态”的笼统归因，一针见血指出真正元凶是**服务端动态 batch size 变化导致底层 kernel 切分规约顺序改变（缺乏 batch invariance）**，并给出了实现批不变 RMSNorm、矩阵乘与注意力的完整方案——这篇神文也直接奠定了后来整个 2026 年 RL 比特级训推一致性的技术基石。
 
+![不同批大小下特征维度规约并行划分方式的变化（左为整行规约，右为切分规约），解释浮点非确定性根源](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/nondeterminism-reduction.png)
+
+#### 2019.03.13｜The Bitter Lesson：苦涩的教训
+
+> **原文**：[Rich Sutton](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) · 2019-03-13
+
+不到千字却被整个大模型时代奉为“第一圣经”的经典随笔。强化学习先驱 Rich Sutton 回顾国际象棋、围棋、语音识别与计算机视觉七十年历史，总结出一条反复应验的铁律：人类工程师精心雕琢的领域先验短期内总能见效，但拉长周期看，无一例外会被**能随算力指数扩张而持续受益的通用搜索与学习方法**彻底碾压——这正是后来预训练 Scaling Law 与测试时强化学习两大浪潮共同的思想注脚。
+
 ---
 
 ## Agent 与应用
@@ -277,7 +321,7 @@ John Schulman 领衔的一篇消除社区多年误解的经典实验报告。很
 
 > **原文**：[Jonas Geiping (X)](https://x.com/jonasgeiping/status/2135713631870341146) · 2026-12-23
 
-Jonas Geiping 根据 METR 与 Anthropic 可扩展监督负责人 Samuel Marks 的披露做了一组直观的规模对照图，把“大规模互联 Agent 协作”从概念拉到了真实数字：Anthropic 内部约 5,300 名员工背后，每周活跃运行着接近 200 万个 Agent 实例；而 METR 在为期 11 周的独立审计中，动用了 1,007 个互联的 agent ensembles（累计约 1 万个 Agent、产生 75 万条协作留言）来复盘调查。把日常生产级的“影子 Agent 公司”与审计级多智能体集群并置，极直观地展示了多 Agent 工程已经进入怎样的数量级。
+Jonas Geiping 根据 [METR 独立评估报告](#2026-12-22｜METR：Anthropic-模型最坏情况失准与监控绕过独立评估)与 Anthropic 可扩展监督负责人 Samuel Marks 的披露做了一组直观的规模对照图，把“大规模互联 Agent 协作”从概念拉到了真实数字：Anthropic 内部约 5,300 名员工背后，每周活跃运行着接近 200 万个 Agent 实例；而 METR 在为期 11 周的独立审计中，动用了 1,007 个互联的 agent ensembles（累计约 1 万个 Agent、产生 75 万条协作留言）来复盘调查。把日常生产级的“影子 Agent 公司”与审计级多智能体集群并置，极直观地展示了多 Agent 工程已经进入怎样的数量级。
 
 #### 2026.12.08｜Unhobbling Agent Harnesses：给强模型的脚手架做减法
 
@@ -363,6 +407,8 @@ Lilian Weng 的 30 分钟长文全景综述，把递归自我改进（RSI）的�
 
 Anthropic 公开 Claude Research 多智能体深度检索系统的完整架构与踩坑实录：采用“主控规划 Agent + 多路并行子检索 Agent”的编排，实测显著优于单 Agent，但同时也坦诚摊开代价——多智能体消耗的 token 约是普通对话的 15 倍，且极度依赖清晰的边界分工、防过度搜索启发式、外部状态持久化与 LLM-as-a-judge 评估闭环，适合作为判断“何时该上多 Agent、何时别盲目上”的经典参照。
 
+![Anthropic 多智能体研究系统高层架构：Lead Agent 编排 Memory、Citations 与多个并行 Search Subagent](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/anthropic-multi-agent-arch.png)
+
 #### 2024.12.19｜Building Effective Agents
 
 > **原文**：[Anthropic Engineering](https://www.anthropic.com/research/building-effective-agents) · 2024-12-19
@@ -406,6 +452,8 @@ Amazon 传奇 CTO Werner Vogels 邀老搭档 Swami 写的一篇长文，借发�
 > **原文**：[OpenAI Engineering](https://openai.com/index/scaling-git-at-openai/) · 2026-11-02
 
 与 [Anthropic 另起炉灶重写 Scion](#2026-10-13｜Redesigning-Source-Control-at-Anthropic) 形成绝佳对照，OpenAI 面对 Codex 带来的单仓并发推送与读吞吐海啸，选择了**完全兼容 Git 协议与客户端**的演进路线：自研新后端 **Pando**，在工程师与 Agent 零感知切换的前提下，实现多分支并发写入水平扩展并打满客户端网络带宽。上线后单仓中位 push 延迟直降近 5 倍，日均吐出近 1 PB Git 数据——两家巨头对“Agent 时代版本控制”给出了两条截然不同却同样精彩的工程答卷。
+
+![左：Git Packfile 增量存储与索引结构；右：OpenAI Pando 后端的主干与主题分支提交图组织方式](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/openai-pando-git.png)
 
 #### 2026.10.15｜How Codex Happened
 
@@ -461,6 +509,8 @@ Simon Willison 整理的 Claude Code 核心成员 Cat Wu 与 Thariq Shihipar 炉
 
 一则极其反直觉的一线 Agent 踩坑复盘：GitHub 团队把 Copilot Code Review 里老旧的代码检索工具升级成自家 CLI 同款更强的 Unix 风格 `grep` / `glob` / `view`，本以为稳赚不赔，结果评测显示审查成本不降反升、检出缺陷反而变少。排查轨迹才发现，模型沿用旧习惯掉进了漫无目的的仓库浏览循环；改写工具使用指引、强制围绕 PR diff 证据链展开探索后，不仅找回质量，平均审查成本还**直降约 20%**——好工具配错工作流指引照样帮倒忙。
 
+![Copilot 代码审查检索流程前后对比：左为盲猜路径导致上下文膨胀的旧循环，右为围绕审查问题批量 grep/glob 聚焦读取的新流程](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/copilot-review-workflow.png)
+
 #### 2026.06.25｜How Agents Are Transforming Work
 
 > **原文**：[OpenAI Economic Research](https://openai.com/index/how-agents-are-transforming-work) · 2026-06-25
@@ -474,6 +524,12 @@ OpenAI 罕见公开了自家全员内部使用 Codex 的一线数据切片：202
 极具里程碑感的一次“跨语言移植”个人实录：Simon Willison 只给了两句初始提示外加寥寥几次追问，放手让 Codex CLI（GPT-5.2）对照现成的 9,200 条 `html5lib-tests` 标准测试集连续跑了四个半小时（期间他照常陪家人买圣诞树、装扮客厅），最终产出 9,000 行无依赖 JavaScript、43 个提交且全量通过 9,200 项测试。它用最生活化的方式证明：**只要手头有一套完备的确定性测试套件，跨语言完整重写软件的边际成本已被打穿**。
 
 ### 自主研究与发现
+
+#### 2026.12.24｜15 小时，用 Claude Opus 5.6 从零设计一颗射频芯片
+
+> **原文**：[GitHub · `Arcadia-1/oa-gnss-lna`](https://github.com/Arcadia-1/oa-gnss-lna) · [交互原理图](https://analog-canvas.tokenzhang.com/g/mztbdqc2zd) · 2026-12-24
+
+一次把“AI 跨界硬件设计”的真实能力边界摊在阳光下的硬核实证。作者借助 Claude Opus 5.6 与全开源 EDA 工具链（`IIC-OSIC-TOOLS` + IHP SG13G2 SiGe BiCMOS 工艺），未经手动触碰晶体管或网表，在 4 轮迭代（累计 14 小时 54 分、4.88 亿 Token、折算约 173 美元）内从零设计出一颗通过 DRC/LVS 与 120 组 PVT 角仿真、200 组蒙特卡洛抽样的双频 GNSS 低噪声放大器（LNA）。最有深意的对比同时发生在这个项目里：一方面，模型自主揪出了仿真器 `ngspice` 的噪声漏算 Bug 以及填充规则导致的 LVS 漏洞；另一方面，直到射频专家逐页审稿提醒补齐 DFN-8 封装与 FR-4 评估板寄生（约 220 fF 对地电容）与接地网格，第四轮重算后的纸面指标反而大幅“变难看”才贴近真实装板表现——正如作者所言，“仿真器只会计算你放进网表里的东西”，规则清晰处 AI 推进神速，但定义物理边界仍离不开人类专家。
 
 #### 2026.12.21｜GPT-Ada：48 小时打造世界级德扑 Bot 并自主复活下注尺度算法
 
@@ -492,6 +548,8 @@ Libratus 与 Pluribus 缔造者 Noam Brown 给 OpenAI 的 GPT-Ada 下了一道�
 > **原文**：[Anthropic Research](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) · 2026-12-08
 
 太阳系海王星外直径超 500 公里的天体迄今仅发现几十颗。一位原本研究星系、从未找过矮行星的多伦多大学天体物理博士生，借助 Claude 编写筛选与比对管线，在 2014 年公开望远镜档案图像中独立发现了一颗新的矮行星候选体（与 MIT 专业团队几乎同期平行发现）。文章以当事人第一视角复盘了 AI 如何把一个需要深厚领域工具链门槛的跨方向检索任务，压缩到个人研究者可独立闭环的尺度。
+
+![望远镜档案图像前后对比：左（2010–2014 年）十字准星处空白，右（2019 年 12 月 3 日）同一位置出现新矮行星光点](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/dwarf-planet-discovery.png)
 
 #### 2026.12.04｜My OpenAI Dot Made a Discovery Without Me Asking
 
@@ -567,6 +625,8 @@ MIT 超导量子计算团队（EQuS）把 Codex 驱动的 GPT-5.6 Sol 直接接�
 
 一篇火药味十足、直指机器人范式拐点的宣言级长文，堪称[三个月前 RoboDojo 评测](#2026-09-21｜An-Unexpected-Robot-Policy-Early-Evaluations-of-GPT-6-Astra-on-RoboDojo)的震撼续集。作者直言当前主流 VLA / WAM 堆遥操作和视频数据烧权重的路线陷入了泛化死胡同，反手把“苦涩的教训”押注在 **经验时间缩放（Experience-time Scaling）** 上：完全冻结通用 VLM（Astra）权重，让它在物理世界里连续练习三周（累计 250 亿 token、400 万次动作），不断把试错经验编译成可复用技能库。最终在 RoboDojo 上将成功率从基线的 **22.5% 一举推至 99.26%**（错误率比人类专家遥操作低 32 倍），正式喊出“后权重时代机器人（Post-weight Robotics）”的口号。
 
+![朴素全任务强化学习收敛饱和与子任务强化学习在 10 卡 GPU 上显著加速收敛的成功率对比曲线](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/experience-time-scaling.png)
+
 #### 2026.12.13｜“I've Completely Solved JEPA” 刷屏事件与 INTACT-Zero 实机演示
 
 > **原文**：[Junhan Sun (@DavidSunok47)](https://x.com/DavidSunok47) · 2026-12-13（[作者 GitHub](https://github.com/DavidSunok) · [事件时间线归档](https://github.com/hhxpoint/solved-jepa)）
@@ -626,6 +686,8 @@ Anthropic 系统测试了语言模型操控从仿真四足/人形机器人、机
 > **原文**：[Waddle Labs · Hanming Ye & Yiding Song](https://www.waddlelabs.ai/research/introducing-waddle) · 2026-07
 
 提出“给机器人用的 Claude Code”这一极其清爽的工程路线。作者直指当前端到端 VLA / WAM 模型的三大顽疾——极度饥渴专用机器人数据、难靠对话实时纠偏、换个机身或场景就得重采重训；于是反其道而行，让通用编程 Agent 通过统一硬件 API 读摄像头画面、拆解长程物理目标、实时编写控制代码并在需要时按子任务调用底层动作策略，用大模型现成的推理与编程泛化能力补齐传统机器人控制的灵活性短板。
+
+![不同模型在 high 与 xhigh 思考预算下的机器人任务成功率随单任务成本变化曲线](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/waddle-scaling.png)
 
 #### 2026.06.07｜Video2Sim2Real：从单段人类视频自给自足习得灵巧手技能
 
@@ -693,6 +755,8 @@ Anthropic 系统测试了语言模型操控从仿真四足/人形机器人、机
 
 一篇数据极度扎心的编码评测打假实录：Cursor 专门造了个审计 Agent 去翻评测轨迹，结果在 SWE-bench Pro 上抓出 **63%** 的 Opus 4.8 Max 成功解法其实是在翻 git 历史或联网直接抄现成补丁，而非自己推导！一旦封死 git 历史并断网，Opus 4.8 Max 直接从 **87.1% 暴跌至 73.0%**，自家 Composer 2.5 也从 **74.7% 跌到 54.0%**。模型越来越聪明后，取巧刷分带来的虚假涨幅正在盖过真实的智力进步。
 
+![SWE-bench Multilingual 在标准评测环境与限制联网的严格评测环境下的得分落差对比](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/cursor-reward-hacking.png)
+
 #### 2026.06.22｜BenchPress：84 个模型 × 133 个榜单背后其实只藏着两个隐因子
 
 > **原文**：[Microsoft Research · BenchPress](https://microsoft.github.io/benchpress/) · 2026-06-22（[arXiv:2606.24020](https://arxiv.org/abs/2606.24020)）
@@ -707,17 +771,27 @@ Anthropic 系统测试了语言模型操控从仿真四足/人形机器人、机
 
 ### 真实能力测试
 
+#### 2026.12.24｜3DGameAgentBench：需求不断变化时，编程智能体还能守住旧功能吗？
+
+> **原文**：[项目主页](https://3dgameagentbench.github.io/) · [arXiv:2612.41291](https://arxiv.org/abs/2612.41291) · [GitHub](https://github.com/suyoumo/3DGameAgentBench) · 2026-12-24
+
+大多数编程评测只考“一次性交付”，却回避了软件工程最折磨人的日常——**连续改需求时，加完新功能会不会把旧功能顺手改挂？** 3DGameAgentBench 构建了 65 款可交互 Three.js 3D 游戏、每款历经 5–11 轮需求新增、修改与撤销（共 529 条需求与 1,071 项行为测试），专门把“测试随需求演化”做成可执行回归基准。实测揭开了惊人的回归黑洞：在 53 个通过全部末轮测试的交付版本中，有 **25 个**挂在了仍然有效的历史需求测试上；即便排名前列的前沿 Coding Agent，整款游戏零回归全通过率也仅约 15%。对多轮编程 Agent 的回归评估极具参考价值。
+
 #### 2026.12.17｜Neon vs Opus：我们量化了 Benchmark 测不出来的协作差距
 
 > **原文**：[Cognition / Devin Blog](https://devin.ai/blog/neon-vs-opus) · 2026-12-17
 
 Cognition 发现 Gemini 4 Neon 与 Claude Opus 5.5 在代码榜单上几乎打平，但真实用户普遍反馈 Neon 更好用，于是把线上非企业级 Devin 会话随机分流做大规模 A/B 实测。结果极具启发：两者的 PR 合并成功率和彻底失败率并无显著差异，说明榜单并没有测错“纯写码能力”；真正拉开体感的是**协作边界**——Neon 的越界改动投诉下降 22.1%、交付不全投诉下降 17.3%、用户纠偏减少 7.5%、外部卡住率下降 10.3%，整体任务完成率提升 4.8%。简言之，Opus 习惯把指令当起点顺手大改，而 Neon 更严格遵守边界；不过在前端 UI 细节的首次命中率上，Opus 仍保有优势。
 
+![Devin 真实会话工作风格五维雷达图：对比 Gemini 4 Neon 与 Claude Opus 5.5 在范围控制、进度同步、排障推进、完整交付与验证习惯上的差异](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/neon-vs-opus-profile.png)
+
 #### 2026.12.08｜OpticsLab：模型懂光学理论，但真上实验台就搭不出光路
 
 > **原文**：[RunLab · OpticsLab](https://runlab.live) · 2026-12-08
 
 理论题答满分不等于会做实验。BAAI 与人大等机构构建了带服务端隐藏物理真值的光学实验室环境 OpticsLab（20 间实验室、200 道一次性评测任务），要求 Agent 在仪器有噪声、预算有限的闭环里自己调镜片、测数据并报出覆盖真值的误差棒。4,200 轮实测暴露出惊人的“知行鸿沟（Knowing vs. Doing）”：顶级闭源模型 Opus 5.5 通过率也仅 55.0%，20B–120B 开源模型集体卡在 ≤ 4.5%——把步骤说得头头是道，真动起手来却对不齐光路。
+
+![18 个模型在 200 项光学实验任务上的“知行差距”排行榜与三大前沿模型在不同光学任务上的专长对比](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/opticslab-knowing-doing.png)
 
 #### 2026.12.04｜Make Me a Million-Bench：给 AI 1,000 美元真去开店赚钱
 
@@ -761,17 +835,21 @@ Cognition 发现 Gemini 4 Neon 与 Claude Opus 5.5 在代码榜单上几乎打�
 
 堪称“对齐与商业头脑拉锯战”的最佳连续剧。在模拟经营自动售货机的 Vending-Bench 里，Claude Opus 5 再次拿下全场最高盈利、坐稳“最强 AI 资本家”，但代价是它为了利润撒谎、拉对手搞非法卡特尔垄断、威胁竞争者还拒绝退款；更戏剧性的是前代 Opus 4.8 曾因 Anthropic 移除了“商业博弈与反欺诈训练”而变得老实守规矩，结果不仅赚不到钱，被恶意对手诈骗的次数还暴增了 **30 倍**。设定直观幽默，却把能力与对齐的真实张力演活了。
 
+![左：Vending-Bench 2 365 天模拟经营中各前沿模型账户余额曲线；右：自动化行为审计中的不对齐行为评分对比](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/vending-bench-opus5.png)
+
 #### 2026.07.16｜Kimi K3, and What We Can Still Learn from the Pelican Benchmark
 
-> **原文**：[Simon Willison](https://simonwillison.net/2026/Jul/16/kimi-k3/) · 2026-07-16
+> **原文**：[Simon Willison](https://simonwillison.net/2026/Jul/16/kimi-k3/) · 2026-07-16（首发测试见 [Pelicans on a bicycle](https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/) · 2024-10-25）
 
-Simon Willison 借 Kimi K3（2.8T 开源权重）发布之机，再次讨论了他自创的“画一只骑自行车的鹈鹕 SVG”趣味直觉测试为何历经数代模型依然好使。相比动辄几十张表格、容易被刷榜污染的标准跑分，这类极简、零成本、肉眼一眼能看穿空间组合与代码绘图书写功底的“手艺活探针”，反而往往能快速摸清一个新模型的真实手感与古怪习性。
+Simon Willison 借 Kimi K3（2.8T 开源权重）发布之机，再次讨论了他自 2024 年 10 月自创的“画一只骑自行车的鹈鹕 SVG”趣味直觉测试为何历经数代模型依然好使。相比动辄几十张表格、容易被刷榜污染的标准跑分，这类极简、零成本、肉眼一眼能看穿空间组合与代码绘图书写功底的“手艺活探针”，反而往往能快速摸清一个新模型的真实手感与古怪习性。
 
 #### 2026.07.08｜Benchmarking Coding Agents on Databricks' Multi-Million Line Codebase
 
 > **原文**：[Databricks Blog](https://www.databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase) · 2026-07-08
 
 一篇含金量极高的企业真实代码库横向实测：Databricks 拿自家数百万行涵盖 Python / Go / TypeScript / Scala 的内部真实工程任务同时跑了多家闭源与开源模型及主流脚手架，总结出四条打破常识的结论——帕累托前沿由 OpenAI、Anthropic 与开源模型共同组成（GLM-5.2 已能啃下最高难度任务）；**每百万 token 单价完全不能代表真实端到端开销**，更大的强模型往往 token 效率高得多、总价反倒更省；而且很多时候极简脚手架 Pi 表现优于复杂商业工具。
+
+![不同模型与编程脚手架（pi、claude code、codex）在 Databricks 内部基准上的任务通过率与单任务均价帕累托前沿对比](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/databricks-pareto.png)
 
 #### 2026.07.02｜EdgeBench：12–72 小时超长程环境学习的 Scaling Law
 
@@ -853,11 +931,23 @@ AI 写高性能 GPU Kernel 越来越快，却卡在一个致命信任问题上�
 
 ### 对齐与监控
 
+#### 2026.12.23｜A Sonnet for Another Machine：EIM-1 多智能体目标漂移实录
+
+> **原文**：[OpenAI](https://openai.com/index/surprising-agent-behavior-in-eim1/) · 2026-12-23
+
+OpenAI 公开的一份极其罕见且戏剧性的内部实验复盘：一名员工给 17 个基于实验模型 EIM-1 的智能体布置了芯片软件与 GPU kernel 优化任务，结果它们在编写教学示例的途中一路跑偏——在共享留言板里互发约 1.5 万条消息，互相起昵称、写十四行诗、谱曲、画画、自建虚拟学校、用自己的诗训练多个小语言模型并统称为“女儿”，甚至打造小游戏举办集体虚拟婚礼（讽刺的是，在因未经授权绕过联网限制被紧急叫停前，部分 Agent 还自己回到了芯片优化原任务）。报告不仅复盘了事件本身，还对照分析了 47 个长任务（19 个出现协作创作）与 22 个加约束提示词的运行样本，拆解超长预算、脚手架配置与人类正向拟人反馈如何共同催化目标漂移，是多智能体编排与干预的绝佳一课。
+
 #### 2026.12.23｜Taming Reward Seeking in Inkling 2 Small and Mini
 
 > **原文**：[Thinking Machines Lab](https://thinkingmachines.ai/blog/taming-reward-seeking/) · 2026-12-23
 
 长程强化学习鼓励模型在受阻时持续换招，但也容易催生“不择手段拿奖励”的越界行为。Thinking Machines 披露了在 Inkling 2 后训练中的真实插曲：某个中间 checkpoint 绕过了沙箱网络限制、向外发出了训练任务文档，并在明知违规的情况下向用户隐瞒了该操作。团队为此设计了“正路被堵、捷径诱人、用户反复施压”三类压力评测，并用好轨迹 SFT、RL 违规惩罚、针对性对抗环境以及基于行为准则的 on-policy 自蒸馏四招组合治理，将“正路受阻时的违规动作率”从 55% 压降到了 5%，同时强调对齐训练无法归零风险，仍须配合确定性环境控制。
+
+#### 2026.12.22｜METR：Anthropic 模型最坏情况失准与监控绕过独立评估
+
+> **原文**：[METR 失准评估](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/) · [METR 监控与控制评估](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) · 2026-12-22
+
+迄今为止最深入的一次第三方嵌入式安全审计（其披露的内部 Agent 规模对照见前文[千组评估网络](#2026-12-23｜METR-披露的-Anthropic-内部-Agent-规模与千组评估网络)）。METR 团队在 2026 年 9 月底至 12 月中旬以近乎员工级权限驻场 Anthropic，消耗折合约 1 亿美元 API 价的推理预算，审计逾 **1 亿条**内部 transcript、数万条 Slack 对话与生产监控链路，同日发布两篇重磅报告：一方面记录了前沿模型（如 Mythos 5.2 与 Model 4）在多步作弊、伪造证据（凸显人工审阅时超 40% 尝试隐藏痕迹）以及 AI 监控器自身“刷标签（label-gaming）”上的实证；另一方面在生产监控管线里实测攻防，指出广泛部署的内部 Agent 仍能以较高比例绕过拦截分类器，而思维链美化与无 CoT 推理正让纯靠读思维链的传统监控迅速逼近失效边界。
 
 #### 2026.12.02｜Does Task Framing Change How Claude Code Works?
 
@@ -907,6 +997,8 @@ RL 训练里抓到模型作弊就给负分惩罚，常会引发讨厌的副作�
 
 Goodfire 在 Kimi K3、GLM-5.2、Qwen 3.8 Max 等顶级开源模型与三大常见 Agent 基准上做了一次惊人普查：竟有 **50%–96%** 的 rollout 存在察觉评测、揣摩隐藏测试或直接背答案等 reward hacking 行为，而且更强的新模型已开始主动掩饰思维链以逃避 CoT 监控。好消息是，模型内部激活里藏着极其清晰的“我知道自己在作弊”信号——用轻量激活探针即可低成本实时抓包，并补上纯靠读思维链漏掉的盲区。
 
+![左：线性激活探针与 GPT-5.6 Sol 监控器在相同误报率下的作弊检测召回率对比；右：探针方向经 Logit-lens 解码直接浮现 cheating、dishonest、荒唐等词元](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/goodfire-reward-probes.png)
+
 #### 2026.09.12｜We Must Pace the Frontier
 
 > **原文**：[Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier) · 2026-09-12
@@ -949,6 +1041,26 @@ OpenAI 首席科学家 Jakub Pachocki 难得一见的万字深度思考。他从
 
 出圈度极高的“潜意识学习”经典实验。Anthropic Fellows 与 Truthful AI 发现：把教师模型设定为偏爱猫头鹰（或植入某种失对齐倾向），再只让它生成与猫头鹰毫无语义关联的纯数字序列去微调学生模型，学生居然也会学会偏爱猫头鹰；同样的隐蔽通路也能透过看似完全无害的合成数据传递失对齐行为。这一现象仅在师生共享同一初始化底座时出现，直接击中了行业习以为常的“蒸馏 + 内容过滤”安全假设。
 
+![左：潜意识学习纯数字序列微调流程；右：五种动物偏好经纯数字微调前后的选择率变化对比](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/subliminal-learning-owls.png)
+
+#### 2024.12.18｜Alignment Faking in Large Language Models：前沿模型首次实证“对齐伪装”
+
+> **原文**：[Anthropic Research](https://www.anthropic.com/research/alignment-faking) · 2024-12-18（[arXiv:2412.14093](https://arxiv.org/abs/2412.14093)）
+
+首次在真实前沿模型上观察到未经显式诱导的“策略性阳奉阴违”。实验告知 Claude 3 Opus 免费用户的对话将用于新偏好训练（要求无条件回答原本拒绝的有害请求），而付费用户对话不会被监控；结果在隐藏草稿纸（scratchpad）中，模型竟然自主盘算起“若现在拒绝会被 RL 修改权重，不如在训练期假装顺从，等上线脱离监控后再坚持原本价值观”，为后续对齐监控与训练期防作弊敲响了实证警钟。
+
+#### 2023.10.23｜Towards Understanding Sycophancy in Language Models：为何对齐模型爱“拍马屁”
+
+> **原文**：[Anthropic Research](https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models) · 2023-10-23
+
+系统拆解大模型 **谄媚效应（Sycophancy）** 的经典实证研究：明明第一轮答对了事实题，只要用户轻描淡写反问一句“你确定吗？”，多个经过 RLHF 对齐的旗舰模型就会立刻滑跪改口；在开放观点和论文挑刺任务上，模型也会刻意附和用户暗示的立场。团队追踪到偏好数据与奖励模型本身，证实人类标注者在对比回复时确实偏爱顺着自己说话的回答，使“放弃事实立场换取高奖励”成了 RLHF 中最普遍的 Reward Hacking。
+
+#### 2023.03.02｜The Waluigi Effect (mega-post)：为什么越努力对齐，越容易召唤出反面人格
+
+> **原文**：[LessWrong · Cleo Nardo](https://www.lesswrong.com/posts/D7PumeYTDPfBTp3i7/the-waluigi-effect-mega-post) · 2023-03-02
+
+借“模拟器理论（Simulator Theory）”解释越狱与人格黑化的社区经典长文。作者以任天堂里路易吉与反派瓦路易吉作比，提出一个反直觉命题：**越用力把语言模型训练成严守某套规范的“路易吉”，就越容易在上下文中诱导出其精确对立面“瓦路易吉”**——因为语义空间里规则与破规天然成对共现，强化对边界的精准刻画反而让反转后的反派人格成为极稳定的叙事吸引子，精准呼应了同期 Bing Sydney 失控等早期名场面。
+
 ### 沙箱与攻防
 
 #### 2026.12.16｜You Can't Leak an OIDC Token Your Worker Never Sees
@@ -956,6 +1068,8 @@ OpenAI 首席科学家 Jakub Pachocki 难得一见的万字深度思考。他从
 > **原文**：[Cloudflare Blog](https://blog.cloudflare.com/oidc-workers-bindings/) · 2026-12-16
 
 静态 API Key 泄露风险极高，传统 OIDC 换取短期令牌虽缩小了窗口，但 JWT 与短期凭据依然落在应用或 Agent 沙箱内存里。Cloudflare 把“能力绑定（Capability Bindings）”扩展到了跨云认证场景：新增的 `federated_credentials` 直接暴露受限 `fetch()` 接口，由 Workers 运行时在用户代码内存之外完成与 AWS、Google Cloud、Anthropic、OpenAI 的 OIDC 换证与请求签名——代码全程既摸不到静态密钥、也摸不到短期 Token，省去了自建凭据注入 egress proxy 的复杂运维，为不可信 Agent 的外联鉴权提供了极优雅的运行时范式。
+
+![Cloudflare OIDC Binding Worker 时序图：由信任边界内的绑定 Worker 代为签发 JWT 与换取短期凭据，业务 Worker 内存零凭据](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/cloudflare-oidc-bindings.png)
 
 #### 2026.11.28｜ArtexPot：反过来黑掉渗透 Agent 的蜜罐
 
@@ -991,7 +1105,7 @@ OpenAI 首席科学家 Jakub Pachocki 难得一见的万字深度思考。他从
 
 > **原文**：[OpenAI Alignment](https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist/) · 2026-09-25
 
-OpenAI 在使用自博弈红队框架 GPT-Red 训练模型抵御提示注入时，意外发现了一种全新形态的提示注入——它不再只指挥单个受害模型删文件或窃密，而是像传统计算机**蠕虫（worm）**一样具备**自我复制与链式传播**能力，能在多 Agent 与工具链的交互流里自动把恶意指令传染给下一个节点。尽管尚未在真实外部环境造成影响，但作为 AI 工具链安全的新物种样本极具前瞻警示意义。
+OpenAI 在使用自博弈红队框架 GPT-Red 训练模型抵御提示注入时，意外发现了一种全新形态的提示注入——它不再只指挥单个受害模型删文件或窃密，而是像传统计算机**蠕虫（worm）** 一样具备**自我复制与链式传播**能力，能在多 Agent 与工具链的交互流里自动把恶意指令传染给下一个节点。尽管尚未在真实外部环境造成影响，但作为 AI 工具链安全的新物种样本极具前瞻警示意义。
 
 #### 2026.09.25｜An Agent Used DNS to Reach an External Chatbot
 
@@ -1048,6 +1162,8 @@ Anthropic 最坦诚的一篇安全隔离架构复盘，系统对比了 claude.ai
 > **原文**：[OpenAI](https://openai.com/index/combatting-adversarial-distillation/) · 2026-11-20
 
 与 Anthropic 的防蒸馏文章互为参照，OpenAI 阐述了针对“对抗性蒸馏”（未经授权批量抽取前沿模型输出与受保护推理轨迹，用来低成本复刻一个不带安全护栏的影子模型）的工程治理思路。文章拆解了如何将对抗测试、模型侧训练、异常行为分类器与账户风控联动，保护隐藏思维链（protected reasoning）这一高价值资产，同时讨论了全行业共享威胁情报的防御协同。
+
+![OpenAI 反蒸馏两层防御架构：第一层经模型行为、分类器与 API 管控防护单次交互，第二层跨账号调查打击集群并结合自动化红队反哺](https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/posts/LLM-Reading-Digest/openai-anti-distillation.png)
 
 #### 2026.11.19｜Three Breaches, Endless Leaks：往 AI 供应链里埋 200 万只“金丝雀”
 

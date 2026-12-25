@@ -2,7 +2,7 @@
 categories: Dev
 date: 2019-06-28 14:38:48
 description: 记录了我在 2019.3-2019.6 在浙江大学上的《数据库系统》这门课的知识点。
-tags: [Course, Database]
+tags: [Course, Systems]
 title: 《数据库系统》知识整理
 updated: 2022-05-04
 ---

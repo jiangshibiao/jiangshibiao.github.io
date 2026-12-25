@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/AI-Benchmarks.
 date: 2026-11-30 10:00:00
 description: 按领域梳理主流大模型评测的任务设计、评分口径、开放范围、维护状态与第三方独立审计线索。
 series: 前沿 AI 与大模型
-tags: [Review, LLM]
+tags: [Review, LLM, Benchmark]
 title: 大模型 Benchmark 图鉴
 updated: 2026-12-17
 ---

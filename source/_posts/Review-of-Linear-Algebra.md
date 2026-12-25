@@ -3,7 +3,7 @@ categories: Math
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Review-of-Linear-Algebra.jpg
 date: 2020-09-29 15:40:45
 description: 记录了我对线性代数的系统性学习。
-tags: [Digest, Linear Algebra]
+tags: [Digest, PureMath]
 title: 线性代数复习
 updated: 2021-09-02
 ---

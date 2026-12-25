@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Selected-Probl
 date: 2026-12-16 15:50:00
 description: 2017–2019 大学 ICPC 阶段的训练与解题笔记归档。
 series: OI / ICPC 竞赛笔记
-tags: [Collection, OI/ICPC, Competition]
+tags: [Collection, OI/ICPC, Contest]
 title: 大学 ICPC 刷题归档
 updated: 2026-12-16
 ---

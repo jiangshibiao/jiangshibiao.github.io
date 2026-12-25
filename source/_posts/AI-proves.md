@@ -4,12 +4,49 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/AI-proves.jpg
 date: 2026-10-27 21:51:06
 description: 本文将收集主要由 AI 完成的数学和计算机科学领域的命题证明。
 series: 前沿 AI 与大模型
-tags: [Review, Math, LLM]
+tags: [Review, LLM, Formal]
 title: AI 证明时刻
-updated: 2026-12-14
+updated: 2026-12-25
 ---
 
 这篇小结按时间倒序记录 AI 参与的数学研究和形式化验证，包括背景、具体结果和社区讨论。
+
+<a id="golden-library-2026"></a>
+
+## 2026-12-23｜大规模形式化数学库
+
+> **背景**：当 AI 开始以百万行级规模批量产出 Lean 4 证明时，一个新的瓶颈浮出水面——Lean 内核只能保证“证明步骤相对于形式化陈述无误”，却无法保证形式化定义与定理陈述本身忠实还原了原文献的数学含义（若转译时悄悄弱化结论或引入退化条件，内核同样会通过）。围绕如何规模化构建可信的形式化数学底座，Anthropic 与 Google DeepMind 在 12 月走出了两条不同路线。
+
+- **Anthropic × David Jordan（量子拓扑“黄金库”）**：爱丁堡大学量子拓扑学家 David Jordan 联合 Anthropic 工程师发布[介绍文章](https://www.anthropic.com/research/tools-for-a-golden-library)与开源仓库 [`formal-math-library/quantum-topology`](https://github.com/formal-math-library/quantum-topology)，用 Claude 智能体集群产出 356,343 个 Lean 4 文件、约 7,700 万行代码，覆盖纽结与辫群、三/四维流形、量子群、张量范畴、拓扑场论与拓扑相等量子拓扑核心内容。全库收录 421 个数学地标（pinnacles）与 1,819 条已证结果（其中 380 个地标完整获证，含仓库表述下的特征零几何 Langlands 等价与协边假设；34 个含未证猜想；5 处 Lean 暴露出原文献解读冲突）。这套工程还给出了一套可迁移的多智能体质保流水线：`cataloger` 不看 Lean 定义仅依文献编写内核级测试，`author` 开证后锁定定理陈述与定义以防偷换前提，`referee` 结合语义回读与植入错误反测测试套件本身，`conductor` 按依赖链最低保真度调度推进，并辅以 `balloonist` 与 `bridger` 清理膨胀引理和重复定义。
+- **Google DeepMind（Formal Papers）**：12 月初在 GitHub 悄然开源 [`google-deepmind/formal-papers`](https://github.com/google-deepmind/formal-papers)（Apache 2.0，共 43 个仓库），由 Gemini 4 在无人类审稿介入下将 27,939 篇数学与计算机科学论文批量译为无 `sorry` 的 Lean 4 代码，依托共享基础库 `PaperLib` 与可随上游补齐而自动消解的 `@[megatheorem]` 私有公理占位。DeepMind 在 README 中明确提醒“Expect Mistakes”：尽管全部证明均通过 Lean 内核，但约 4%（1,109 篇）被标为“Refuted Key Results”的条目大多源于 AI 转译陈述时的偏差或旧版预印本差异，而非原论文出错——恰好从另一侧印证了陈述保真度审计的必要性。
+
+<a id="bsd-rank-2026"></a>
+
+## 2026-12-19｜BSD 秩猜想与 Tate–Shafarevich 群有限性
+
+> **背景**：给定一条定义在有理数域 $\mathbb Q$ 上的椭圆曲线 $E$（形如 $y^2=x^3+ax+b$），它的全体有理点构成有限生成阿贝尔群 $E(\mathbb Q)\cong \mathbb Z^r \oplus E(\mathbb Q)_{\mathrm{tors}}$，其中非负整数 $r$ 称为代数秩，刻画独立无穷阶有理点的维数；另一方面，统计曲线在各素数模下的点数可拼出其复解析 $L$ 函数 $L(E,s)$。**Birch and Swinnerton-Dyer（BSD）猜想**是 Clay 七大千禧年大奖难题之一，断言 $E(\mathbb Q)$ 的秩恰好等于 $L(E,s)$ 在中心点 $s=1$ 处的零点阶数（弱 BSD），并给出首项泰勒系数的精确公式（强 BSD，其中牵涉衡量局部-整体原则失效程度的 Tate–Shafarevich 群 $\mathrm{Ш}$）。此前，人类仅对解析秩 $\le 1$ 确立了弱 BSD 与 $\mathrm{Ш}$ 群有限性。
+
+12 月 19 日，OpenAI 在 [`openai/math`](https://github.com/openai/math/blob/main/history.md) 公布第 386 组四篇论文与配套 Lean 4 形式化（范围说明见 [`lean/docs/386.md`](https://github.com/openai/math/blob/main/lean/docs/386.md)）：
+
+- **$\mathbb Q$ 上椭圆曲线的弱 BSD（秩猜想）**（[*On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$*](https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf)）：对 $\mathbb Q$ 上任意椭圆曲线 $E$，证明 $L(E,s)$ 存在亚纯延拓，且其在 $s=1$ 处的零点阶数等于 Mordell–Weil 秩 $\operatorname{rank}E(\mathbb Q)$。该工作解决的是 BSD 的秩部分，一般情形下的首项精确系数公式仍未确定（低 Selmer 余秩 $0,1$ 情形的完整公式见 10 月 7 日早期手稿）。
+- **Tate–Shafarevich 群有限性**（[*Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf)）：证明任意数域上任意阿贝尔簇的 Tate–Shafarevich 群均为有限群，且对每个素数 $p$，$p$-主 Selmer 余秩等于 Mordell–Weil 秩。
+- **椭圆曲线及其对称幂的黎曼猜想**（[*The Riemann hypothesis for elliptic curves over $\mathbb Q$ and their symmetric powers*](https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf)）：对 $\mathbb Q$ 上每条椭圆曲线，其完备 $L$ 函数的非平凡零点均位于临界线 $\operatorname{Re}(s)=1$（Lean 已形式化椭圆曲线本体作为秩证明的组成部分，高阶对称幂推广尚未纳入形式化）。
+- **正特征除子 Tate 猜想与函数域完整 BSD**（[*The Tate conjecture for divisors in positive characteristic*](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf)）：证明有限域上至多二维光滑射影概形的除子 Tate 猜想，并据此推出全局函数域上任意阿贝尔簇的完整 BSD 公式（含首项系数）与 Tate–Shafarevich 群有限性（含特征 $p$ 的 $p$-主部分）。
+
+12 月 20 日，MIT 数学家 Andrew Sutherland 在 [`math.mit.edu/~drew/openai-bsd/`](https://math.mit.edu/~drew/openai-bsd/) 公布了全套 19,775 个模块的独立导出与无网络沙箱重放结果：覆盖官方五项 challenge 及其从 BSD 证明中单独提取的椭圆曲线黎曼猜想共六项目标，48/48 项检查全部通过（`comparator`、双 `--compare` 及四套独立内核，仅依赖三条标准公理）。
+
+<a id="beal-2026"></a>
+
+## 2026-12-14｜Beal 猜想与费马大定理新证明
+
+> **背景**：1993 年银行家 Andrew Beal 提出并悬赏百万美元求解的 **Beal 猜想**断言：若正整数 $x,y,z$ 与指数 $i,j,k\ge 3$ 满足 $x^i+y^j=z^k$，则 $x,y,z$ 必共享一个公共素因子。取 $i=j=k=n\ge 3$ 并约去公因子后，它直接退化为费马大定理（$x^n+y^n=z^n$ 无正整数解）。同期关注的 Erdős–Mollin–Walsh 猜想则断言不存在三个连续的“强大数”（每个素因子幂次均 $\ge 2$ 的正整数）。
+
+12 月 14 日，OpenAI 在 [`openai/math`](https://github.com/openai/math/blob/main/history.md) 公布第 385 组四篇论文与配套 Lean 4 形式化（范围说明见 [`lean/docs/385.md`](https://github.com/openai/math/blob/main/lean/docs/385.md)），进一步扩展[算术张量几何](#transcendence-2026)工具：
+
+- 证明 Beal 猜想（[*Beal’s conjecture and primes of order three*](https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf)），并由此一步推出费马大定理的新证明（独立于 Andrew Wiles 的椭圆曲线模性路线）；
+- 解决 Erdős–Mollin–Walsh 猜想（[*The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions*](https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf)），并给出正 Nagell–Ljunggren 方程与有理数域带符号 Catalan 方程等丢番图应用；另附两篇算术张量几何与谱高度不等式基础手稿。
+
+配套 Lean 4 形式化覆盖 Beal 猜想与费马大定理（共 925 个模块、约 17.6 万行；官方范围文档说明，Lean 中的 Beal 证明走的是依赖大有限计算的路线，与第一篇预印本略有不同，其余三篇主结果尚未形式化）。12 月 15 日，Andrew Sutherland 在 [`math.mit.edu/~drew/beal/`](https://math.mit.edu/~drew/beal/) 于 192 核无网络隔离环境完成编译与全套内核检查，两项 challenge 均仅依赖标准公理全部通过（12 月 21 日 Sutherland 还以此发起了社区精简竞赛 [FLT Speedrun](https://andrewvsutherland2.github.io/FLTspeedrun/)）。
 
 <a id="transcendence-2026"></a>
 
@@ -38,9 +75,17 @@ updated: 2026-12-14
 - **有效 Vojta 猜想与强 Bombieri–Lang 猜想**（[*Vojta’s conjecture and strong Bombieri–Lang*](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf)）：对数域上光滑真整簇的有界次数点证明带可计算例外集的截断 Vojta 高度不等式，并推出一般型射影簇的 Lang 几何猜想及例外集外有理点有限性。
 - **有效 Zilber–Pink 猜想**（[*Effective Zilber–Pink for mixed Shimura varieties*](https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf)）：对复混合志村簇给出可计算度数界，并在 $\overline{\mathbb Q}$ 上给出枚举最优子簇的算法。
 
-**数日前**，Anthropic 数学家 Levent Alpöge 在个人 X 账号发布[声明](https://x.com/__alpoge__/status/2130080183470411888)，称其与匿名合作者借助 Claude 亦获得了数域一致 ABC、有效 Roth、有效 Mordell 与 Vojta 等猜想的证明，但仅公开了 **41 个 Lean 文件、7,424 行以 `sorry` 占位的定理陈述**（见 explainx.ai [核查梳理](https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026)），完整证明代码尚未释放。OpenAI 在 12 日公告中主动提及该声明。
+**此前数日**（12 月 7 日），Anthropic 数学家 Levent Alpöge 在个人 X 账号发布[声明](https://x.com/__alpoge__/status/2130080183470411888)，称其与匿名合作者借助 Claude 亦获得了数域一致 ABC、有效 Roth、有效 Mordell 与 Vojta 等 41 条定理的证明，最初仅公开了 7,424 行以 `sorry` 占位的陈述（见 explainx.ai [核查梳理](https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026)）。12 月 12 日完整证明归档（14 个压缩包、15 个工程、逾 10 万模块）移交独立验证：Andrew Sutherland 于 12 月 16 日发布去混淆可读版（[`math.mit.edu/~drew/alpoge-anon-claude/`](https://math.mit.edu/~drew/alpoge-anon-claude/)、[`AndrewVSutherland/alpoge-anon-claude`](https://github.com/AndrewVSutherland/alpoge-anon-claude)）；12 月 18 日 Anthropic 的 Luke Sernau 又开源了大幅压缩的统一单树重写版 [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean)（2,513 个模块、约 55.9 万行、287 条定理），Sutherland 于 12 月 20 日在 [`math.mit.edu/~drew/abc-lean/`](https://math.mit.edu/~drew/abc-lean/) 完成全套独立核查（并注明仓库中自定义 `src/Definitions` 与教科书定义的等价性尚未形式化证明）。
 
-12 月 12–13 日，MIT 数学家 Andrew Sutherland 对三组形式化完成了无网络沙箱重编与多内核核查：[`abc/`](https://math.mit.edu/~drew/abc/)（约 24.8 万行）中 `ClassicalABC`、`EffectiveABC`、`SharpHigherABC` 全部通过，`MinimalFourTermException` 因类型类辅助常数命名差异未过 `lake comparator`，但通过 `con-leche`、`con-ron`、`nanoda` 与 Lean 默认/偏执内核重放；[`vojta/`](https://math.mit.edu/~drew/vojta/)（约 37.5 万行）与 [`zilber-pink/`](https://math.mit.edu/~drew/zilber-pink/)（约 260.7 万行）存在同类 `lake comparator` 辅助常数比对报错，但分别通过 8 项与 5 项独立内核重放。
+12 月 12–13 日，MIT 数学家 Andrew Sutherland 对 OpenAI 上述三组形式化完成了无网络沙箱重编与多内核核查：[`abc/`](https://math.mit.edu/~drew/abc/)（约 24.8 万行）中 `ClassicalABC`、`EffectiveABC`、`SharpHigherABC` 全部通过，`MinimalFourTermException` 因类型类辅助常数命名差异未过 `lake comparator`，但通过 `con-leche`、`con-ron`、`nanoda` 与 Lean 默认/偏执内核重放；[`vojta/`](https://math.mit.edu/~drew/vojta/)（约 37.5 万行）与 [`zilber-pink/`](https://math.mit.edu/~drew/zilber-pink/)（约 260.7 万行）存在同类 `lake comparator` 辅助常数比对报错，但分别通过 8 项与 5 项独立内核重放。
+
+## 2026-12-07｜对称 q-稳定性猜想：[1/2, 9] 区间获证
+
+> **背景**：在布尔函数分析与信息论中，给平衡布尔函数 $g:\{-1,1\}^n\to\{0,1\}$（$\mathbb E[g]=1/2$）施加 Bonami–Beckner 噪声算子 $T_\rho$ 后，度量输出分布离散程度的 $q$ 次对称稳定性 $\mathbb E[(T_\rho g)^q+(1-T_\rho g)^q]$ 究竟在哪些函数上取到极值？当 $q\to 1$ 时该问题退化为著名的平衡 Courtade–Kumar 互信息猜想。Lei Yu 提出**对称 $q$-稳定性猜想**：在 $q\in[1/2,9]$ 范围内，独裁者（仅依赖单个坐标）与反独裁者对所有相关系数 $\rho\in[-1,1]$ 恒为唯一极值函数（已知从 $q=10$ 起存在多数决函数反例）。
+
+Google Research 的 Adel Javanmard、Vahab Mirrokni 与 David P. Woodruff 在大量 Gemini 4 模型与多智能体流水线辅助下，发表预印本 [*A Proof of the Symmetric $q$-Stability Conjecture for Boolean Functions on $[1/2,9]$*](https://arxiv.org/abs/2612.11578)（12 月 7 日初版、21 日修订）并开源 Lean 4 仓库 [`google-research/symmetric-q-stability-lean`](https://github.com/google-research/symmetric-q-stability-lean)。文章先在两端临界指数 $q=1/2$ 与 $q=9$ 上对全体 $\rho\in[-1,1]$ 证明精确不等式与独裁者唯一等号条件，再经区间插值一举解决整个 $[1/2,9]$ 区间的对称 $q$-稳定性猜想（同时导出平衡 Courtade–Kumar 不等式）。
+
+形式化方面，仓库仅依赖 Lean 三条标准公理（无 `sorry`、`native_decide` 或自定义公理），把所有数值上界证书全部交由 Lean 内核直接检验：主证明代码约 142 个模块（13.8 万行），但连同机器生成的数值证书在内，完整发布树高达 **656,221 个 `.lean` 文件、约 17.8 亿行代码（未压缩 169.7 GiB）**，成为迄今最庞大的内核级形式化验证工程之一。
 
 ## 2026-12-07｜奇点解消：正特征情形获证
 

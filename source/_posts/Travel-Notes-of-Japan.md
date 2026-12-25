@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Japan.jpg
 date: 2024-05-15 20:06:43
 description: 记录了 2024 五一假期在日本的旅程。对日本的主要印象有：路面整洁，国际化，轨道交通发达，便利店多而外卖少。
-tags: [Log, Journeys]
+tags: [Travelogue, Overseas]
 title: 日本游记
 updated: 2024-05-19
 ---

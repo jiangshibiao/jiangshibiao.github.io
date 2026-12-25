@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-o
 date: 2026-10-19 01:12:26
 description: 记录了 2026.9.28-9.29 在奥地利维也纳的旅行。
 series: 欧洲旅行笔记
-tags: [Log, Journeys]
+tags: [Travelogue, Europe, Overseas]
 title: 维也纳游记
 updated: 2026-10-19
 ---

@@ -2,7 +2,7 @@
 categories: AI
 date: 2020-03-31 13:27:50
 description: 记录了我对 Improving Certified Robustness via Statistical Learning with Logical Reasoning 的论文解读。
-tags: [Review, Machine Learning]
+tags: [Review, ML]
 title: 感知-推理管道的鲁棒性
 updated: 2020-04-07
 ---

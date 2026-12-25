@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Maldives.jpg
 date: 2024-10-08 23:14:36
 description: 记录了 2024 中秋假期在马尔代夫莉莉岛五天四晚的旅程。对马尔代夫的主要印象有：开放式管理，中国人很多，浮潜环境非常好。
-tags: [Log, Journeys]
+tags: [Travelogue, Overseas]
 title: 马尔代夫游记
 updated: 2024-10-08
 ---

@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Summary-of-Gam
 date: 2023-02-26 09:44:13
 description: 系统系地整理了《赛尔号》这个游戏在 PVE 方面的知识点。
 series: 赛尔号专栏
-tags: [Collection, Game, Seer]
+tags: [Collection, Seer]
 title: 赛尔号 PVE 百科全书
 updated: 2023-07-31
 ---

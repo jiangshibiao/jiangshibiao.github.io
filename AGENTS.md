@@ -98,11 +98,13 @@
 | `source/_data/featured.yml` | 首页 2×2 精选专题；支持 `post: <Slug>` 自动拉取博文 frontmatter，也可覆盖 `title`/`desc`/`cover`；`enabled: false` 可一键关闭 |
 | `source/_data/footprint.yml` | `/footprint/` 交互式旅行足迹地图与城市卡片数据源。国外按 **`国家名 · 城市名`**、国内按 **`省份 · 城市名`**（直辖市/特区用 `中国 · 上海/香港`），按大洲分区（中国单列） |
 | `source/_data/gallery.yml` | `/footprint/` 各城市多图轮播画册与「沉浸光影展」Fancybox 灯箱数据源（按 `post` Slug 与 `footprint.yml` 自动联动聚合；列表用轻量缩略图，灯箱打开 R2 原图） |
-| `scripts/site-showcase.js` | 构建期渲染首页 2×2 精选（`after_render:html`）以及自定义标签 `{% explore_app %}`（分类+标签+年份+搜索统一检索台）、`{% footprint_app %}`（地图+城市多图轮播+沉浸光影展） |
-| `scripts/media-tags.js` | 博文多媒体标签：`{% video %}`、`{% livephoto %}`、`{% bilibili %}`、`{% youtube %}` |
+| `scripts/site-showcase.js` | 构建期渲染首页 2×2 精选（`after_render:html`）以及自定义标签 `{% explore_app %}`（分类+标签+年份+搜索+Canvas 知识图谱统一检索台）、`{% footprint_app %}`（地图+城市多图轮播+沉浸光影展） |
+| `scripts/media-tags.js` / `scripts/travel-note-tag.js` | 博文多媒体标签（`{% video %}`、`{% livephoto %}`、`{% bilibili %}`、`{% youtube %}`）与折叠完整游记标签（`{% travel_note %}`） |
 | `scripts/asset_image.js` / `scripts/sort_updated_tiebreak.js` | 历史相对路径图片兼容与同日 `updated` 稳定排序 |
 | `source/explore/index.md` / `source/footprint/index.md` / `source/about/index.md` | 三个核心功能页（`/about/` 整合了个人简介、5 图可翻页合影墙、Background、Links & Friends、Publications、Awards & Honors 与 ICPC Problem Settings） |
-| `source/css/custom.css` / `source/js/custom.js` | 全站自定义样式与交互脚本（支持明/暗色主题自适应） |
+| `source/css/custom.css` / `source/js/custom.js` | 全站自定义样式与交互脚本（支持明/暗色主题自适应、分级折叠 TOC、Live Photo 点击控制、折叠游记批量控制） |
+
+全站博文采用 7 个互斥领域 `categories`：**`Travel`**、**`Dev`**、**`AI`**、**`Algo`**、**`Math`**、**`Fun`**、**`Life`**；细分主题与体裁使用 `tags`，强连载文章通过 frontmatter 的 `series:` 字段激活右侧栏系列卡片与知识图谱串联。
 
 ### 博文自定义多媒体标签（`scripts/media-tags.js`）
 ```markdown
@@ -122,3 +124,31 @@
 - **Butterfly `photofigcaption: true`（`.img-alt`）**：主题会自动在 `#article-container` 下所有 `<img>` 后注入 `<div class="img-alt">`；新增自定义卡片、轮播或地图弹窗时，需在 `source/css/custom.css` 中对对应容器下的 `.img-alt` 显式设置 `display: none !important;`。
 - **地图底图服务**：`/footprint/` 使用无需 API Key 的 Esri `World_Light_Gray_Base` / `World_Dark_Gray_Base` + `Reference` 图层并自动跟随深浅主题切换，勿切回需要 Key 的 CARTO。
 - **KaTeX 版本对齐**：`_config.butterfly.yml` 固定引用 `katex@0.16.21` CSS，与 `@neilsustc/markdown-it-katex` 构建期版本对齐，勿随意升至 `0.18+`（会导致 `\ne` 等叠加符号错位）。
+
+---
+
+## 6. 定期内容巡检与更新规范（周检 / 月检）
+
+除突发行业大事件由用户即时触发外，本博客的长期维护型“活文档”按**每周**与**每月**两个频度执行联网检索与增量更新（由用户按需触发，**暂不在本地配置定时脚本或 cron**）。
+
+### 每周巡检（Weekly）
+
+| 博文 | 重点追踪维度与核心信源 | 联动与更新注意 |
+| :--- | :--- | :--- |
+| `source/_posts/AI-Benchmarks.md` & `source/_posts/AI-Benchmarks-Ranking.md` | 主流前沿旗舰正式主版本发布、54 项公开榜成绩与版本换代、Artificial Analysis Intelligence Index 更新、高饱和榜退出与独立第三方新榜准入 | **双篇强联动**：达到显著变动门槛时重跑 Huber-IRT 聚合与重绘图表，同步对齐两篇口径；覆盖既有 R2 图表 key 务必递增 `?v=N` |
+| `source/_posts/LLM-Reading-Digest.md` | 一线实验室博客、工程师深度复盘、灵动实验与高信噪比 X/arXiv 原创文章 | 宁缺毋滥，每周择优增补进「模型与原理 / Agent 与应用 / 评测与验证 / 安全与对齐」四大主题 |
+| `source/_posts/Coding-Agent-Handbook.md` | **Claude Code**、**Codex**、**Kimi Code** 三家 GitHub Releases 与官方文档（版本号、CLI 参数、Slash Commands、快捷键、审批与沙箱矩阵、Skills/MCP/Hooks 生态） | 同步更新首页对比表的快照版本号与具体特性差异 |
+| `source/_posts/AI-proves.md` | `openai/math`、Anthropic / DeepMind / 学术界公布的 AI 辅助数学与 CS 定理证明，以及 Lean 4 形式化补全与第三方独立核查（如 Andrew Sutherland、ProofAtlas 等）进展 | 按时间倒序追加；同步补充旧条目的形式化验收或社区核查状态变化 |
+| `source/_posts/Claude-Product-Insights.md` | Anthropic 官博、新模型发布与定价/AA Index 对比、安全治理与可解释性研究、Claude 产品矩阵（Code/Cowork/Ship 等）及一线深度解读 | 注意与 `AI-Benchmarks-Ranking`、`Coding-Agent-Handbook` 中的模型命名、价格和指标口径保持一致 |
+
+### 每月巡检（Monthly）
+
+| 博文 | 重点追踪维度与核心信源 | 备注 |
+| :--- | :--- | :--- |
+| `source/_posts/Large-Language-Models.md` | 综述级范式演进：新架构/注意力/记忆机制、后训练与 Agentic RL 方法、推理优化、主流芯片算力表（NVIDIA / Google TPU 等）及新出圈的趣味概念 | 保持体系化与客观克制，避免堆砌碎片新闻 |
+| `source/_posts/Exploring-DeepSeek.md` | DeepSeek 新模型迭代、arXiv 技术报告、开源算子/推理框架（如 `DeepInfer`）与 Agent 生态工具更新 | 同步更新「模型发布与架构演进全景」时间线与核心机制拆解 |
+| `source/_posts/vLLM-meets-Ascend.md` | vLLM V1 架构演进与 `vllm-ascend` 插件版本变化 | 待先补齐文末空章节后转入常规月检 |
+
+### 巡检执行纪律
+1. **宁缺毋滥**：若某篇在当期扫描中无实质性新进展，直接跳过并说明“本期无实质更新”，**严禁为刷新 `updated:` 硬凑水文**。
+2. **标准闭环**：每次巡检先向用户汇报「本期发现的新动态与拟改动清单」→ 本地修改并更新对应 `updated:` → `npx hexo server` / `npm run build` 核验渲染与链接 → 经用户确认后再执行 R2 图片迁移、`git commit` 与 `git push`。

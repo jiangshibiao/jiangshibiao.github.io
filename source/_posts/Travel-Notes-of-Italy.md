@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-o
 date: 2026-06-10 00:56:36
 description: 记录了 2026.4.19-4.26 婚假在意大利的旅行。
 series: 欧洲旅行笔记
-tags: [Log, Journeys]
+tags: [Travelogue, Europe, Overseas]
 title: 意大利游记
 updated: 2026-06-10
 ---

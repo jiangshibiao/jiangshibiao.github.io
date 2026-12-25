@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Shanghai.jpg
 date: 2024-03-31 22:52:10
 description: 记录了 2024.3.30-3.31 在上海的旅程，第一次去了心心念念的迪士尼。
-tags: [Log, Journeys]
+tags: [Travelogue, China]
 title: 上海游记
 updated: 2024-04-01
 ---

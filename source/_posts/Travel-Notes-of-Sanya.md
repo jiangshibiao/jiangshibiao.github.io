@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Sanya.jpg
 date: 2021-05-18 17:33:31
 description: 记录了 2021 五月初在三亚的旅程，算是毕业旅行吧！
-tags: [Log, Journeys]
+tags: [Travelogue, China]
 title: 三亚游记
 updated: 2021-09-02
 ---

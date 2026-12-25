@@ -3,7 +3,7 @@ categories: Algo
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Vehicle-Routing-Problem.jpg
 date: 2021-05-16 16:03:31
 description: 结合 DIMACS 2023-2024 的比赛，记录了对车辆路径规划问题（Vehicle Routing Problem）的调研。
-tags: [Review, Computer Theory]
+tags: [Review, Optimization]
 title: 车辆路径规划问题
 updated: 2022-06-21
 ---

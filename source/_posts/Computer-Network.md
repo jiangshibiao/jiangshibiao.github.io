@@ -3,7 +3,7 @@ categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Computer-Network.png
 date: 2020-04-02 11:37:53
 description: 记录了我 2020.3-2020.6 在浙江大学上的《计算机网络》这门课的知识点。
-tags: [Course, Network]
+tags: [Course, Systems]
 title: 《计算机网络》知识整理
 updated: 2021-09-05
 ---

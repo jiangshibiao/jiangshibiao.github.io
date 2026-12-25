@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/oi-icpc-knowle
 date: 2021-09-17 22:54:21
 description: 系统梳理 OI/ICPC 进阶算法知识体系、经典模型与近年演化的现代技术，涵盖数据结构、树上问题、动态规划、图论网络流、字符串、数论、多项式、线性代数、博弈论、概率期望与计算几何。
 series: OI / ICPC 竞赛笔记
-tags: [Digest, OI/ICPC, Competition]
+tags: [Digest, OI/ICPC, Contest]
 title: OI/ICPC 进阶算法整理
 updated: 2026-12-18
 ---
@@ -17,7 +17,7 @@ updated: 2026-12-18
 
 ## 数据结构
 
-### 轻量结构与平衡树
+### 平衡树与栈
 
 维护区间信息最轻量的起点是 [树状数组](https://oi-wiki.org/ds/fenwick/)：它以极小常数支持可逆前缀运算，还能衍生出两类高频用法——全局动态第 $k$ 小（`HDU 2852`）可以直接按步长 `1 << __lg(n)` 从高位试探倍增，$O(\log n)$ 定位第 $k$ 小及前驱后继；同步维护 $\sum a_i$ 与 $\sum i \cdot a_i$ 两个树状数组（`BZOJ 3155`）即可支持区间加等差数列与前缀和查询。当运算不满足可减性（如矩阵乘法等一般半群）而仅需单点修改、区间查询时，[zkw 非递归线段树](https://oi-wiki.org/ds/seg/#%E9%9D%9E%E9%80%92%E5%BD%92%E5%AE%9E%E7%8E%B0) 将叶节点平铺于 `[n, 2n)` 自底向上迭代合并，省去递归开销，常数明显低于常规线段树。
 
@@ -41,7 +41,7 @@ updated: 2026-12-18
 
 另一类常见问题是**多点阈值监控**：维护一个初始全 $0$ 的序列，支持单点加正数；同时挂有 $m$ 个监控任务，每个任务关注其中 $k$ 个位置（如 $k \le 3$），要求一旦这 $k$ 个位置之和达到阈值 $v$ 就立刻触发并删去。若每次修改都扫描关联任务会退化为平方级，而**折半警报器**只需在这 $k$ 个位置各挂一个阈值为 $\lceil v/k \rceil$ 的小根堆：如果这 $k$ 个位置之和真的达到 $v$，由鸽巢原理至少有一个位置的增量达到了 $\lceil v/k \rceil$；触发时检查总和，即便尚未达标，剩余未达标量也已缩至至多 $\frac{k-1}{k}$，重设新阈值后即可做到 $O(mk \log n \log V)$。**二进制警报器**进一步把阈值按最高位对齐到 $2^{h+1}$ 的倍数，并以 `vector` 按 $(i, h)$ 分桶替代小根堆，每个层级至多触发 $O(k)$ 次即降级，将复杂度压至 $O(n + mk \log V)$（见 [趣题摘记](/Selected-Problems-from-OI-ICPC/) 中 `ICPC 2019 HK H`）。
 
-### 静态与多维结构
+### 静态与多维
 
 如果序列完全静态，[ST 表](https://oi-wiki.org/ds/sparse-table/) 利用幂等性（$\max/\min/\gcd$）即可 $O(n \log n)$ 预处理、$O(1)$ 查询。若想进一步消去预处理的 $\log$ 做到严格 $O(n) - O(1)$ 静态 RMQ，可以在 ST 表上套 [四毛子算法（Method of Four Russians）](https://oi-wiki.org/topic/rmq/#four-russians)：将序列按块长 $B = \frac{1}{2}\log_2 n$ 分块，块间用普通 ST 表预处理（仅 $O(\frac{n}{B}\log n) = O(n)$）；而在每个大小为 $B$ 的块内，任意区间最小值完全由该块的笛卡尔树形态（即单调栈的进出栈序，总数不超过 $4^B = n$）决定，因此对每种形态用状压预处理打表即可 $O(1)$ 回答块内查询。若运算无逆元且不满足幂等性（如矩阵乘法），[猫树](https://oi-wiki.org/ds/cat-tree/) 在分治中点预处理前后缀积，由 `l ^ r` 最高位 $O(1)$ 定位分治层，做到 $O(n \log n) - O(1)$。反过来利用幂等性，**反向 ST 表下推**可将离线区间取 $\max$（`2018 Multi-U 5 G`）拆成 $2$ 个 $2^k$ 区间挂载后自顶向下统一分裂下传（$O(n \log n + m)$）；区间对应点合并并查集（`SCOI 2016 萌萌哒`）同理在 ST 表每层建并查集，仅在高层发生实际合并时下传，做到 $O(n \log n \alpha(n))$。
 
@@ -58,7 +58,7 @@ updated: 2026-12-18
 - [线段树分治（时间轴分治）](https://oi-wiki.org/topic/segment-tree-offline/)：面向只支持插入与撤销、不支持任意删除的结构（并查集、线性基、单调栈凸壳，`CTSC 2016 时空旅行`），将元素存活期 `[L, R]` 拆挂至时间线段树的 $O(\log q)$ 个节点，DFS 回溯时按栈撤销。结合最小生成树（`BZOJ 2001 城市建设`）时，对区间 `[l, r]` 内待改边分别赋 $-\infty$ 与 $+\infty$ 执行 Contraction（必选边缩点）与 Reduction（必不选边删边），即可把动态 MST 每层图规模压至区间长度同阶。
 - **启发式分裂（最值分治）**：序列按区间最值（`CF 549F`）或唯一元素（`BZOJ 4059`）劈开 `[l, r]`，仅枚举短侧并在长侧查询。作为启发式合并的逆过程，每元素落入短侧至多 $O(\log n)$ 次，总复杂度 $O(n \log n)$。
 
-### 分块、位并行与莫队
+### 分块与莫队
 
 当信息缺乏良好结合律、难以被对数级树形结构维护时，[分块与根号分治](https://oi-wiki.org/ds/decompose/) 通过选取阈值 $B \approx \sqrt{n}$ 折衷预处理、修改与查询的代价。最基础的序列分块将整块打标与散块暴力结合，预处理块间答案即可支持在线区间众数（`BZOJ 2724`）与最大异或对（`BZOJ 2741`）；当修改达 $O(n\sqrt m)$ 次而查询仅 $O(m)$ 次时，改用 $O(1)$ 修改、$O(\sqrt n)$ 查询的值域分块（`BZOJ 3809`）可消去一个 $\log$；阈值分治按集合大小、串长或度数以 $\sqrt N$ 分轻重并采取互补策略（`CF 348C`、`CF 587F`）；二维偏序连通性可用分块并查集（`HNOI 2016 最小公倍数`，按第一维分块、块内按第二维排序，前块永久加边、当前块暴力加边按栈撤销，无需 LCT 做到 $O(m\sqrt m \log n)$）。
 
@@ -73,9 +73,9 @@ updated: 2026-12-18
 
 ---
 
-## 树上问题
+## 树与图论
 
-### 树上基础与剖分
+### 树上剖分
 
 处理静态树问题的第一步是将树形结构拍平或提取不变量。DFS 序把任意子树映射为连续区间，树上差分（点差分与边差分）将静态路径加化为端点单点改与子树求和。[最近公共祖先（LCA）](https://oi-wiki.org/graph/lca/) 常规用倍增 $O(\log n)$ 或欧拉序 RMQ $O(1)$，而 [DFS 序 $O(1)$ LCA](https://www.cnblogs.com/alex-wei/p/DFN_LCA.html) 相比欧拉序省去一半空间且无需深度数组——当 `dfn[u] < dfn[v]` 时，$\operatorname{LCA}(u, v)$ 恰为 $[\text{dfn}[u]+1, \text{dfn}[v]]$ 内父亲 `dfn` 最小的那个父亲：
 
@@ -137,17 +137,57 @@ int dfs(int u, int f) {
 
 若进一步将标号生成替换为自底向上的贪心位掩码（`AGC 009D` 最小高度标号）再复用同一 `meld`，即可在严格 $O(n)$ 内直接构出深度理论最小的点分树。
 
-### 动态树与特殊树形
+### 动态树
 
 当树的形态本身随操作加边、删边或换根时，需要 [Link-Cut Tree（LCT）](https://oi-wiki.org/ds/lct/) 用实链 Splay 维护动态森林，常配合「边化点」维护动态最小生成树（`NOI 2014 魔法森林`）、离线加边维护最大编号生成树（`BZOJ 3514 GERALD07`）以及并行树区间改生长点（`ZJOI 2016 大森林`）。如果树形静态、仅需单点修改权值并在线重算树形 DP，则可用零旋转的 [全局平衡二叉树（GBST）](https://oi-wiki.org/ds/global-bst/)——对每条重链按轻子树大小带权建静态平衡二叉树、轻边用虚父指针连接，树高 $O(\log n)$；涉及树上邻域数点或动态簇缩合时可进一步了解 [Top Tree](https://oi-wiki.org/ds/top-tree/)。
 
 树形 DP 思想也可延伸至几类近树结构。可通过删一度点、缩二度点与合并重边约简为单边的图是树宽 $tw \le 2$ 的**广义串并联图**（每条定向边维护端点状态 DP，`Petrozavodsk 2018 Day 4 E`），更一般的有界树宽图（$tw \le 3$）可基于树分解 DP；**基环树**（$n$ 点 $n$ 边连通图，`ZJOI 2008 骑士 / BZOJ 1040`）通常断环边分讨或先删外围树叶再在环上 DP/解方程；[最小斯坦纳树](https://oi-wiki.org/graph/steiner-tree/)（`WC 2008 游览计划 / BZOJ 2595`）求连通指定 $k$ 个关键点的最小生成子图，以子集状态转移配合同层最短路松弛做到 $O(n \cdot 3^k + m \log m \cdot 2^k)$。
 
+### 连通与定向
+
+在基础 [最短路](https://oi-wiki.org/graph/shortest-path/)（Dijkstra / Bellman–Ford / SPFA / Floyd / [Johnson 全源最短路](https://oi-wiki.org/graph/shortest-path/#johnson-%E5%85%A8%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84%E7%AE%97%E6%B3%95)）之上，把有限次状态切换并入点态即分层图最短路（`BZOJ 2763`），把不等式 $x_v - x_u \le w$ 建边判负环即 [差分约束系统](https://oi-wiki.org/graph/diff-constraints/)。求 $K$ 短路（`BZOJ 1975 / P2483`）时 `A*` 易被零权环链卡至指数级，标准做法是严格 $O((n+m)\log n + k \log k)$ 的 [Eppstein 算法（可持久化左偏树）](https://oi-wiki.org/graph/kth-path/)：反图建终点最短路树，非树边绕路代价 $\Delta(e) = d[v] + w - d[u] \ge 0$，按拓扑序继承父亲堆并插入出边，外层小根堆每次扩展「换堆内下一条边」和「跳至终点堆顶」两个后继。
+
+[最小生成树](https://oi-wiki.org/graph/mst/) 除 Kruskal / Prim 外，当边数达 $O(n^2)$ 且边权由异或（`CF 888G`）、曼哈顿距离或区间隐式给出时，[Borůvka 算法](https://oi-wiki.org/graph/mst/#boruvka-%E7%AE%97%E6%B3%95) 每轮为各连通块找连向外部的最短边统一合并，至多 $\lceil \log_2 n \rceil$ 轮，内部配 01-Trie 或 K-D Tree 求解；有向图 [最小树形图](https://oi-wiki.org/graph/dmst/) 常规用朱刘算法 $O(nm)$，稀疏大图用 Tarjan 左偏树 + 并查集缩环压至 $O(m \log n)$。求带权有向图最小平均值环 $\mu^* = \min_C \frac{1}{|C|}\sum_{e \in C} w(e)$ 时，引入超级源点向所有点连零权边做 $O(nm)$ 步 DP 求恰走 $k$ 步到 $v$ 的最短路 $F_k(v)$，将全体边权减 $\mu^*$ 归零后由零权环上最短路长度不变即可直接导出 Karp 公式（交叉相乘避免浮点误差）：
+
+$$
+\mu^* = \min_{v \in V} \max_{0 \le k < n} \frac{F_n(v) - F_k(v)}{n - k}
+$$
+
+**连通性分解、2-SAT 与支配树**：无向图借 Tarjan DFS 树求出割点、桥、边双与点双连通分量；将每个点双新建方点连向分量内圆点并删原图边即得 [广义圆方树](https://oi-wiki.org/graph/block-forest/)（`BZOJ 1023`、`BZOJ 2730`），任意两点简单路径并集等价于圆方树路径上方点的点双并集（在仙人掌全点对最小割 `2018 Multi-U 5 A` 中，删去每个环的最小权边并将其边权加到环上其余边，整张仙人掌的任意两点最小割严格等价于所得树的路径最小边）。有向图用 Tarjan / Kosaraju 缩强连通分量（SCC）为 DAG，由此线性求解布尔约束 [2-SAT](https://oi-wiki.org/graph/2-sat/)（按拓扑序取靠后者赋值）。在稠密图或隐式区间连边求 SCC / 2-SAT 时，Kosaraju 算法更易结合数据结构加速——稠密图用 `bitset`（`vis & adj[u]`，`HDU 6072`）做到 $O(n^2/w)$，区间或属性差连边可用排序双指针或线段树维护未访问点做到近线性（`HDU 7308`）；常规批量连边则用线段树优化建图、ST 表倍增优化建图（`BZOJ 3577`，二维矩形覆盖最大流因流量允许重叠经过，还可用二维 ST 表每询问仅连 $4$ 个节点代替二维线段树 `NAIPC 2017 G`）与 2-SAT 前后缀辅助点（`BZOJ 3495`）消去平方级边数。有向图必经点结构由 [支配树（Lengauer–Tarjan）](https://oi-wiki.org/graph/dominator-tree/)（`CodeChef GRAPHCNT`）在 $O((n+m)\log n)$ 内求出；判定删点是否增加 SCC 数时，在每个 SCC 内任取基准点 $O$ 建正反两棵支配树，除特判 $O$ 外任一支配树上的非叶节点即为关键点。
+
+**定向、平面图与特殊图类**：[欧拉路径与回路](https://oi-wiki.org/graph/euler/) 用 Hierholzer 算法线性求解；混合图欧拉回路（`BZOJ 2095`）先将无向边任意定向，再以各点出入度差跑最大流调整方向。点双连通图上，耳分解与 [双极定向（st-numbering）](https://en.wikipedia.org/wiki/Bipolar_orientation) 可为指定 $(s, t)$ 在 $O(n+m)$ 内定向使除 $s, t$ 外每个点既有入边又有出边。在 [平面图](https://oi-wiki.org/graph/planar/) 上，Left-Right 算法可严格 $O(n+m)$ 判定平面性；单源单汇平面图的可达性（`HDU 6977`）可从源点分别按顺、逆时针出边顺序 DFS 得双出栈序 $(a_i, b_i)$，满足 $x$ 可达 $y \iff a_x > a_y \land b_x > b_y$，化为二维偏序；平面图 $s$-$t$ 最小割可由半边结构线性转对偶图最短路（`BZOJ 1001`、`NOI 2010 海拔`）。此外，无向图按度数定向为出度 $O(\sqrt m)$ 的 DAG 后可在 $O(m\sqrt m)$ 内枚举全部三/四元环；[弦图](https://oi-wiki.org/graph/chord/)（`BZOJ 1006`）用最大势算法（MCS）线性求完美消除序列，从而线性求最大团、最小染色与最大独立集。
+
+### 网络流
+
+[网络流](https://oi-wiki.org/graph/flow/) 以容量限制、斜对称与流量守恒为公理，由最大流最小割定理架起组合最优化与图割之间的桥梁。最大流算法常规采用 Dinic（当前弧优化 + 多路增广，单位网络 $O(m\sqrt n)$）或 ISAP / HLPP；最小割经典建模包括最大权闭合子图（`NOI 2006 最大获利`，依赖 $u \to v$ 连 $+\infty$，正权连 $S$、负权连 $T$）、二者选一（文理分科）、0/1 分数规划最小平均割（`ZJU 2676`）与拆位最小割（`SPOJ 839`）。
+
+在满流后的残量网络跑 Tarjan SCC 可进一步刻画最小割可行边与必经边（`BZOJ 1797 / 3532`）：满流边 $(u, v)$ 可行当且仅当 $\text{scc}[u] \ne \text{scc}[v]$，必经当且仅当 $\text{scc}[u] = \text{scc}[S]$ 且 $\text{scc}[v] = \text{scc}[T]$（求字典序最小割边集 `USACO 4.4.2` 每选一边只需局部退流 $u \to S$ 与 $T \to v$）；[Gomory–Hu 最小割树](https://en.wikipedia.org/wiki/Gomory%E2%80%93Hu_tree)（`BZOJ 2229 / 4519`）仅用 $n - 1$ 次最大流即可将全图任意点对最小割压缩为一棵树的路径最小边权。[上下界网络流](https://oi-wiki.org/graph/flow/bound/)（`NOI 2015 小园丁与老司机`）按每条边下界预流并由超级源汇补齐流量平衡，统一处理无源汇可行流与有源汇最大/最小流；区间覆盖类线性规划不等式（`NOI 2008 志愿者招募`）添松弛变量后对相邻方程做差分即可直接化为流量守恒网络。
+
+引入边权后进入费用流（凸费用边可递增差分拆平行边 `BZOJ 2895` 或动态加点 `BZOJ 2879`）。为避免 SPFA 在网格图上退化，[Primal-Dual 原始对偶费用流](https://oi-wiki.org/graph/flow/min-cost/) 仅在初始含负权边时跑一次 SPFA 算势能 `h[u]`，此后令残量边权 $w'(u, v) = w(u, v) + h[u] - h[v] \ge 0$，每轮增广改用堆优化 Dijkstra 并以 `h[u] += dis[u]` 维持非负性。
+
+偏序约束最优化常用**保序回归（$L_p$ Isotonic Regression）**：给定 DAG 约束 $u \to v \implies y_u \le y_v$，最小化 $\sum w_i |y_i - a_i|^p$。利用目标凸性，用整体二分配置最大权闭合子图（最小割）在当前 `[l, r]` 考察 $mid$ 与 $mid + \varepsilon$ 的二值化选择，统一求解 $L_1 / L_2 / L_\infty$ 保序回归；偏序退化为链上的 $L_2$ 保序回归（`2018 NWERC A`）时，单调栈合并相邻逆序块取加权均值即可严格 $O(n)$；退化为树上顺序加权和最小化（`POJ 2054 Color a Tree`）时，每次将均值最大的非根节点与其父亲合并，堆 + 并查集做到 $O(n \log n)$。
+
+当费用流图具有链、树或简单二分拓扑而规模达 $10^5$ 时，进入**模拟费用流（反悔贪心）**（`UOJ 455`、`BZOJ 2802`），用堆、可并堆或链表模拟增广与退流（如选不相邻最大权 `51nod 1380` 将左右邻居合为 $a_l + a_r - a_i$ 对应退流，树上贪心推流 `HDU 6634` 可配合长链剖分合并 `std::map`）。同类反悔贪心亦对应部分可追溯优先队列（Partially RPQ）：将时间轴倒置后，`push`/`pop_min` 序列等价于带截止期调度，线段树维护前缀余量即可在线支持历史时刻增删。（常数类 $d$ 的定额指派 `NOI 2019 序列` 还可借中位数剪枝压至 $O(n)$，见 [趣题摘记](/Selected-Problems-from-OI-ICPC/)。）
+
+### 匹配与拟阵
+
+二分图无权最大匹配用匈牙利算法 $O(nm)$ 或 [Hopcroft–Karp](https://oi-wiki.org/graph/graph-matching/bigraph-match/) / Dinic $O(m\sqrt n)$，带权完美匹配用 KM 算法（BFS 改写严格 $O(n^3)$）。围绕二分图匹配建立起一组经典对偶定理：
+
+- [König 定理](https://en.wikipedia.org/wiki/K%C5%91nig%27s_theorem_%28graph_theory%29)：最小点覆盖等于最大匹配，最大独立集等于 $n - \text{最大匹配}$。
+- [Dilworth 定理](https://en.wikipedia.org/wiki/Dilworth%27s_theorem)（`BZOJ 2718 祭祀`、`CF 590E`）：偏序集最长反链等于最小链划分（拆点二分图 $n - \text{最大匹配}$），从左侧未匹配点沿交错路标记即得具体反链。
+- [Hall 定理](https://en.wikipedia.org/wiki/Hall%27s_marriage_theorem)（`CF 1009G`、`BZOJ 4977`）：存在完美匹配当且仅当 $\forall S, |N(S)| \ge |S|$；在区间或单调连边结构中，子集检验常可缩减为连续区间最值维护。
+
+实战中还有几条高频结论：有向图不相交简单环覆盖与拆点完美匹配构成双射（`51nod #30 C`），将 $O(3^n)$ 状压降至 $O(n 2^n)$；在凸二分图（区间匹配，`CF 1965F`）中，按左端点保留最小 $r_i$ 并将同 $l_i$ 其余区间令 $l_i \mathrel{+}= 1$，再按右端点对称缩减，剩余区间端点互异，任意 $[L, R]$ 的最大匹配即 $\min(R - L + 1, \#\text{相交区间})$，化为二维数点；在 $|L| \ll |R|$ 的极不平衡二分图上按右部权升序做贪心匈牙利时，仅在增广成功时重置 `vis`，复杂度由 $O(|R|\cdot|E|)$ 压至 $O(|M|\cdot|E|)$。
+
+走出二分图，一般图最大匹配因存在奇环而无法黑白染色，组合上用 [Edmonds 带花树算法](https://oi-wiki.org/graph/graph-matching/general-match/)（`UOJ 79`，$O(n^3)$ 缩奇环为花），代数上构造随机斜对称 Tutte 矩阵，其秩高概率等于最大匹配数的两倍。若只需判定并求一般图唯一完美匹配，可将邻接矩阵 $A$ 视作 $\mathbb{F}_2$ 矩阵求逆（`bitset` 做到 $O(n^3/w)$），由 $A_{u,v}A^{-1}_{u,v} = 1$ 抽出候选匹配后再做一次 $O(n^2)$ 交错环检验排除奇数（$\ge 3$）个匹配误报。
+
+把贪心结构抽象到公理层面，生成树（图拟阵）、线性基（线性拟阵）与分组容量（划分拟阵）均属于 [拟阵（Matroid）](https://en.wikipedia.org/wiki/Matroid)；当选集需同时满足两个独立性约束时（`HDU 6636`、`HDU 7305`），在当前公共独立集上构建有向交换图反复跑最短增广路，即为 [带权拟阵交](https://en.wikipedia.org/wiki/Matroid_intersection) 多项式算法。而将 LIS 推广至「最多选 $k$ 条不相交不降子序列使总权最大」（`HDU 6642`），由 Greene 定理答案等于 [杨氏图表（Young Tableau）](https://en.wikipedia.org/wiki/Young_tableau) 前 $k$ 行的长度之和，带权点拆成同值计数并用 `std::map` 按 RSK 插入逐层弹出后继即可维护。
+
 ---
 
-## 动态规划
+## 贪心与规划
 
-### 决策单调性与凸优化
+### 单调与凸优化
 
 在基础线性、背包、区间、树形、状压与数位 DP 之上，加速 1D/1D 转移最直接的手段是用 [单调队列](https://oi-wiki.org/dp/opt/monotonic-queue-stack/) 维护定长滑窗最值，或用树状数组、线段树加速带偏序限制的区间转移。
 
@@ -165,7 +205,7 @@ int dfs(int u, int f) {
 
 传统做法建出 $O(nm)$ 条边跑堆优化 Dijkstra；采用**转圈技巧**可直接回到模 $m$ 环上完全背包的本质：物品 $a_i$ 在模 $m$ 环上形成 $g = \gcd(a_i, m)$ 个独立子环，最短路不会在同一子环绕行超过一圈，沿每个子环迭代恰好两圈（步数 $2m/g$）执行 `f[(cur + a[i]) % m] = min(..., f[cur] + a[i])` 即可完成全部松弛，省去建图与优先队列，时间严格 $O(nm)$。
 
-### 高阶模型与状态重塑
+### 高阶模型
 
 **DP 套 DP（自动机计数）**：当内层判定或最优化 DP 的状态数组取值种类极少时，将内层完整状态视作外层计数 DP 的 DFA 节点，统一处理「统计满足给定 LCS / LIS / 匹配限制的序列数」（`BZOJ 3864 Hero meet devil`、`NOI 2019 机器人`）。
 
@@ -179,53 +219,9 @@ int dfs(int u, int f) {
 
 ---
 
-## 图论与网络流
-
-### 连通性、定向与特殊图
-
-在基础 [最短路](https://oi-wiki.org/graph/shortest-path/)（Dijkstra / Bellman–Ford / SPFA / Floyd / [Johnson 全源最短路](https://oi-wiki.org/graph/shortest-path/#johnson-%E5%85%A8%E6%BA%90%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84%E7%AE%97%E6%B3%95)）之上，把有限次状态切换并入点态即分层图最短路（`BZOJ 2763`），把不等式 $x_v - x_u \le w$ 建边判负环即 [差分约束系统](https://oi-wiki.org/graph/diff-constraints/)。求 $K$ 短路（`BZOJ 1975 / P2483`）时 `A*` 易被零权环链卡至指数级，标准做法是严格 $O((n+m)\log n + k \log k)$ 的 [Eppstein 算法（可持久化左偏树）](https://oi-wiki.org/graph/kth-path/)：反图建终点最短路树，非树边绕路代价 $\Delta(e) = d[v] + w - d[u] \ge 0$，按拓扑序继承父亲堆并插入出边，外层小根堆每次扩展「换堆内下一条边」和「跳至终点堆顶」两个后继。
-
-[最小生成树](https://oi-wiki.org/graph/mst/) 除 Kruskal / Prim 外，当边数达 $O(n^2)$ 且边权由异或（`CF 888G`）、曼哈顿距离或区间隐式给出时，[Borůvka 算法](https://oi-wiki.org/graph/mst/#boruvka-%E7%AE%97%E6%B3%95) 每轮为各连通块找连向外部的最短边统一合并，至多 $\lceil \log_2 n \rceil$ 轮，内部配 01-Trie 或 K-D Tree 求解；有向图 [最小树形图](https://oi-wiki.org/graph/dmst/) 常规用朱刘算法 $O(nm)$，稀疏大图用 Tarjan 左偏树 + 并查集缩环压至 $O(m \log n)$。求带权有向图最小平均值环 $\mu^* = \min_C \frac{1}{|C|}\sum_{e \in C} w(e)$ 时，引入超级源点向所有点连零权边做 $O(nm)$ 步 DP 求恰走 $k$ 步到 $v$ 的最短路 $F_k(v)$，将全体边权减 $\mu^*$ 归零后由零权环上最短路长度不变即可直接导出 Karp 公式（交叉相乘避免浮点误差）：
-
-$$
-\mu^* = \min_{v \in V} \max_{0 \le k < n} \frac{F_n(v) - F_k(v)}{n - k}
-$$
-
-**连通性分解、2-SAT 与支配树**：无向图借 Tarjan DFS 树求出割点、桥、边双与点双连通分量；将每个点双新建方点连向分量内圆点并删原图边即得 [广义圆方树](https://oi-wiki.org/graph/block-forest/)（`BZOJ 1023`、`BZOJ 2730`），任意两点简单路径并集等价于圆方树路径上方点的点双并集（在仙人掌全点对最小割 `2018 Multi-U 5 A` 中，删去每个环的最小权边并将其边权加到环上其余边，整张仙人掌的任意两点最小割严格等价于所得树的路径最小边）。有向图用 Tarjan / Kosaraju 缩强连通分量（SCC）为 DAG，由此线性求解布尔约束 [2-SAT](https://oi-wiki.org/graph/2-sat/)（按拓扑序取靠后者赋值）。在稠密图或隐式区间连边求 SCC / 2-SAT 时，Kosaraju 算法更易结合数据结构加速——稠密图用 `bitset`（`vis & adj[u]`，`HDU 6072`）做到 $O(n^2/w)$，区间或属性差连边可用排序双指针或线段树维护未访问点做到近线性（`HDU 7308`）；常规批量连边则用线段树优化建图、ST 表倍增优化建图（`BZOJ 3577`，二维矩形覆盖最大流因流量允许重叠经过，还可用二维 ST 表每询问仅连 $4$ 个节点代替二维线段树 `NAIPC 2017 G`）与 2-SAT 前后缀辅助点（`BZOJ 3495`）消去平方级边数。有向图必经点结构由 [支配树（Lengauer–Tarjan）](https://oi-wiki.org/graph/dominator-tree/)（`CodeChef GRAPHCNT`）在 $O((n+m)\log n)$ 内求出；判定删点是否增加 SCC 数时，在每个 SCC 内任取基准点 $O$ 建正反两棵支配树，除特判 $O$ 外任一支配树上的非叶节点即为关键点。
-
-**定向、平面图与特殊图类**：[欧拉路径与回路](https://oi-wiki.org/graph/euler/) 用 Hierholzer 算法线性求解；混合图欧拉回路（`BZOJ 2095`）先将无向边任意定向，再以各点出入度差跑最大流调整方向。点双连通图上，耳分解与 [双极定向（st-numbering）](https://en.wikipedia.org/wiki/Bipolar_orientation) 可为指定 $(s, t)$ 在 $O(n+m)$ 内定向使除 $s, t$ 外每个点既有入边又有出边。在 [平面图](https://oi-wiki.org/graph/planar/) 上，Left-Right 算法可严格 $O(n+m)$ 判定平面性；单源单汇平面图的可达性（`HDU 6977`）可从源点分别按顺、逆时针出边顺序 DFS 得双出栈序 $(a_i, b_i)$，满足 $x$ 可达 $y \iff a_x > a_y \land b_x > b_y$，化为二维偏序；平面图 $s$-$t$ 最小割可由半边结构线性转对偶图最短路（`BZOJ 1001`、`NOI 2010 海拔`）。此外，无向图按度数定向为出度 $O(\sqrt m)$ 的 DAG 后可在 $O(m\sqrt m)$ 内枚举全部三/四元环；[弦图](https://oi-wiki.org/graph/chord/)（`BZOJ 1006`）用最大势算法（MCS）线性求完美消除序列，从而线性求最大团、最小染色与最大独立集。
-
-### 网络流与模拟费用流
-
-[网络流](https://oi-wiki.org/graph/flow/) 以容量限制、斜对称与流量守恒为公理，由最大流最小割定理架起组合最优化与图割之间的桥梁。最大流算法常规采用 Dinic（当前弧优化 + 多路增广，单位网络 $O(m\sqrt n)$）或 ISAP / HLPP；最小割经典建模包括最大权闭合子图（`NOI 2006 最大获利`，依赖 $u \to v$ 连 $+\infty$，正权连 $S$、负权连 $T$）、二者选一（文理分科）、0/1 分数规划最小平均割（`ZJU 2676`）与拆位最小割（`SPOJ 839`）。
-
-在满流后的残量网络跑 Tarjan SCC 可进一步刻画最小割可行边与必经边（`BZOJ 1797 / 3532`）：满流边 $(u, v)$ 可行当且仅当 $\text{scc}[u] \ne \text{scc}[v]$，必经当且仅当 $\text{scc}[u] = \text{scc}[S]$ 且 $\text{scc}[v] = \text{scc}[T]$（求字典序最小割边集 `USACO 4.4.2` 每选一边只需局部退流 $u \to S$ 与 $T \to v$）；[Gomory–Hu 最小割树](https://en.wikipedia.org/wiki/Gomory%E2%80%93Hu_tree)（`BZOJ 2229 / 4519`）仅用 $n - 1$ 次最大流即可将全图任意点对最小割压缩为一棵树的路径最小边权。[上下界网络流](https://oi-wiki.org/graph/flow/bound/)（`NOI 2015 小园丁与老司机`）按每条边下界预流并由超级源汇补齐流量平衡，统一处理无源汇可行流与有源汇最大/最小流；区间覆盖类线性规划不等式（`NOI 2008 志愿者招募`）添松弛变量后对相邻方程做差分即可直接化为流量守恒网络。
-
-引入边权后进入费用流（凸费用边可递增差分拆平行边 `BZOJ 2895` 或动态加点 `BZOJ 2879`）。为避免 SPFA 在网格图上退化，[Primal-Dual 原始对偶费用流](https://oi-wiki.org/graph/flow/min-cost/) 仅在初始含负权边时跑一次 SPFA 算势能 `h[u]`，此后令残量边权 $w'(u, v) = w(u, v) + h[u] - h[v] \ge 0$，每轮增广改用堆优化 Dijkstra 并以 `h[u] += dis[u]` 维持非负性。
-
-偏序约束最优化常用**保序回归（$L_p$ Isotonic Regression）**：给定 DAG 约束 $u \to v \implies y_u \le y_v$，最小化 $\sum w_i |y_i - a_i|^p$。利用目标凸性，用整体二分配置最大权闭合子图（最小割）在当前 `[l, r]` 考察 $mid$ 与 $mid + \varepsilon$ 的二值化选择，统一求解 $L_1 / L_2 / L_\infty$ 保序回归；偏序退化为链上的 $L_2$ 保序回归（`2018 NWERC A`）时，单调栈合并相邻逆序块取加权均值即可严格 $O(n)$；退化为树上顺序加权和最小化（`POJ 2054 Color a Tree`）时，每次将均值最大的非根节点与其父亲合并，堆 + 并查集做到 $O(n \log n)$。
-
-当费用流图具有链、树或简单二分拓扑而规模达 $10^5$ 时，进入**模拟费用流（反悔贪心）**（`UOJ 455`、`BZOJ 2802`），用堆、可并堆或链表模拟增广与退流（如选不相邻最大权 `51nod 1380` 将左右邻居合为 $a_l + a_r - a_i$ 对应退流，树上贪心推流 `HDU 6634` 可配合长链剖分合并 `std::map`）。同类反悔贪心亦对应部分可追溯优先队列（Partially RPQ）：将时间轴倒置后，`push`/`pop_min` 序列等价于带截止期调度，线段树维护前缀余量即可在线支持历史时刻增删。（常数类 $d$ 的定额指派 `NOI 2019 序列` 还可借中位数剪枝压至 $O(n)$，见 [趣题摘记](/Selected-Problems-from-OI-ICPC/)。）
-
-### 匹配、拟阵与杨氏图表
-
-二分图无权最大匹配用匈牙利算法 $O(nm)$ 或 [Hopcroft–Karp](https://oi-wiki.org/graph/graph-matching/bigraph-match/) / Dinic $O(m\sqrt n)$，带权完美匹配用 KM 算法（BFS 改写严格 $O(n^3)$）。围绕二分图匹配建立起一组经典对偶定理：
-
-- [König 定理](https://en.wikipedia.org/wiki/K%C5%91nig%27s_theorem_%28graph_theory%29)：最小点覆盖等于最大匹配，最大独立集等于 $n - \text{最大匹配}$。
-- [Dilworth 定理](https://en.wikipedia.org/wiki/Dilworth%27s_theorem)（`BZOJ 2718 祭祀`、`CF 590E`）：偏序集最长反链等于最小链划分（拆点二分图 $n - \text{最大匹配}$），从左侧未匹配点沿交错路标记即得具体反链。
-- [Hall 定理](https://en.wikipedia.org/wiki/Hall%27s_marriage_theorem)（`CF 1009G`、`BZOJ 4977`）：存在完美匹配当且仅当 $\forall S, |N(S)| \ge |S|$；在区间或单调连边结构中，子集检验常可缩减为连续区间最值维护。
-
-实战中还有几条高频结论：有向图不相交简单环覆盖与拆点完美匹配构成双射（`51nod #30 C`），将 $O(3^n)$ 状压降至 $O(n 2^n)$；在凸二分图（区间匹配，`CF 1965F`）中，按左端点保留最小 $r_i$ 并将同 $l_i$ 其余区间令 $l_i \mathrel{+}= 1$，再按右端点对称缩减，剩余区间端点互异，任意 $[L, R]$ 的最大匹配即 $\min(R - L + 1, \#\text{相交区间})$，化为二维数点；在 $|L| \ll |R|$ 的极不平衡二分图上按右部权升序做贪心匈牙利时，仅在增广成功时重置 `vis`，复杂度由 $O(|R|\cdot|E|)$ 压至 $O(|M|\cdot|E|)$。
-
-走出二分图，一般图最大匹配因存在奇环而无法黑白染色，组合上用 [Edmonds 带花树算法](https://oi-wiki.org/graph/graph-matching/general-match/)（`UOJ 79`，$O(n^3)$ 缩奇环为花），代数上构造随机斜对称 Tutte 矩阵，其秩高概率等于最大匹配数的两倍。若只需判定并求一般图唯一完美匹配，可将邻接矩阵 $A$ 视作 $\mathbb{F}_2$ 矩阵求逆（`bitset` 做到 $O(n^3/w)$），由 $A_{u,v}A^{-1}_{u,v} = 1$ 抽出候选匹配后再做一次 $O(n^2)$ 交错环检验排除奇数（$\ge 3$）个匹配误报。
-
-把贪心结构抽象到公理层面，生成树（图拟阵）、线性基（线性拟阵）与分组容量（划分拟阵）均属于 [拟阵（Matroid）](https://en.wikipedia.org/wiki/Matroid)；当选集需同时满足两个独立性约束时（`HDU 6636`、`HDU 7305`），在当前公共独立集上构建有向交换图反复跑最短增广路，即为 [带权拟阵交](https://en.wikipedia.org/wiki/Matroid_intersection) 多项式算法。而将 LIS 推广至「最多选 $k$ 条不相交不降子序列使总权最大」（`HDU 6642`），由 Greene 定理答案等于 [杨氏图表（Young Tableau）](https://en.wikipedia.org/wiki/Young_tableau) 前 $k$ 行的长度之和，带权点拆成同值计数并用 `std::map` 按 RSK 插入逐层弹出后继即可维护。
-
----
-
 ## 字符串
 
-### 自动机与后缀结构
+### 自动机与后缀
 
 字符串算法最基础的问题是单模式串匹配与快速判等。[前缀函数（KMP）](https://oi-wiki.org/string/kmp/) 线性维护每个前缀的最长真 Border，[Z 函数（扩展 KMP）](https://oi-wiki.org/string/z-func/) 则十余行线性求出每个后缀与原串的 LCP——在对总长 $L$ 的变长串按 $a+b < b+a$（等价于 $a^\infty < b^\infty$）排序时，直接拼接比较在「一长多短」下会退化至 $\Omega(nL)$，预处理各串 Z 函数后，当 $|a| \le |b|$ 且 $a$ 为 $b$ 前缀时借 $Z_b(|a|)$ 可 $O(1)$ 跳过 LCP，将单次比较压至 $O(\min(|a|, |b|))$、整体保底 $O(L \log n)$。字符串哈希配合前缀和可 $O(1)$ 对比任意子串，工程上应避开易被 Thue–Morse 串卡冲突的单模自然溢出，改用双模数或运行期随机底数配大素数模数。
 
@@ -239,7 +235,7 @@ $$
 
 围绕回文子串则形成独立支线：[Manacher](https://oi-wiki.org/string/manacher/) 线性求每个中心的最长回文半径；[回文自动机（PAM）](https://oi-wiki.org/string/pam/)（`NERC 2014`）以奇偶双根线性维护全部 $\le n$ 个本质不同回文串并支持双端插入。面向更复杂的区间本质不同子串与双端扩展询问，还有将正反串 SAM 等价类统一为阶梯网格块的基本子串结构。
 
-### 周期理论与卷积匹配
+### 周期与卷积
 
 求循环同构串中的字典序最小者（`BZOJ 2882`），双指针即可在线性时间完成 [最小表示法](https://oi-wiki.org/string/minimal-string/)。深入到字符串内部周期，周期 $p$ 与 Border 长度 $n - p$ 一一对应，由弱周期引理（若 $p, q$ 均为周期且 $p + q \le n$，则 $\gcd(p, q)$ 也是周期），任意长 $n$ 字符串的所有 Border 按长度排序至多构成 $\lceil \log_2 n \rceil$ 个等差数列（`POI 2012 PRE-Prefixuffix / BZOJ 2803`）。在 PAM 的 fail 树上将同公差 Border 链压为 `slink` 链后，回文最小划分 DP（`CF 932G`）可由 $O(n^2)$ 降至 $O(n \log n)$，同类结构亦用于区间 Border 查询。
 
@@ -249,11 +245,11 @@ $$
 
 ---
 
-## 数论
+## 数学与几何
+
+### 数论反演
 
 > **前置基础**：整除与同余理论、扩展欧几里得、中国剩余定理、欧拉/费马定理、原根与二次互反律、素数分布与基础筛法等纯数论内容已单独整理于 [《初等数论》](/Elementary-Number-Theory/)；本章侧重竞赛向的数论函数反演、亚线性筛法与现代算法工具。
-
-### 反演与数论函数
 
 数论函数计算以积性函数（$\gcd(a, b) = 1 \implies f(ab) = f(a)f(b)$）与 Dirichlet 卷积 $(f * g)(n) = \sum_{d \mid n} f(d) g(n/d)$ 为核心：欧拉筛 $O(n)$ 预处理 $\varphi, \mu, d, \sigma$，[数论分块](https://oi-wiki.org/math/number-theory/sqrt-decomposition/) 利用 $\lfloor n/i \rfloor$ 仅有 $O(\sqrt n)$ 种取值将单层求和压至 $O(\sqrt n)$。
 
@@ -325,7 +321,7 @@ $$
 
 素数幂处 $h(p^e)$ 由定义式 $O(e^2)$ 递推或由贝尔级数展开，DFS 枚举全部 $O(\sqrt n)$ 个 PN 即可；若 $G$ 可 $O(1)$ 求值则整题 $O(\sqrt n)$，若 $G$ 需杜教筛则整体 $O(n^{2/3})$。
 
-### 现代数论工具
+### 数论工具
 
 **同余扩展与批量加速**：合数模数同余方程组与组合数取模分别由 exCRT 与 exLucas（`BZOJ 3283 / 1951`）解决；非互质 [扩展欧拉定理](https://oi-wiki.org/math/number-theory/fermat/#%E6%89%A9%E5%B1%95%E6%AC%A7%E6%8B%89%E5%AE%9A%E7%90%86)（`BZOJ 3884`，$b \ge \varphi(m) \implies a^b \equiv a^{b \bmod \varphi(m) + \varphi(m)} \pmod m$）使指数塔在 $O(\log p)$ 步内收敛。区间加查 $\gcd$（`BZOJ 4373`）用 $\gcd(a_l, \dots, a_r) = \gcd(a_l, a_{l+1}-a_l, \dots)$ 化为差分单点改；前缀 $\gcd$ 或按位 $\text{and}$ 至多变化 $O(\log V)$ 次（`CF Bayan 2015 D`），将区间枚举压至 $O(n \log V)$。批量加速方面，数列批量逆元用 [离线线性逆元](https://oi-wiki.org/math/number-theory/inverse/)（前缀积求总逆元再倒推，$O(n + \log P)$），固定底数求幂按 $B = \sqrt P$ 分块做 $O(1)$ 光速幂，动态模数用 Barrett 或 Montgomery 乘法替代除法，值域 $V \le 10^6$ 大量 GCD 用值域 $O(1)$ GCD（`P5435`，线性筛将每数拆成至多三因子 $a \cdot b \cdot c$，各为素数或 $\le \sqrt V$，查表约去）。
 
@@ -333,11 +329,7 @@ $$
 
 **万能欧几里得、Stern–Brocot 树与分数还原**：[类欧几里得](https://oi-wiki.org/math/number-theory/euclidean/)（$\sum \lfloor \frac{px+r}{q} \rfloor$ 及高次幂、带权和）统一使用万能欧几里得，将射线穿格线记为 `U`/`R` 幺半群串在 $O(\log q)$ 内递归合并；借翻转互递归，求模线性最值 $\min/\max_{i=0}^n (ai+b) \bmod c$ 可免二分直接 $O(\log c)$ 求解，实战常替代冗长的 LLL 约化处理低维小根同余方程（`QOJ 7874`）。检索既约分数或减损路径可在 [Stern–Brocot 树](https://oi-wiki.org/math/number-theory/stern-brocot/) 上倍增二分或做 `L/R` 游程压缩；打表找期望规律时，若真实分数满足 $|a|, b < \sqrt{P/2}$，对 $(P, v)$ 跑扩欧并在余数首小于 $\sqrt{P/2}$ 时停机即可 [取模还原分数](https://blog.csdn.net/EI_Captain/article/details/117172239)。
 
----
-
-## 多项式与组合计数
-
-### 轻量多项式技巧
+### 多项式
 
 **拉格朗日连续插值与点值平移**：当答案关于 $x$ 为 $d$ 次多项式（如自然数 $k$ 次幂和 `CF 622F`、大值域前缀和 DP）时，暴力算出前 $d+1$ 个连续点值 $y_0, \dots, y_d$ 后配合前后缀积与阶乘逆元即可用 [拉格朗日连续插值](https://oi-wiki.org/math/poly/multipoint-eval-interpolation/) 在 $O(d)$ 内求任意 $f(x)$：
 
@@ -348,8 +340,6 @@ $$
 若需批量求另一段连续整点 $x = m, m+1, \dots, m+k$ 的点值（`Petrozavodsk 2018 Day 1 H`），将上式拆成 $\prod_{j=0}^{d}(x - j)$ 乘以 $\sum_{i=0}^{d} \frac{y_i}{(-1)^{d-i}\, i!\,(d-i)!} \cdot \frac{1}{x - i}$，用一次差卷积 NTT 即可在 $O((d+k)\log(d+k))$ 内完成连续点值平移。对于带等比权的多项式前缀和 $S(n) = \sum_{i=0}^{n-1} P(i) q^i$（$q \ne 1$，`CodeChef QPOLYSUM`），可令 $S(n) = q^n R(n) - R(0)$（其中 $R$ 为 $d$ 次多项式），利用 $\Delta^{d+1} R(0) = 0$ 线性解出 $R(0)$ 后推出 $R(0), \dots, R(d)$，再做一次 $O(d)$ 拉格朗日连续插值即可求出 $S(n)$。
 
 **下降幂、斯特林数与 Freshman's Dream**：两类 [斯特林数](https://oi-wiki.org/math/combinatorics/stirling/) 架起普通幂 $x^m$ 与下降幂 $x^{\underline i}$ 之间的基变换桥梁。面对 $\sum_{k=0}^n \binom{n}{k} k^m x^k$ 类求和（`2016 ICPC Beijing I`），展开 $k^m = \sum_{i=0}^m \begin{Bmatrix} m \\ i \end{Bmatrix} k^{\underline i}$ 并借吸收恒等式 $\binom{n}{k} k^{\underline i} = n^{\underline i} \binom{n-i}{k-i}$ 收成 $(1+x)^{n-i}$，复杂度压至 $O(m^2)$ 或 $O(m \log m)$（树形背包 `CF 1097G` 同样常将 $x^i$ 改记为 $\sum \binom{x}{i}$ 并按子树大小截断，从 $O(nK^2)$ 降至 $O(nK)$）。模小质数 $p$ 下提取超大次幂系数（`Petrozavodsk 2018 Day 1 I`）时，利用 Freshman's Dream $(F(x))^p \equiv F(x^p) \pmod p$ 将 $N = kp + r$ 拆分为低次余项与同构子问题，压至 $O(p \log_p N)$。
-
-### 形式幂级数与现代多项式
 
 [生成函数](https://oi-wiki.org/math/poly/intro/) 将离散计数序列编码为形式幂级数：[普通生成函数](https://oi-wiki.org/math/poly/ogf/)（OGF）的乘积对应无标号组合对象的有序拼接，[指数生成函数](https://oi-wiki.org/math/poly/egf/)（EGF）的乘积对应带标号对象的有序拼接，而 $\exp$ 与 $\ln$ 精确刻画「单个连通对象 $\leftrightarrow$ 无序集合」的互转（如无向连通图计数 `BZOJ 3456` 满足 $F = \ln G$、带权二叉树 `BZOJ 3625` 满足 $F = 1 + CF^2$）。算法上以 [FFT](https://oi-wiki.org/math/poly/fft/) / [NTT](https://oi-wiki.org/math/poly/ntt/)（原根转加法卷积 `BZOJ 3992`，任意模数用拆系数 MTT `CF 623E` 或三模数 NTT + CRT）为地基，多项式求逆、开根、$\ln$、$\exp$ 及一般隐式方程 $G(F) \equiv 0 \pmod{x^n}$ 统一于 [牛顿迭代](https://oi-wiki.org/math/poly/newton/) $F_{2k} \equiv F_k - \frac{G(F_k)}{G'(F_k)} \pmod{x^{2k}}$（高频技巧：对 $\prod(1 + a_i x)$ 取 $\ln$ 提取幂和 $\sum a_i^k$，模 $2^w$ 二项卷积借 $v_2(k!) = k - \operatorname{popcount}(k)$ 剥离因子 $2$）。
 
@@ -367,7 +357,7 @@ $$
 
 更高阶的代数技巧（如 D-finite 微分方程递推 / BGS 阶乘矩阵分块求值、Half-GCD 在 $O(d\log^2 d)$ 内求结式与 Hankel 行列式，以及二元生成函数的斯特林/欧拉多项式解耦）在常规 OI/ICPC 赛场中极少出现，遇到极端规模计数题时再按需查阅即可。
 
-### 集合幂级数与反演组合
+### 组合计数
 
 高维前缀和（SOS DP）在 $O(n 2^n)$ 内求子集/超集和，导出 OR/AND（[FMT](https://oi-wiki.org/math/poly/fwt/)）与 XOR（FWT，推导见 [《复数宇宙》](/Universe-of-Complex/#优化乘法卷积)）卷积：
 
@@ -391,10 +381,6 @@ $$
 - [LGV 引理](https://oi-wiki.org/graph/lgv/)（`NOI 2021 路径交点`）：将 DAG 上 $k$ 条不相交路径组的带权计数化为 $k \times k$ 路径数矩阵的行列式。
 - [BEST 定理](https://en.wikipedia.org/wiki/BEST_theorem)：给出有向欧拉图的欧拉回路总数 $ec(G) = t_w(G) \prod_{v \in V} (\deg^+(v) - 1)!$，将其直接与矩阵树定理求出的外向生成树个数 $t_w(G)$ 关联。
 
----
-
-## 线性代数、博弈与概率
-
 ### 线性代数
 
 > 矩阵、秩、特征值与二次型等基础见 [《线性代数复习》](/Review-of-Linear-Algebra/)；本节聚焦竞赛向的消元加速、图论矩阵与黑盒算法。
@@ -406,37 +392,6 @@ $$
 **矩阵树定理、特征多项式与黑盒算法**：[矩阵树定理](https://oi-wiki.org/graph/matrix-tree/) 将无向图生成树、有向图内/外向树与带权乘积和（概率边权 $\frac{p_e}{1-p_e}$ 见 `BZOJ 3534`，多项式边权插值见 `BZOJ 4596`，轮图递推见 `BZOJ 1002`）统一为基尔霍夫矩阵余子式。求一般矩阵的特征多项式 $\det(\lambda I - A)$ 不必带点值 $O(n^4)$ 插值，可通过相似变换在 $O(n^3)$ 内化为上海森堡（Hessenberg）矩阵后 $O(n^3)$ 递推；若已知各次幂迹 $p_k = \operatorname{tr}(A^k) = \sum \lambda_i^k$，由 [牛顿恒等式](https://en.wikipedia.org/wiki/Newton%27s_identities) $k e_k = \sum_{i=1}^k (-1)^{i-1} e_{k-i} p_i$ 可在 $O(n^2)$ 内还原全部特征多项式系数与行列式 $e_n = \det A$。对仅有 $m$ 个非零元的稀疏矩阵 $A$，取随机向量 $u, v$ 算出 $2n$ 项标量序列 $s_k = u^T A^k v$ 后跑 Berlekamp–Massey，即 Wiedemann 黑盒算法（$O(nm + n^2)$ 求最小多项式并解稀疏方程组）；赛场中也常将 BM 与 Bostan–Mori 联用，由暴力前 $2k$ 项自动求最短线性递推后 $O(k \log k \log n)$ 直求第 $10^{18}$ 项。
 
 **特殊矩阵与动态维护**：循环矩阵乘法即多项式循环卷积，矩阵幂可压至 $O(n^2 \log K)$ 或 $O(n \log n \log K)$（`BZOJ 4204`）；预求伴随矩阵可 $O(n)$ 判定单行替换是否奇异（`BZOJ 3168`）；[Schur 补](https://en.wikipedia.org/wiki/Schur_complement) 支持 $O(n^2)$ 维护边缘增删行列的逆矩阵。单点修改窄带矩阵乘积时，单行改动可按秩-1 矩阵沿线段树以 $O(m^2)$ 每层传播，并借 Sherman–Morrison 维护逆阵或 $LBR = J_\rho$ 分解（`ICPC Hangzhou 2023 Dreamy Putata`）。涉及一般线性规划最优化时，可使用 [单纯形法](https://oi-wiki.org/math/simplex/)（`BZOJ 3112 / 3265`）及其对偶形式。
-
-### 博弈论
-
-[公平组合游戏（ICG）](https://oi-wiki.org/math/game-theory/impartial-game/) 指双方完全信息、无随机性、走法仅依赖当前局面且有限步必终结的游戏。所有局面分为必胜态（N-state，存在通往必败态的后继）与必败态（P-state，所有后继均必胜；无路可走终态必败）。
-
-在此之上，为每个状态 $u$ 定义 **SG 函数（Grundy Value）**：
-
-$$
-\operatorname{SG}(u) = \operatorname{mex}\{\operatorname{SG}(v) \mid u \to v\}
-$$
-
-其中 $\operatorname{mex}(S)$ 为不在非负整数集 $S$ 中的最小非负整数，终态 $\operatorname{SG} = 0$。单个游戏先手必败当且仅当 $\operatorname{SG}(u) = 0$；核心威力在于 [Sprague–Grundy 定理](https://en.wikipedia.org/wiki/Sprague%E2%80%93Grundy_theorem)：任何公平组合游戏均等价于一堆大小为 $\operatorname{SG}(u)$ 的 Nim 石子，而若干独立子游戏的和游戏 $G = G_1 + G_2 + \dots + G_k$（每步任选其一操作）满足：
-
-$$
-\operatorname{SG}(G_1 + G_2 + \dots + G_k) = \operatorname{SG}(G_1) \oplus \operatorname{SG}(G_2) \oplus \dots \oplus \operatorname{SG}(G_k)
-$$
-
-当树上或多阶段博弈需要高效合并子游戏的后继 SG 集合并求 `mex` 时（`CH Round #65 B`），可用 01-Trie 支持全局异或标记与合并，并在满二叉树上二分最左空位 $O(\log V)$ 求出 `mex`。
-
-经典公平博弈模型：
-
-- Nim 游戏与巴什博弈（Bash Game）：标准 Nim（多堆任意取）先手必胜当且仅当各堆异或和非零；单堆限取 $1 \sim m$ 个的巴什博弈中 $\operatorname{SG}(n) = n \bmod (m + 1)$，推广至多堆即各堆分别取模后异或。
-- [威佐夫博弈（Wythoff's Game）](https://en.wikipedia.org/wiki/Wythoff%27s_game)：两堆石子，每次可从一堆任取或从两堆取等量。由 Beatty 定理，必败（奇异）局势 $(a_k, b_k)$ 精确刻画为 $a_k = \lfloor k \phi \rfloor,\, b_k = a_k + k = \lfloor k \phi^2 \rfloor$（$\phi = \frac{1 + \sqrt{5}}{2}$）。
-- [斐波那契博弈（Fibonacci Nim）](https://en.wikipedia.org/wiki/Fibonacci_nim)：单堆 $n$ 颗石子，先手首次不能全取，此后每人至多取上一步两倍。由 Zeckendorf 表示可证先手必败当且仅当 $n$ 为斐波那契数。
-- 阶梯 Nim（Staircase Nim，`BZOJ 1115`）：若干石子堆排成阶梯，每次可将第 $i$ 阶若干石子移至第 $i - 1$ 阶（移到第 $0$ 阶即丢弃）。对手若移动偶数阶石子，我方总可镜像将同数量石子再下一阶抵消，故整局严格等价于仅对奇数阶做标准 Nim（扩展至树上则按节点深度奇偶分层）。
-- [树上删边博弈（Green Hackenbush）](https://en.wikipedia.org/wiki/Hackenbush)：给定有根树，每次删去一条边并移除与根失联的子树。由 Colon 原理，子树 SG 满足 $\operatorname{SG}(u) = \bigoplus_{v \in \mathcal{C}(u)} (\operatorname{SG}(v) + 1)$；推广至带环无向图由 Fusion 原理将任意偶环缩成单点、奇环缩成单条悬挂边，再按树上公式求解。
-- 翻硬币游戏与 [Nim 积（Nimber）](https://en.wikipedia.org/wiki/Nimber)：一维翻硬币中，局面的 SG 值等于所有正面朝上硬币各自单独存在时的 SG 异或和；推广到二维网格翻硬币（如翻矩形四角），坐标 $(x, y)$ 的 SG 值为 Nim 积 $x \otimes y$（与异或构成特征 $2$ 的代数闭域，按费马 $2$-幂 $2^{2^k}$ 递归计算）。
-- [反常博弈（Misère Play / Anti-SG）](https://oi-wiki.org/math/game-theory/impartial-game/#%E5%8F%8D%E5%B8%B8-nim-%E6%B8%B8%E6%88%8F)（`BZOJ 1022`）：规则改为「最后一步操作者判负」。单看 Anti-Nim，若所有堆均 $\le 1$ 则异或和为 $0$ 先手胜，否则仍为异或和非零先手胜。更一般的反常公平组合游戏由 SJ 定理统一判定：在各子游戏满足终态 $\operatorname{SG} = 0$ 的条件下，先手必胜当且仅当（总异或和 $\ne 0$ 且存在某子游戏 $\operatorname{SG} > 1$）或（总异或和 $= 0$ 且所有子游戏 $\operatorname{SG} \le 1$）。
-- 有环图博弈（含平局）：状态图存在环时无法按 DAG 拓扑算 SG，标准解法是 [逆向分析（Retrograde Analysis）](https://en.wikipedia.org/wiki/Retrograde_analysis)——在反图上从所有已知必败态出发 BFS：任意能到达必败态的状态标为必胜；某状态所有出边均指向必胜态（剩余未定出度降为 $0$）时标为必败并入队；队列清空后仍未确定的状态均为平局。
-
-当双方可行操作集合不同（[非公平博弈](https://oi-wiki.org/math/game-theory/partizan-game/)，如红蓝 Hackenbush）时，需跳出 SG 框架引入 Conway 组合博弈论与 [超现实数（Surreal Numbers）](https://en.wikipedia.org/wiki/Surreal_number) $\{L \mid R\}$，通过累加各独立子游戏的数值正负号判定胜负（仅含纯数值子游戏时，胜负由总和 $> 0$、$< 0$ 或 $= 0$ 决定）。面对对称棋盘或吞噬类游戏（如 Chomp、Hex）只需判定先手胜负时，[策略窃取论证](https://en.wikipedia.org/wiki/Strategy-stealing_argument) 常能一步反证先手必胜（假设后手有必胜策略，先手首步走一步无害的「多余步」即可窃取该策略）。
 
 ### 概率与期望
 
@@ -457,10 +412,6 @@ $$
 $$
 
 则 $\Phi(S_t) + t$ 为鞅，立得 $\mathbb{E}[\tau] = \Phi(S_0) - \mathbb{E}[\Phi(S_\tau)]$；对对称多堆合并或随机染色过程，常设可分离势函数 $\Phi(a_1, \dots, a_k) = \sum f(a_i)$ 代回单步期望方程，即可化为一维函数 $f(x)$ 的线性递推。
-
----
-
-## 计算几何与随机化
 
 ### 计算几何
 
@@ -503,7 +454,42 @@ vector<Pt> convex_hull(vector<Pt> p) {
 
 **三维凸包与对偶结构**：[三维凸包](https://oi-wiki.org/geometry/convex-hull/#%E4%B8%89%E7%BB%B4%E5%87%B8%E5%8C%85) 常规用增量法 $O(n^2)$ 构造（无四点共面时反复打乱剩余点跑朴素随机增量法逐层剥除三维凸包，期望总时间仍严格为 $O(n^2)$，`QOJ 9316`）。**抛物面提升**将二维点 $(x, y)$ 映射至三维抛物面 $(x, y, x^2 + y^2)$，其下凸壳投影恰为 [Delaunay 三角剖分](https://en.wikipedia.org/wiki/Delaunay_triangulation)（Voronoi 图对偶，满足空圆性），上凸壳投影恰为最远点 Delaunay 三角剖分（最远点 Voronoi 图对偶，满足全包圆性）；配合 [圆反演](https://oi-wiki.org/geometry/inverse/) 还可互换直线与过反演中心的圆，以及互换空圆与全包圆。此外，$[0, V]^2$ 格点上的严格凸包顶点数上界为 $O(V^{2/3})$。
 
-### 随机化与赛场技巧
+---
+
+## 思维与博弈
+
+### 博弈论
+
+[公平组合游戏（ICG）](https://oi-wiki.org/math/game-theory/impartial-game/) 指双方完全信息、无随机性、走法仅依赖当前局面且有限步必终结的游戏。所有局面分为必胜态（N-state，存在通往必败态的后继）与必败态（P-state，所有后继均必胜；无路可走终态必败）。
+
+在此之上，为每个状态 $u$ 定义 **SG 函数（Grundy Value）**：
+
+$$
+\operatorname{SG}(u) = \operatorname{mex}\{\operatorname{SG}(v) \mid u \to v\}
+$$
+
+其中 $\operatorname{mex}(S)$ 为不在非负整数集 $S$ 中的最小非负整数，终态 $\operatorname{SG} = 0$。单个游戏先手必败当且仅当 $\operatorname{SG}(u) = 0$；核心威力在于 [Sprague–Grundy 定理](https://en.wikipedia.org/wiki/Sprague%E2%80%93Grundy_theorem)：任何公平组合游戏均等价于一堆大小为 $\operatorname{SG}(u)$ 的 Nim 石子，而若干独立子游戏的和游戏 $G = G_1 + G_2 + \dots + G_k$（每步任选其一操作）满足：
+
+$$
+\operatorname{SG}(G_1 + G_2 + \dots + G_k) = \operatorname{SG}(G_1) \oplus \operatorname{SG}(G_2) \oplus \dots \oplus \operatorname{SG}(G_k)
+$$
+
+当树上或多阶段博弈需要高效合并子游戏的后继 SG 集合并求 `mex` 时（`CH Round #65 B`），可用 01-Trie 支持全局异或标记与合并，并在满二叉树上二分最左空位 $O(\log V)$ 求出 `mex`。
+
+经典公平博弈模型：
+
+- Nim 游戏与巴什博弈（Bash Game）：标准 Nim（多堆任意取）先手必胜当且仅当各堆异或和非零；单堆限取 $1 \sim m$ 个的巴什博弈中 $\operatorname{SG}(n) = n \bmod (m + 1)$，推广至多堆即各堆分别取模后异或。
+- [威佐夫博弈（Wythoff's Game）](https://en.wikipedia.org/wiki/Wythoff%27s_game)：两堆石子，每次可从一堆任取或从两堆取等量。由 Beatty 定理，必败（奇异）局势 $(a_k, b_k)$ 精确刻画为 $a_k = \lfloor k \phi \rfloor,\, b_k = a_k + k = \lfloor k \phi^2 \rfloor$（$\phi = \frac{1 + \sqrt{5}}{2}$）。
+- [斐波那契博弈（Fibonacci Nim）](https://en.wikipedia.org/wiki/Fibonacci_nim)：单堆 $n$ 颗石子，先手首次不能全取，此后每人至多取上一步两倍。由 Zeckendorf 表示可证先手必败当且仅当 $n$ 为斐波那契数。
+- 阶梯 Nim（Staircase Nim，`BZOJ 1115`）：若干石子堆排成阶梯，每次可将第 $i$ 阶若干石子移至第 $i - 1$ 阶（移到第 $0$ 阶即丢弃）。对手若移动偶数阶石子，我方总可镜像将同数量石子再下一阶抵消，故整局严格等价于仅对奇数阶做标准 Nim（扩展至树上则按节点深度奇偶分层）。
+- [树上删边博弈（Green Hackenbush）](https://en.wikipedia.org/wiki/Hackenbush)：给定有根树，每次删去一条边并移除与根失联的子树。由 Colon 原理，子树 SG 满足 $\operatorname{SG}(u) = \bigoplus_{v \in \mathcal{C}(u)} (\operatorname{SG}(v) + 1)$；推广至带环无向图由 Fusion 原理将任意偶环缩成单点、奇环缩成单条悬挂边，再按树上公式求解。
+- 翻硬币游戏与 [Nim 积（Nimber）](https://en.wikipedia.org/wiki/Nimber)：一维翻硬币中，局面的 SG 值等于所有正面朝上硬币各自单独存在时的 SG 异或和；推广到二维网格翻硬币（如翻矩形四角），坐标 $(x, y)$ 的 SG 值为 Nim 积 $x \otimes y$（与异或构成特征 $2$ 的代数闭域，按费马 $2$-幂 $2^{2^k}$ 递归计算）。
+- [反常博弈（Misère Play / Anti-SG）](https://oi-wiki.org/math/game-theory/impartial-game/#%E5%8F%8D%E5%B8%B8-nim-%E6%B8%B8%E6%88%8F)（`BZOJ 1022`）：规则改为「最后一步操作者判负」。单看 Anti-Nim，若所有堆均 $\le 1$ 则异或和为 $0$ 先手胜，否则仍为异或和非零先手胜。更一般的反常公平组合游戏由 SJ 定理统一判定：在各子游戏满足终态 $\operatorname{SG} = 0$ 的条件下，先手必胜当且仅当（总异或和 $\ne 0$ 且存在某子游戏 $\operatorname{SG} > 1$）或（总异或和 $= 0$ 且所有子游戏 $\operatorname{SG} \le 1$）。
+- 有环图博弈（含平局）：状态图存在环时无法按 DAG 拓扑算 SG，标准解法是 [逆向分析（Retrograde Analysis）](https://en.wikipedia.org/wiki/Retrograde_analysis)——在反图上从所有已知必败态出发 BFS：任意能到达必败态的状态标为必胜；某状态所有出边均指向必胜态（剩余未定出度降为 $0$）时标为必败并入队；队列清空后仍未确定的状态均为平局。
+
+当双方可行操作集合不同（[非公平博弈](https://oi-wiki.org/math/game-theory/partizan-game/)，如红蓝 Hackenbush）时，需跳出 SG 框架引入 Conway 组合博弈论与 [超现实数（Surreal Numbers）](https://en.wikipedia.org/wiki/Surreal_number) $\{L \mid R\}$，通过累加各独立子游戏的数值正负号判定胜负（仅含纯数值子游戏时，胜负由总和 $> 0$、$< 0$ 或 $= 0$ 决定）。面对对称棋盘或吞噬类游戏（如 Chomp、Hex）只需判定先手胜负时，[策略窃取论证](https://en.wikipedia.org/wiki/Strategy-stealing_argument) 常能一步反证先手必胜（假设后手有必胜策略，先手首步走一步无害的「多余步」即可窃取该策略）。
+
+### 随机与技巧
 
 [随机化算法](https://oi-wiki.org/misc/random/) 按保证类型分为 Las Vegas 算法（结果永远正确、运行时间随机，如快速排序、随机增量法）与 Monte Carlo 算法（运行时间确定、以极小概率出错，如 Miller–Rabin、指纹哈希，独立重复 $k$ 轮即可将失误率压至 $\varepsilon^k$）。此外，随机打乱（消除最坏输入或利用随机游走 $\sqrt n$ 界）与生日悖论（$O(\sqrt N)$ 次采样即可高概率碰撞，支撑 Pollard's Rho 与随机图双向搜索）是贯穿各领域的通用直觉。
 

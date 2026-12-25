@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-o
 date: 2026-10-19 01:48:54
 description: 记录了 2026.9.29-10.1 在克罗地亚杜布罗夫尼克的旅行。
 series: 欧洲旅行笔记
-tags: [Log, Journeys]
+tags: [Travelogue, Europe, Overseas]
 title: 杜布罗夫尼克游记
 updated: 2026-10-19
 ---

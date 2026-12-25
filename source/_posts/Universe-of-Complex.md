@@ -3,7 +3,7 @@ categories: Math
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Universe-of-Complex.jpg
 date: 2026-02-19 12:05:44
 description: 本文将围绕复数和复平面，串联欧拉公式、微分方程、傅里叶与拉普拉斯变换、快速傅里叶变换（FFT）以及黎曼猜想等经典数学工具与理论框架。
-tags: [Review, Complex, Algorithm]
+tags: [Review, PureMath]
 title: 复数的宇宙
 updated: 2026-12-16
 ---

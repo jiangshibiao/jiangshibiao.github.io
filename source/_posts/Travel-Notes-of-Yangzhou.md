@@ -3,7 +3,7 @@ categories: Travel
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/Travel-Notes-of-Yangzhou.jpg
 date: 2025-09-25 23:30:15
 description: 记录了 2025.9.20-9.21 在扬州的旅程。
-tags: [Log, Journeys]
+tags: [Travelogue, China]
 title: 扬州游记
 updated: 2025-09-27
 ---

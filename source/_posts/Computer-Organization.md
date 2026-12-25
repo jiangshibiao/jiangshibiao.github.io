@@ -2,7 +2,7 @@
 categories: Dev
 date: 2019-06-28 14:38:49
 description: 记录了我 2019.3-2019.6 在浙江大学上的《计算机组成》这门课的知识点。
-tags: [Course, System]
+tags: [Course, Systems]
 title: 《计算机组成》知识整理
 updated: 2020-06-30
 ---

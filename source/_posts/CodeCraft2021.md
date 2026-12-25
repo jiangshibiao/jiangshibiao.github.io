@@ -3,7 +3,7 @@ categories: Algo
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/CodeCraft2021.jpg
 date: 2021-04-26 16:08:22
 description: 记录了我 2021.03.10~2021.04.24 获得华为软件精英挑战赛全球季军的比赛历程。
-tags: [Log, Competition]
+tags: [Log, Contest, Optimization]
 title: 2021华为软件精英挑战赛总结
 updated: 2023-07-27
 ---

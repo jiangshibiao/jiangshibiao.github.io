@@ -4,7 +4,7 @@ cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/site/home4.jpg
 date: 2026-12-16 16:00:00
 description: 记录了浙江大学本科时期的校园生活、学业点滴与 ICPC 竞赛历程。
 series: 朝花夕拾
-tags: [Log, Memories, OI/ICPC, Competition]
+tags: [Log, OI/ICPC, Contest]
 title: 朝花夕拾·漫谈大学
 updated: 2026-12-18
 ---

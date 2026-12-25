@@ -3,7 +3,7 @@ categories: Dev
 cover: https://pub-a338b0c9f9fc462fbd223cd0f8ad4cd1.r2.dev/covers/HydroOJ-Development-Notes.png
 date: 2025-09-16 00:18:39
 description: 记录了本前端小白艰苦的 HydroOJ 二次开发之路。
-tags: [Tutorial, Web]
+tags: [Guide, Web]
 title: 小白的 HydroOJ 二次开发手记
 updated: 2025-09-20
 ---
